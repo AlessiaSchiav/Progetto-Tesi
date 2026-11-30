@@ -1,0 +1,38 @@
+{
+  "modello": "Machado, Oliveira & Fernandes (2009)",
+  "backend": "daltonlens",
+  "severita": 1.0,
+  "deficit": [
+    "protanopia",
+    "deuteranopia",
+    "tritanopia"
+  ],
+  "report_input": "report_download_screenshot.csv",
+  "cartella_input": "screenshots_output",
+  "cartella_output": "simulated_output",
+  "avvio": "2026-11-21T19:05:12",
+  "fine": "2026-11-21T19:26:13",
+  "record_nel_report": 61,
+  "record_elaborabili": 61,
+  "esiti": {
+    "protanopia": {
+      "SUCCESS": 61,
+      "FAILED": 0
+    },
+    "deuteranopia": {
+      "SUCCESS": 61,
+      "FAILED": 0
+    },
+    "tritanopia": {
+      "SUCCESS": 61,
+      "FAILED": 0
+    }
+  },
+  "versioni": {
+    "python": "3.13.5",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "pillow": "11.3.0",
+    "daltonlens": "0.1.5"
+  }
+}
