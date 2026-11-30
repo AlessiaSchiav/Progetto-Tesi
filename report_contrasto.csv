@@ -1,0 +1,62 @@
+﻿Numero;Ateneo;Gravi_Normale;Gravi_Protanopia;Gravi_Deuteranopia;Gravi_Tritanopia;Base_Normale;Base_Protanopia;Base_Deuteranopia;Base_Tritanopia
+01;Politecnico di Bari;12;14;12;13;17;28;15;33
+02;Politecnico di Milano;1;1;1;1;14;14;14;14
+03;Politecnico di Torino;9;6;9;9;6;62;5;58
+04;Università IUAV - Venezia;10;10;10;10;13;26;4;17
+05;Università Politecnica delle Marche – Ancona;6;6;7;7;3;3;4;4
+06;Università degli Studi Federico II – Napoli;9;9;9;9;7;5;18;17
+07;Università degli Studi L'Orientale – Napoli;4;23;4;9;28;6;29;23
+08;Università degli Studi Parthenope – Napoli;21;16;21;22;15;34;13;30
+09;Università degli Studi del Molise - Campobasso;14;16;14;14;31;26;28;32
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;3;6;4;3;11;5;12;13
+11;Università degli Studi del Salento – Lecce;3;3;3;3;3;4;2;4
+12;Università degli Studi del Sannio – Benevento;23;26;23;24;30;26;27;28
+13;Università degli Studi dell'Insubria – Varese e Como;1;1;1;1;1;1;2;1
+14;Università degli Studi della Basilicata – Potenza e Matera;5;9;6;9;12;10;11;12
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;11;12;10;11;15;12;14;16
+16;Università degli Studi della Tuscia – Viterbo;3;3;3;3;43;43;43;43
+17;Università degli Studi dell’Aquila;7;5;7;7;2;4;2;2
+18;Università degli Studi di Bari Aldo Moro;5;5;8;5;13;9;12;15
+19;Università degli Studi di Bergamo;30;31;30;30;15;14;8;17
+20;Università degli Studi di Bologna;4;4;4;4;6;7;10;7
+21;Università degli Studi di Brescia;5;5;5;5;4;5;2;4
+22;Università degli Studi di Cagliari;19;19;19;19;11;13;4;12
+23;Università degli Studi di Camerino – Camerino (MC);19;19;19;19;18;11;18;20
+24;Università degli Studi di Cassino e del Lazio Meridionale;8;6;8;6;8;11;9;13
+25;Università degli Studi di Catania;0;0;0;0;4;19;4;20
+26;Università degli Studi di Catanzaro Magna Graecia;25;25;24;25;6;12;6;11
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;30;32;26;32;46;42;52;47
+28;Università degli Studi di Ferrara;11;11;11;11;29;64;27;64
+29;Università degli Studi di Firenze;4;5;3;5;9;6;10;8
+30;Università degli Studi di Foggia;26;26;26;26;17;17;17;17
+31;Università degli Studi di Genova;22;76;22;76;62;10;62;7
+32;Università degli Studi di Macerata;18;18;18;22;23;22;24;22
+33;Università degli Studi di Messina;4;6;5;4;11;16;9;18
+34;Università degli Studi di Milano Bicocca;4;3;4;4;2;3;5;2
+35;Università degli Studi di Milano Statale;19;19;18;18;4;4;4;5
+36;Università degli Studi di Modena e Reggio Emilia;3;9;2;9;11;1;58;5
+37;Università degli Studi di Padova;10;10;10;10;3;4;3;3
+38;Università degli Studi di Palermo;22;24;21;24;12;21;14;20
+39;Università degli Studi di Parma;1;0;1;1;2;3;1;2
+40;Università degli Studi di Pavia;8;8;8;8;19;21;19;20
+41;Università degli Studi di Perugia;6;6;6;6;10;8;9;10
+42;Università degli Studi di Pisa;5;6;5;5;4;8;4;10
+43;Università degli Studi di Reggio Calabria Mediterranea;14;15;12;15;20;10;24;16
+44;Università degli Studi di Roma Foro Italico;22;20;22;22;21;18;28;20
+45;Università degli Studi di Roma La Sapienza;10;9;10;9;17;18;19;18
+46;Università degli Studi di Roma Tor Vergata;16;18;16;16;9;8;11;11
+47;Università degli Studi di Roma Tre;1;1;1;3;3;5;5;2
+48;Università degli Studi di Salerno;5;5;6;5;4;2;3;5
+49;Università degli Studi di Sassari;8;7;9;9;61;85;18;43
+50;Università degli Studi di Siena;8;8;8;8;14;11;10;14
+51;Università degli Studi di Teramo;14;20;15;14;22;12;21;22
+52;Università degli Studi di Torino;2;2;4;3;14;3;91;90
+53;Università degli Studi di Trento;9;9;8;8;6;6;7;7
+54;Università degli Studi di Trieste;40;44;40;41;18;14;18;17
+55;Università degli Studi di Udine;3;4;3;4;2;3;2;3
+56;Università degli Studi di Urbino Carlo Bo;16;16;26;16;40;25;28;40
+57;Università degli Studi di Venezia Ca’ Foscari;7;7;7;7;15;15;15;15
+58;Università degli Studi di Verona;22;19;20;22;8;24;10;21
+59;Università della Calabria – Arcavacata di Rende (CS);5;5;5;5;4;4;4;3
+60;Università per Stranieri di Perugia;18;18;20;18;11;10;9;11
+61;Università per Stranieri di Siena;0;0;0;0;2;2;6;2
