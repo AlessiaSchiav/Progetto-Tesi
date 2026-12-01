@@ -14,7 +14,6 @@ Cosa fa:
   animazioni scroll-reveal, tentativi di recupero (retry/fallback http<->https)
   e cascata di cattura (FULL_PAGE -> TILED -> CAPPED_VIEWPORT).
 
-Ruolo nella pipeline e nella tesi:
   Fornisce l'immagine raster di riferimento ("visione normale") su cui operano
   la simulazione dei deficit visivi cromatici (Modulo 3) e la localizzazione/
   misurazione del contrasto raster WCAG 2.1 SC 1.4.3 (Modulo 4). La fissazione
@@ -50,7 +49,7 @@ Istruzioni da terminale, dipendenze e import:
        - playwright.sync_api : controllo sincrono di Chromium, navigazione,
          esecuzione script DOM/CSSOM e cattura screenshot.
 
-Note metodologiche per la sezione "Metodo" della tesi:
+Note metodologiche:
   - Viewport iniziale 1920x1080 e larghezza max 1920 px: riproduce l'area
     visibile senza scroll orizzontale; l'eventuale overflow orizzontale è
     registrato in `Dettaglio_Tentativi`.
@@ -418,7 +417,7 @@ SCHEME_FALLBACK_CODES = {
 # Il criterio overflow:hidden richiede dimensioni ampie per non toccare i tanti
 # piccoli contenitori (card, wrapper di immagini, clearfix) con overflow nascosto.
 # <html>/<body> non vengono mai considerati contenitori da escludere.
-# Nota progettuale sullo script che segue (non modificato):
+# Nota progettuale sullo script che segue:
 #  - Fase di lettura separata dalla scrittura (vedi docstring di modulo): la
 #    lista `heavy` è costruita senza alterare il DOM, poi trasformata in blocco.
 #  - Ordine dei test dal meno al più costoso: le condizioni geometriche/di stile
@@ -845,8 +844,7 @@ def launch_browser(playwright):
     """Avvia Chromium con gli argomenti anti-detection.
 
     Headless = nessuna finestra; si può usare Google Chrome di sistema con
-    BROWSER_CHANNEL="chrome". Cambiare browser/versione può modificare il
-    rendering: la versione di Chromium usata va registrata nel metodo della tesi.
+    BROWSER_CHANNEL="chrome". 
     """
     options = {"headless": True, "args": BROWSER_ARGS}
     if BROWSER_CHANNEL:
