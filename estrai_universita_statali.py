@@ -8,6 +8,25 @@ Interroga il portale MUR (fonte primaria per definire il perimetro degli
 atenei statali) e il portale CRUI (fonte secondaria usata solo per integrare
 eventuali indirizzi mancanti). Normalizza nomi, domini e URL, quindi salva il
 dataset ordinato in 'elenco_universita_statali.csv' (colonne: Nome;Indirizzo;Sito_Web).
+
+File in input:
+  - Nessun file locale in input: acquisisce dati via HTTP/HTML da:
+      * MUR: https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali
+      * CRUI: https://www.crui.it/atenei-e-rettori-crui.html
+
+Output generati:
+  - elenco_universita_statali.csv : file CSV (separatore ';', codifica UTF-8) 
+  contenente l'elenco pulito e ordinato per nome degli atenei statali, con colonne `Nome;Indirizzo;Sito_Web`.
+
+Istruzioni dipendenze e import:
+  1. Installazione dipendenze (se non già presenti):
+       pip install pandas requests beautifulsoup4
+  2. Import principali e relativo ruolo:
+       - csv, re, logging, urllib.parse.urlparse, typing : formattazione CSV,
+         pulizia stringhe/regex, parsing URL, log e tipizzazione statica.
+       - pandas : strutturazione tabellare (DataFrame), ordinamento ed export CSV.
+       - requests : richieste HTTP e gestione della sessione verso MUR e CRUI.
+       - bs4.BeautifulSoup : parsing dell'HTML e individuazione dei link/voci.
 """
 
 import csv
