@@ -2,68 +2,12 @@
 # -*- coding: utf-8 -*-
 
 """
-===============================================================================
-MODULO 1 — ESTRAZIONE DELL'ELENCO DELLE UNIVERSITÀ STATALI ITALIANE
-===============================================================================
+Modulo 1: Estrazione dell'elenco delle università statali italiane.
 
-Cosa fa:
-  Interroga le pagine istituzionali del MUR (fonte principale per l'elenco
-  delle università statali e relativi siti web) e della CRUI (fonte
-  complementare per recuperare eventuali indirizzi mancanti), applica filtri
-  di pulizia e normalizzazione, integra indirizzi/URL certificati e salva il
-  dataset ordinato in formato CSV.
-
-  Costituisce il primo stadio riproducibile della raccolta dati: definisce il
-  perimetro degli atenei statali italiani da sottoporre all'acquisizione
-  visiva (Modulo 2), alla simulazione CVD (Modulo 3) e all'analisi di
-  contrasto WCAG 2.1 SC 1.4.3 (Modulo 4).
-
-File in input:
-  - Nessun file locale in input: acquisisce dati via HTTP/HTML da:
-      * MUR: https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali
-      * CRUI: https://www.crui.it/atenei-e-rettori-crui.html
-
-Output generati:
-  - elenco_universita_statali.csv : file CSV (separatore ';', codifica UTF-8
-    con BOM) contenente l'elenco pulito e ordinato per nome degli atenei
-    statali, con colonne `Nome;Indirizzo;Sito_Web`.
-
-Istruzioni da terminale, dipendenze e import:
-  1. Installazione dipendenze (se non già presenti):
-       pip install pandas requests beautifulsoup4
-  2. Esecuzione standard dal terminale (dalla directory del progetto):
-       python estrai_universita_statali.py
-  3. Import principali e relativo ruolo:
-       - csv, re, logging, urllib.parse.urlparse, typing : formattazione CSV,
-         pulizia stringhe/regex, parsing URL, log e tipizzazione statica.
-       - pandas : strutturazione tabellare (DataFrame), ordinamento ed export CSV.
-       - requests : richieste HTTP e gestione della sessione verso MUR e CRUI.
-       - bs4.BeautifulSoup : parsing dell'HTML e individuazione dei link/voci.
-
-Impianto metodologico (ragionamento progettuale):
-  - Fonte primaria vs fonte complementare. Il perimetro del campione (quali
-    atenei entrano nello studio) è determinato esclusivamente dalla pagina MUR
-    «Università statali»: è la fonte con valore istituzionale più alto per la
-    qualifica di ateneo statale. La CRUI non amplia il perimetro; interviene
-    solo, a valle, come lookup per colmare un campo (`Indirizzo`) rimasto
-    vuoto. Questa asimmetria evita che l'unione di due elenchi eterogenei
-    (la CRUI comprende anche atenei non statali) contamini la popolazione di
-    riferimento.
-  - Chiave di identità = dominio. Poiché nome e URL degli atenei sono
-    scritti in modo non uniforme tra fonti (virgolette, spazi, "Università di"
-    vs "Università degli Studi di"), la deduplicazione non usa il nome ma un
-    identificativo di dominio (`dominio_identificativo`). Il dominio è
-    l'attributo più stabile e, soprattutto, è proprio ciò che i moduli
-    successivi utilizzano (screenshot, analisi).
-  - Correzioni dichiarative e non ad hoc nel flusso. Gli override manuali
-    (indirizzi, URL canonici, casi speciali) sono raccolti in dizionari e in
-    un'unica funzione (`applica_correzioni`) applicata DOPO la deduplicazione:
-    ogni intervento umano sui dati è così tracciabile, circoscritto e
-    revisionabile, invece di essere disperso nella logica di scraping.
-  - Esito deterministico a parità di input. A parità di HTML delle due
-    pagine il risultato è deterministico (ordine di inserimento del
-    dizionario "first wins" e ordinamento finale per `Nome`). Tuttavia le
-    pagine sono sorgenti vive: vedi limiti sotto.
+Interroga il portale MUR (fonte primaria per definire il perimetro degli
+atenei statali) e il portale CRUI (fonte secondaria usata solo per integrare
+eventuali indirizzi mancanti). Normalizza nomi, domini e URL, quindi salva il
+dataset ordinato in 'elenco_universita_statali.csv' (colonne: Nome;Indirizzo;Sito_Web).
 """
 
 import csv
@@ -78,11 +22,8 @@ from bs4 import BeautifulSoup
 
 
 # ============================================================================
-# STEP 1 — CONFIGURAZIONE DELLE FONTI, DEL FILE DI OUTPUT E DEGLI HEADER HTTP
+# CONFIGURAZIONE FONTI E OUTPUT
 # ============================================================================
-# Le costanti sono centralizzate in testa al modulo per rendere esplicito
-# (e quindi citabile nel capitolo metodologico) quali sono le uniche due
-# sorgenti remote del dataset e dove viene scritto l'unico artefatto di output.
 
 URL_CRUI = "https://www.crui.it/atenei-e-rettori-crui.html"
 
@@ -93,12 +34,8 @@ URL_MUR_STATALI = (
 
 OUTPUT_CSV = "elenco_universita_statali.csv"
 
-# User-Agent browser-like per evitare blocchi banali su portali istituzionali.
-# Motivazione: l'UA di default di `requests` ("python-requests/x.y") viene
-# talvolta respinto da WAF/CDN. Si tratta di una mitigazione minima, non di
-# elusione di controlli di accesso: le pagine sono pubbliche e la frequenza
-# di accesso è di sole due richieste per esecuzione. L'UA dichiara Chrome 124
-# su Windows, versione indicativa e non vincolante per il risultato.
+# Header browser standard per evitare blocchi su richieste con User-Agent
+# predefinito di python-requests da parte dei firewall dei portali istituzionali.
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -109,32 +46,14 @@ HEADERS = {
 
 
 # ============================================================================
-# STEP 2 — INDIRIZZI CERTIFICATI E CORREZIONI MANUALI DEGLI URL
+# DIZIONARI DI NORMALIZZAZIONE E FILTRI
 # ============================================================================
-# Scelta metodologica: l'elenco MUR fornisce l'inquadramento istituzionale e i
-# collegamenti ai siti, ma non sempre espone in modo uniforme l'indirizzo
-# postale. Il dizionario INDIRIZZI_PULITI garantisce coerenza e completezza
-# degli indirizzi per dominio istituzionale.
-#
-# Approfondimento:
-#   - Chiave = dominio di secondo livello (output di `estrai_dominio_base`,
-#     oppure `dominio_identificativo` per i casi speciali), valore = indirizzo
-#     in forma testuale libera. Non è normalizzato secondo uno standard
-#     (es. ISTAT/ANNCSU): la coerenza è garantita dalla curatela manuale,
-#     non da un vincolo formale.
-#   - Il dizionario è un SUPERSET del perimetro: contiene anche domini di enti
-#     non necessariamente statali (es. atenei privati o telematici). La
-#     presenza di una chiave NON implica appartenenza al campione: il
-#     perimetro resta stabilito solo dai link effettivamente presenti nella
-#     pagina MUR (vedi STEP 6). Le chiavi in eccesso non producono effetti.
-#   - Alcune voci duplicano lo stesso indirizzo con chiavi alternative
-#     (es. "uke.it"/"unikore.it", "uer.it"/"universitaeuropeadiroma.it",
-#     "casd.it"/"unicasd.difesa.it"): il dominio può comparire in varianti
-#     lungo la storia dell'ateneo e il lookup deve restare robusto.
-#   - Le due chiavi "unisob.na.it" e "unisob" non sono ridondanti per caso:
-#     `estrai_dominio_base("unisob.na.it")` produce "na.it" (vedi STEP 4), per
-#     cui il lookup standard fallirebbe; la chiave "unisob" è usata dal
-#     fallback per sottostringa in `trova_indirizzo` e in `applica_correzioni`.
+
+# Mappa dominio -> indirizzo postale verificato.
+# Le pagine web di MUR e CRUI non espongono gli indirizzi in modo strutturato
+# o uniforme; questo dizionario garantisce completezza e coerenza del campo.
+# Contiene anche enti non statali (es. atenei privati) perché funge solo da
+# tabella di lookup: il campione effettivo resta definito dai soli link MUR.
 
 INDIRIZZI_PULITI = {
     "univda.it": "Strada Cappuccini, 2A - 11100 Aosta",
@@ -230,36 +149,8 @@ INDIRIZZI_PULITI = {
 }
 
 
-# ============================================================================
-# STEP 3 — CORREZIONI MANUALI DEI SITI E REGOLE DI FILTRAGGIO
-# ============================================================================
-# Allinea URL istituzionali a quelli canonici/raggiungibili ed esclude link
-# non pertinenti (portali ministeriali/enti, social, pagine amministrative
-# come albo online o archivi) durante lo scraping.
-#
-# Approfondimento sul disegno del filtro (tre stadi in cascata, in
-# `scarica_mur_statali`):
-#   1. Filtro per HOST   -> DOMINI_NON_ATENEI_MUR (esclude link verso
-#      ministeri, social, aggregatori). Stadio economico e ad alta precisione:
-#      si applica per corrispondenza esatta di host o di suo sottodominio.
-#   2. Filtro per TESTO  -> TESTI_ESCLUSI_MUR (esclude voci amministrative
-#      che portano a siti di atenei ma non rappresentano l'ateneo, ad es.
-#      "albo online"). Serve perché lo stesso dominio dell'ateneo può
-#      comparire anche come link "di servizio" nella pagina.
-#   3. Filtro per PAROLA-CHIAVE -> PAROLE_ATENEO (richiede che il testo del
-#      link contenga una denominazione tipica). È il filtro di inclusione
-#      positiva e quindi il principale determinante del RICHIAMO (vedi limiti
-#      nel docstring di modulo).
-# La deduplicazione per dominio a valle (in `main`) assorbe i link ripetuti
-# allo stesso ateneo che superino i tre filtri.
-#
-# Nota su SITI_PULITI: contiene solo gli atenei per cui l'URL pubblicato dal
-# MUR non coincide con quello canonico/raggiungibile (es. sottodomini "web.",
-# omissione/presenza di "www.", slash finale). Il valore sostituisce l'URL
-# MUR in `applica_correzioni`: è un intervento umano sul dato di partenza e,
-# come tale, va dichiarato nella descrizione del metodo. L'URL finale, non
-# quello MUR grezzo, è quello che i Moduli 2-4 utilizzeranno.
-
+# Override per gli atenei il cui link pubblicato sul sito MUR non punta
+# direttamente alla homepage canonica (es. sottodomini "web." o redirect).
 SITI_PULITI = {
     "univpm.it": "https://www.univpm.it/",
     "univaq.it": "https://www.univaq.it/",
@@ -274,9 +165,7 @@ SITI_PULITI = {
     "unisa.it": "https://web.unisa.it/",
 }
 
-# Domini da non considerare mai come siti di ateneo (usato su CRUI e, come
-# base, anche su MUR). L'esclusione è per dominio + sottodomini
-# (`dominio_escluso`), quindi "x.com" non esclude per errore "unix.com".
+# Domini istituzionali, social o aggregatori da scartare durante lo scraping.
 DOMINI_ESCLUSI = {
     "mur.gov.it",
     "miur.gov.it",
@@ -292,9 +181,6 @@ DOMINI_ESCLUSI = {
     "google.com",
 }
 
-# Insieme più ampio, specifico della pagina MUR: all'elenco base si aggiunge
-# (unione di insiemi `|`) il dominio di portali del sistema scolastico e di
-# messaggistica, che nella pagina MUR compaiono come link di contorno.
 DOMINI_NON_ATENEI_MUR = DOMINI_ESCLUSI | {
     "pubblica.istruzione.it",
     "istruzione.it",
@@ -302,15 +188,9 @@ DOMINI_NON_ATENEI_MUR = DOMINI_ESCLUSI | {
     "telegram.me",
 }
 
-# Parole-chiave in minuscolo, confrontate con `nome.lower()`. Sono presenti
-# sia la forma accentata sia quella non accentata ("università"/"universita")
-# perché il testo dei link può perdere l'accento (encoding, trascrizioni
-# manuali); la forma non accentata è anche una sottostringa di "universitaria",
-# quindi cattura denominazioni come "Scuola Universitaria Superiore". Sono
-# presenti anche due varianti dell'apostrofo di "Sant'Anna" (ASCII e
-# tipografico) e acronimi (SISSA, GSSI, IUAV) per istituzioni che nel testo
-# del link potrebbero non riportare la parola "università".
-# Limite noto: è una lista positiva a copertura manuale.
+# Parole chiave per riconoscere i link a veri atenei nella pagina MUR ed
+# escludere link generici di navigazione. Include sia forme accentate che non,
+# oltre agli acronimi delle scuole superiori ad ordinamento speciale.
 PAROLE_ATENEO = (
     "università",
     "universita",
@@ -323,18 +203,13 @@ PAROLE_ATENEO = (
     "iuav",
 )
 
-# Testi che identificano link amministrativi interni alla pagina MUR.
+# Testi di link amministrativi interni presenti nella pagina MUR che puntano
+# ai domini degli atenei ma non rappresentano la homepage istituzionale.
 TESTI_ESCLUSI_MUR = (
     "albo online",
     "archivio disposizioni",
 )
 
-
-# Configurazione del logging eseguita a livello di modulo (effetto collaterale
-# all'import): accettabile perché il file è concepito come script autonomo
-# (`__main__`), non come libreria. Il formato con orario consente di
-# correlare le righe di log alla data di estrazione nelle note di
-# riproducibilità.
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -343,25 +218,14 @@ logging.basicConfig(
 
 
 # ============================================================================
-# STEP 4 — FUNZIONI DI UTILITÀ PER PULIZIA TESTI E NORMALIZZAZIONE DOMINI
+# FUNZIONI DI PULIZIA TESTI E NORMALIZZAZIONE DOMINI
 # ============================================================================
 
 def pulisci_testo(testo: Optional[str]) -> str:
-    """Sostituisce spazi non-breaking/zero-width, compatta gli spazi e rifila.
+    """Rimuove spazi non-breaking (\xa0), zero-width (\u200b) e punteggiatura ai bordi.
 
-    Ragionamento:
-      - Il testo estratto da HTML contiene spesso U+00A0 (spazio non separabile)
-        e U+200B (zero-width space): sono invisibili ma rompono i confronti
-        tra stringhe e la deduplicazione. U+00A0 viene mappato a spazio normale
-        (mantiene la separazione tra parole), U+200B viene rimosso (non
-        separa nulla).
-      - `\\s+` -> " " collassa tabulazioni, a-capo e sequenze di spazi.
-      - Il `strip` finale rimuove anche punteggiatura di contorno (virgola,
-        punto e virgola, trattini, pipe) tipica dei separatori di elenchi
-        HTML: il nome risultante è quindi privo di residui del layout.
-    Limite: la rimozione di "-" e "–" dai bordi non intacca trattini interni
-    (es. "Roma - Tor Vergata"), ma elimina un eventuale trattino finale
-    legittimo; per le denominazioni degli atenei il caso è trascurabile.
+    I caratteri invisibili estratto dall'HTML possono alterare i confronti tra
+    stringhe e sporcare l'export CSV.
     """
     if not testo:
         return ""
@@ -374,14 +238,8 @@ def pulisci_testo(testo: Optional[str]) -> str:
 def pulisci_nome_ateneo(nome: str) -> str:
     """Rimuove virgolette tipografiche/doppie e normalizza la denominazione.
 
-    Ragionamento: alcune denominazioni compaiono racchiuse tra virgolette
-    (es. nomi propri tra virgolette doppie ASCII o tipografiche). Poiché il
-    CSV finale è scritto con `QUOTE_NONE` (vedi `main`), le virgolette
-    residue nel campo Nome non potrebbero essere distinte dal quoting del
-    formato e sarebbero una fonte di corruzione del file. Vengono tolte solo
-    se avvolgono l'INTERA stringa; le doppie virgolette interne ("") sono
-    ridotte a una sola. Eventuali virgolette interne singole non sono
-    toccate.
+    Poiché il CSV viene esportato con quoting=csv.QUOTE_NONE, eventuali
+    virgolette nel campo Nome causerebbero errori di parsing nei fogli di calcolo.
     """
     nome = pulisci_testo(nome)
 
@@ -395,13 +253,7 @@ def pulisci_nome_ateneo(nome: str) -> str:
 
 
 def estrai_host(url: str) -> str:
-    """Estrae l'hostname in minuscolo senza eventuale prefisso 'www.'.
-
-    Nota: si usa `urlparse(...).netloc`, che conserva eventuale porta o
-    credenziali. Per gli URL istituzionali di questo dataset il caso non
-    si presenta; per URL privi di schema (`netloc` vuoto) il risultato è la
-    stringa vuota, che i chiamanti trattano come "dominio non valido".
-    """
+    """Estrae l'hostname in minuscolo senza eventuale prefisso 'www.'."""
     host = urlparse(url.lower()).netloc
 
     if host.startswith("www."):
@@ -411,19 +263,12 @@ def estrai_host(url: str) -> str:
 
 
 def estrai_dominio_base(url: str) -> str:
-    """Ricava il dominio di secondo/primo livello (es. 'sub.unimi.it' -> 'unimi.it').
-
-    Euristica: si prendono le ultime due etichette dell'host. Funziona
-    correttamente per i domini degli atenei (".it", ".eu") e consente di
-    unificare sottodomini diversi (es. "web.unisa.it" e "www.unisa.it" ->
-    "unisa.it").
-    LIMITE (importante): non usa la Public Suffix List, quindi per suffissi
-    composti restituisce un valore troppo generico. Esempi rilevanti nel
-    dataset: "unisob.na.it" -> "na.it" (suffisso provinciale) e
-    "unicasd.difesa.it" -> "difesa.it" (sottodominio istituzionale). Il
-    primo caso è gestito da fallback per sottostringa ("unisob"), il secondo
-    da `dominio_identificativo`. Una collisione non gestita (due atenei con
-    stesso suffisso composto) produrrebbe una falsa deduplicazione.
+    """Ricava il dominio di secondo livello (es. 'web.unisa.it' -> 'unisa.it').
+    
+    Consente di unificare sottodomini diversi appartenenti allo stesso ateneo.
+    Nota: per suffissi composti come '.na.it' (unisob.na.it) o '.difesa.it'
+    (unicasd.difesa.it) sono previsti fallback dedicati in trova_indirizzo e
+    dominio_identificativo.
     """
     host = estrai_host(url)
     parti = host.split(".")
@@ -435,13 +280,11 @@ def estrai_dominio_base(url: str) -> str:
 
 
 def dominio_identificativo(url: str) -> str:
-    """Restituisce una chiave di dominio univoca per deduplicare gli atenei.
-
-    Estende `estrai_dominio_base` con il solo caso speciale CASD (Centro Alti
-    Studi per la Difesa), che ha due host equivalenti ("casd.it" e
-    "unicasd.difesa.it") da ricondurre alla stessa chiave: senza questa
-    mappatura il secondo ricadrebbe in "difesa.it" (vedi sopra) e lo stesso
-    ente risulterebbe duplicato o non riconoscibile.
+    """Restituisce una chiave univoca di dominio usata per deduplicare gli atenei.
+    
+    Il dominio è più stabile rispetto alla denominazione testuale (che spesso
+    varia tra 'Università di...' e 'Università degli Studi di...'). Gestisce
+    inoltre l'alias del CASD ('casd.it' / 'unicasd.difesa.it').
     """
     host = estrai_host(url)
 
@@ -453,10 +296,9 @@ def dominio_identificativo(url: str) -> str:
 
 def dominio_escluso(host: str, domini: set) -> bool:
     """Verifica se l'host coincide con un dominio escluso o è un suo sottodominio.
-
-    Il confronto con il prefisso "." evita falsi positivi di tipo suffisso
-    (es. "notmur.gov.it" non coincide con "mur.gov.it"), che si
-    avrebbero con un semplice `endswith(dominio)`.
+    
+    Il controllo con il punto iniziale ('.' + dominio) evita falsi positivi
+    su domini che terminano con le stesse lettere (es. 'x.com' vs 'unix.com').
     """
     return any(
         host == dominio or host.endswith("." + dominio)
@@ -465,14 +307,7 @@ def dominio_escluso(host: str, domini: set) -> bool:
 
 
 def trova_indirizzo(url: str) -> str:
-    """Recupera l'indirizzo certificato associato al dominio dell'ateneo.
-
-    Strategia a due livelli: (1) lookup per dominio base in INDIRIZZI_PULITI;
-    (2) se fallisce e l'URL contiene "unisob", fallback per sottostringa
-    (necessario perché "unisob.na.it" si riduce a "na.it", vedi
-    `estrai_dominio_base`). Se non trova nulla restituisce stringa vuota
-    (nessuna eccezione): sarà la fase di fallback CRUI a tentare di colmare.
-    """
+    """Cerca l'indirizzo certificato associato all'URL dell'ateneo."""
     dominio = estrai_dominio_base(url)
 
     indirizzo = INDIRIZZI_PULITI.get(dominio, "")
@@ -484,33 +319,14 @@ def trova_indirizzo(url: str) -> str:
 
 
 # ============================================================================
-# STEP 5 — SCRAPING E INDICIZZAZIONE DEL PORTALE CRUI (FONTE COMPLEMENTARE)
+# SCRAPING DELLE FONTI (CRUI E MUR)
 # ============================================================================
-# Ruolo: la CRUI NON definisce il perimetro (vedi docstring di modulo); è
-# acquisita per prima in `main` per costruire un indice di lookup per
-# dominio. Qualsiasi errore di rete/parsing degrada solo il fallback, non
-# interrompe la pipeline (a differenza di quanto accade per il MUR).
 
 def scarica_crui(session: requests.Session) -> List[Dict[str, str]]:
-    """Estrae voci di atenei dal portale CRUI come supporto per i campi mancanti.
-
-    Euristica di estrazione: si scorrono gli elementi `li`, `p`, `div`; per
-    ciascuno si considera il primo link con href e si accetta la voce solo
-    se il testo contiene "Rettore:", "Rettrice:" o "Università", segnali
-    tipici della scheda di un ateneo CRUI. Il nome è il testo che precede
-    l'etichetta del rettore.
-    Limiti metodologici:
-      - Gli elementi HTML sono annidati: un contenitore `div` che racchiude
-        più schede produrrebbe una voce con il primo link del blocco e un
-        "nome" composto da testo non pertinente. L'effetto è contenuto
-        dalla deduplicazione "first wins" in `indicizza_crui`, ma non
-        eliminato: il lookup per dominio è quindi affidabile solo nella
-        misura in cui il markup separa le schede.
-      - Gli href non assoluti sono scartati (come per il MUR).
-      - Eccezioni catturate in modo generico: in caso di errore si registra
-        il log e si restituisce l'elenco parziale (potenzialmente vuoto),
-        senza segnalare all'utente un degrado della qualità del dataset oltre
-        al messaggio di log.
+    """Estrae i record dal portale CRUI come fonte complementare per gli indirizzi.
+    
+    La CRUI include anche università non statali, quindi non viene usata per
+    definire il campione ma solo per costruire una mappa di lookup per dominio.
     """
     logging.info("Scraping dinamico dal portale CRUI...")
 
@@ -552,7 +368,7 @@ def scarica_crui(session: requests.Session) -> List[Dict[str, str]]:
 
             if dominio_escluso(estrai_host(href), DOMINI_ESCLUSI):
                 continue
-
+            # Isola la denominazione dell'ateneo troncando prima dell'indicazione del rettore
             nome = testo.split("Rettore:")[0]
             nome = nome.split("Rettrice:")[0]
             nome = pulisci_nome_ateneo(nome)
@@ -577,13 +393,10 @@ def scarica_crui(session: requests.Session) -> List[Dict[str, str]]:
 def indicizza_crui(
     dati_crui: List[Dict[str, str]]
 ) -> Dict[str, Dict[str, str]]:
-    """Indicizza i record CRUI per dominio identificativo per un lookup rapido.
-
-    Politica "first wins": in presenza di più record con lo stesso dominio si
-    conserva il primo incontrato (ordine del documento HTML). La scelta è
-    deterministica ma arbitraria rispetto alla qualità del record.
-    Complessità: O(n) in costruzione, O(1) in interrogazione, contro un
-    O(n·m) di una scansione lineare per ogni ateneo MUR.
+    """Indicizza i record CRUI per dominio identificativo (O(1) in ricerca).
+    
+    Mantiene la prima occorrenza incontrata nel documento ('first wins') per
+    evitare che contenitori HTML annidati sovrascrivano record già estratti.
     """
     indice = {}
 
@@ -602,28 +415,18 @@ def indicizza_crui(
 
 
 # ============================================================================
-# STEP 6 — SCRAPING DEL PORTALE MUR (FONTE PRINCIPALE PER UNIVERSITÀ STATALI)
+# SCRAPING DEL PORTALE MUR (FONTE PRINCIPALE PER UNIVERSITÀ STATALI)
 # ============================================================================
 
 def scarica_mur_statali(
     session: requests.Session,
 ) -> List[Dict[str, str]]:
-    """Estrae i collegamenti alle università statali dalla pagina ufficiale MUR.
-
-    Ragionamento: la pagina MUR è un elenco di link a siti di ateneo. Ogni
-    anchor con href assoluto è un candidato, poi sottoposto ai tre filtri in
-    cascata descritti allo STEP 3 (host, testo escluso, parola-chiave); il
-    testo dell'anchor, ripulito, diventa il campo `Nome`.
-    Soglia `len(nome) <= 5`: scarta anchor con testo troppo breve per essere
-    una denominazione (es. "Sito", "Vai", icone), riducendo il rumore prima
-    dei filtri semantici più costosi.
-    Gestione errori: a differenza della CRUI, un fallimento qui produce lista
-    vuota e `main` interrompe senza scrivere il CSV (fail-fast sulla fonte
-    primaria): preferibile produrre nessun dataset piuttosto che un
-    dataset silenziosamente privo del perimetro.
-    Limite: il perimetro è funzione del testo dei link; se il MUR modifica
-    l'etichetta di un ateneo fino a non contenere alcuna PAROLA_ATENEO,
-    quell'ateneo uscirebbe dal campione senza segnalazione.
+    """Estrae l'elenco ufficiale delle università statali dal portale MUR.
+    
+    Applica tre filtri in cascata su ogni anchor:
+    1. Esclusione per dominio (portali ministeriali, social, ecc.);
+    2. Esclusione per testo amministrativo ('albo online', ecc.);
+    3. Inclusione positiva tramite parole chiave di ateneo (PAROLE_ATENEO).
     """
     logging.info("Scraping dal portale MUR - UNIVERSITÀ STATALI...")
 
@@ -690,47 +493,26 @@ def scarica_mur_statali(
 
 
 # ============================================================================
-# STEP 7 — APPLICAZIONE DELLE CORREZIONI ISTITUZIONALI FINALI
+# APPLICAZIONE DELLE CORREZIONI ISTITUZIONALI FINALI
 # ============================================================================
 
 def applica_correzioni(item: Dict[str, str]) -> None:
-    """Uniforma indirizzi certificati, casi speciali (es. CASD) e URL istituzionali.
-
-    Modifica `item` IN PLACE (ritorna None). L'ordine delle operazioni è
-    significativo:
-      1. Indirizzo certificato (basato su dominio e, per Suor Orsola Benincasa,
-         su sottostringa).
-      2. Caso speciale CASD: sovrascrive sito e indirizzo con i valori
-         canonici. Viene PRIMA della correzione generica degli URL così che
-         il valore canonico non venga alterato da regole successive.
-      3. Correzione degli URL tramite SITI_PULITI, con `break` alla prima
-         corrispondenza.
-      4. Pulizia finale del nome.
-    Limiti:
-      - Il confronto in (3) è per SOTTOSTRINGA sull'URL minuscolo
-        (`dominio_corretto in sito.lower()`) e non per host esatto: è
-        sufficiente per i domini del campione, ma in teoria potrebbe
-        corrispondere a URL non pertinenti che contengano la stessa stringa.
-      - Il test CASD sul solo nome ("casd" in Nome) è volutamente largo:
-        massimizza il richiamo per un ente con denominazioni diverse, ma
-        potrebbe catturare nomi non correlati contenenti quella sequenza.
+    """Applica gli override manuali su indirizzi, casi speciali e URL canonici.
+    
+    Viene eseguita dopo la deduplicazione in modo da centralizzare e rendere
+    facilmente ispezionabili tutte le correzioni puntuali sui dati grezzi.
     """
     sito = item.get("Sito_Web", "")
     dominio = dominio_identificativo(sito)
 
-    # Indirizzo certificato
-    # Caso Suor Orsola Benincasa: il dominio base risulterebbe "na.it"
-    # (vedi `estrai_dominio_base`), quindi il riconoscimento avviene per
-    # sottostringa su dominio o URL.
+    # 1. Allineamento indirizzo certificato
     if "unisob" in dominio or "unisob" in sito.lower():
         item["Indirizzo"] = INDIRIZZI_PULITI["unisob.na.it"]
     elif dominio in INDIRIZZI_PULITI:
         item["Indirizzo"] = INDIRIZZI_PULITI[dominio]
 
     
-    # CASD
-    # Doppio riconoscimento (per URL e per nome): il CASD è raggiungibile da
-    # più host e la sua denominazione può non contenere il dominio.
+    # 2. Caso speciale CASD (raggiungibile da più domini e denominazioni)
     if (
         "casd.it" in sito.lower()
         or "unicasd.difesa.it" in sito.lower()
@@ -740,10 +522,7 @@ def applica_correzioni(item: Dict[str, str]) -> None:
         item["Indirizzo"] = INDIRIZZI_PULITI["unicasd.difesa.it"]
         dominio = "unicasd.difesa.it"
 
-    # Correzioni URL istituzionali
-    # Il `break` interrompe alla prima chiave corrispondente: l'ordine di
-    # inserimento in SITI_PULITI è quindi parte della semantica (qui le
-    # chiavi sono mutuamente esclusive, per cui non vi sono ambiguità).
+    # 3. Normalizzazione URL verso le homepage canoniche/raggiungibili
     for dominio_corretto, url_corretto in SITI_PULITI.items():
         if dominio_corretto in sito.lower():
             item["Sito_Web"] = url_corretto
@@ -759,7 +538,7 @@ def applica_correzioni(item: Dict[str, str]) -> None:
 def main():
     """Coordina scraping MUR/CRUI, deduplicazione, correzioni ed export CSV.
 
-    Sequenza e motivazioni:
+    Sequenza:
       1. CRUI per prima (fonte complementare, fallimento non bloccante).
       2. MUR (fonte primaria): se vuota, interruzione senza CSV.
       3. Deduplicazione per dominio identificativo, "first wins": il primo
@@ -768,11 +547,6 @@ def main():
       5. Correzioni manuali (`applica_correzioni`) DOPO la deduplicazione,
          per applicarle una sola volta per ateneo e non su record scartati.
       6. Pulizia finale, ordinamento ed export.
-    Ordinamento: `sort_values(by="Nome")` è lessicografico per codepoint
-    Unicode (maiuscole prima delle minuscole, lettere accentate dopo "Z"):
-    non è un ordinamento secondo le regole di collazione italiane. Serve a
-    rendere stabile e confrontabile il CSV tra esecuzioni, non a offrire un
-    ordine linguistico.
     """
     session = requests.Session()
 
@@ -791,6 +565,7 @@ def main():
         )
         return
 
+    # Deduplicazione per dominio identificativo (mantiene la prima occorrenza MUR)
     atenei = {}
 
     for mur_item in dati_mur:
@@ -811,7 +586,7 @@ def main():
             "Sito_Web": sito_mur,
         }
 
-        # CRUI viene usato solo se manca l'indirizzo
+        # Fallback su CRUI solo se l'indirizzo non è stato risolto dal lookup MUR
         if not item["Indirizzo"]:
             crui_item = crui_per_dominio.get(dominio)
 
@@ -823,7 +598,7 @@ def main():
 
         atenei[dominio] = item
 
-    # Correzioni manuali
+    # Applicazione delle correzioni manuali sui record univoci
     for item in atenei.values():
         applica_correzioni(item)
 
@@ -844,11 +619,7 @@ def main():
         ]
     ]
 
-    # Pulizia finale del nome
-    # Rimozione di virgolette e backslash residui: con QUOTE_NONE questi
-    # caratteri richiederebbero escaping e renderebbero il CSV fragile nei
-    # fogli di calcolo. Applicata dopo `applica_correzioni` per includere
-    # anche i nomi eventualmente modificati.
+    # Ulteriore pulizia di virgolette/backslash residui per compatibilità con QUOTE_NONE
     df["Nome"] = (
         df["Nome"]
         .astype(str)
@@ -859,18 +630,12 @@ def main():
         .str.strip()
     )
 
-    # Ordinamento
+    # Ordinamento deterministico per nome ateneo
     df = df.sort_values(
         by="Nome"
     ).reset_index(drop=True)
 
-    # Esportazione (QUOTE_NONE con escapechar e utf-8-sig per compatibilità fogli di calcolo)
-    # Scelte di formato: separatore ';' (convenzione dei fogli di calcolo in
-    # locale italiano, dove la virgola è separatore decimale); BOM UTF-8 per
-    # il riconoscimento corretto delle lettere accentate in Excel; terminatore
-    # di riga "\n" per output identico tra sistemi operativi. Con QUOTE_NONE un
-    # eventuale ';' nei campi verrebbe preceduto da escapechar anziché
-    # racchiuso tra virgolette: le correzioni a monte evitano che accada.
+    # Export con separatore ';' 
     df.to_csv(
         OUTPUT_CSV,
         sep=";",
