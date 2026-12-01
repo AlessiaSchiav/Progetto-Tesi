@@ -1,153 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-===============================================================================
-MODULO 2 — ACQUISIZIONE AUTOMATIZZATA DEGLI SCREENSHOT DELLE HOMEPAGE
-===============================================================================
+Modulo 2: Acquisizione automatizzata degli screenshot delle homepage.
 
-Cosa fa:
-  Automatizza tramite browser headless (Chromium via Playwright) il caricamento
-  delle homepage delle università statali e l'acquisizione di screenshot a
-  pagina intera (full-page) a larghezza fissa di 1920 px, gestendo banner
-  cookie, scorrimento per il lazy loading delle immagini, sblocco di layout
-  bloccati a singola schermata (es. slide/sezioni a 100vh), attivazione di
-  animazioni scroll-reveal, tentativi di recupero (retry/fallback http<->https)
-  e cascata di cattura (FULL_PAGE -> TILED -> CAPPED_VIEWPORT).
+Automatizza tramite Chromium headless (Playwright) il caricamento delle homepage
+degli atenei e lo scatto di screenshot a pagina intera (larghezza fissa 1920 px).
+Gestisce banner cookie, lazy loading delle immagini, sblocco di layout bloccati a
+singola schermata (es. 100vh), animazioni scroll-reveal, retry con fallback
+http <-> https e strategia a cascata per la cattura (FULL_PAGE -> TILED -> CAPPED_VIEWPORT).
 
-  Fornisce l'immagine raster di riferimento ("visione normale") su cui operano
-  la simulazione dei deficit visivi cromatici (Modulo 3) e la localizzazione/
-  misurazione del contrasto raster WCAG 2.1 SC 1.4.3 (Modulo 4). La fissazione
-  del viewport iniziale a 1920x1080 garantisce replicabilità e uniformità del
-  campione visivo tra tutti gli atenei.
-
-File in input:
-  - elenco_universita_statali.csv : elenco degli atenei con almeno le colonne
-    `Nome` e `Sito_Web` (separatore ';', codifica UTF-8 con BOM).
-
-Output generati:
-  - screenshot_universita/ : cartella contenente i file PNG numerati a pagina
-    intera (`<NN>_<slug_ateneo>.png`), con larghezza massima pari a 1920 px.
-  - report_download_screenshot.csv : file CSV di tracciamento metodologico e
-    tecnico (separatore ';') con esito, URL finale, metodo di cattura,
-    eventuale troncamento, sblocco layout, elementi scroll-reveal attivati,
-    stato cookie banner, rilevamento sfide anti-bot e log dettagliato.
-
-Istruzioni da terminale, dipendenze e import:
-  1. Installazione dipendenze e browser Chromium:
-       pip install playwright pandas pillow
-       playwright install chromium
-  2. Esecuzione dal terminale:
-       python screenshot_universita.py
-     (Non richiede argomenti obbligatori; legge la configurazione dalle costanti
-     del modulo).
-  3. Import principali e relativo ruolo:
-       - io, re, sys, time, unicodedata, dataclasses, datetime, pathlib : slug
-         file, regex, pause/timeout, strutture dati, timestamp e percorsi.
-       - pandas : lettura del CSV degli atenei e salvataggio del report finale.
-       - PIL (Image) : ricomposizione a tasselli (TILED), controllo/ritaglio
-         a 1920 px e disattivazione del limite decompression-bomb su pagine alte.
-       - playwright.sync_api : controllo sincrono di Chromium, navigazione,
-         esecuzione script DOM/CSSOM e cattura screenshot.
-
-Note metodologiche:
-  - Viewport iniziale 1920x1080 e larghezza max 1920 px: riproduce l'area
-    visibile senza scroll orizzontale; l'eventuale overflow orizzontale è
-    registrato in `Dettaglio_Tentativi`.
-  - Scroll-reveal e sblocco layout 100vh: rendono visibili contenuti nascosti da
-    animazioni on-scroll o impilamenti a schermata singola, tracciando l'intervento
-    in `Elementi_Rivelati` e `Layout_Sbloccato`.
-  - Banner cookie e fallback di schema: tracciati in `Cookie_Banner` e
-    `Fallback_Schema`; per default `FALLBACK_ON_SSL_ERRORS = False` perché gli
-    errori di certificato/TLS sono essi stessi osservazioni rilevanti.
-  - Metodo TILED: neutralizza elementi `fixed`/`sticky` e sfondi `background-attachment: fixed`
-    prima di comporre i tasselli, evitando ripetizioni artificiali dell'header.
-
-Ragionamento progettuale (perché la pipeline è fatta così):
-  - Ordine delle fasi in `capture_screenshot`. La sequenza è: navigazione ->
-    quiete di rete (best effort) -> chiusura banner cookie -> stabilizzazione
-    DOM -> scroll lento (lazy loading) -> rilevazione anti-bot -> sblocco layout
-    (condizionato) -> scroll-reveal -> limitazione della larghezza a 1920 px ->
-    pausa finale -> scatto -> controllo post-scatto. Ogni passo dipende dal
-    precedente: il banner va chiuso prima dello scroll (altrimenti oscura il
-    contenuto e può bloccare lo scroll della pagina); lo scroll va fatto prima
-    dello scatto per innescare i caricamenti pigri; lo scroll-reveal deve venire
-    DOPO l'ultimo scroll perché alcune librerie (AOS con `once:false`)
-    rinascondono gli elementi quando si risale in cima; la larghezza si fissa
-    per ultima per non interferire con il calcolo dell'altezza dello sblocco.
-  - Lettura prima, scrittura poi (script JavaScript). Nei frammenti JS iniettati
-    le letture di stile/geometria (`getComputedStyle`, `offsetWidth`, `scrollHeight`)
-    sono raccolte in un ciclo e le scritture (`style.setProperty`) applicate in un
-    ciclo successivo. Alternare letture e scritture elemento per elemento
-    costringerebbe il motore di rendering a ricalcolare il layout a ogni
-    lettura (layout thrashing, costo O(n^2) in pagine con migliaia di nodi).
-  - Contesto isolato per tentativo. Ogni tentativo usa un `browser.new_context`
-    nuovo e lo chiude nel `finally`: nessun cookie, cache o localStorage si
-    trasferisce tra tentativi o tra atenei, quindi ogni misura parte dallo
-    stesso stato "primo accesso". Il costo (ricarica a freddo) è accettato in
-    cambio dell'indipendenza dei campioni.
-  - Cascata di cattura a costo/rischio crescente. FULL_PAGE è il metodo di
-    riferimento (una sola immagine coerente nel tempo); TILED è il ripiego per
-    pagine oltre il limite di dimensione delle texture di Chromium
-    (16.384 px per lato) e lavora a tasselli da 8.000 px incollati su una tela
-    pre-allocata (picco di RAM ~ tela + un tassello); CAPPED_VIEWPORT è
-    l'ultima risorsa. Il metodo effettivamente usato è sempre registrato in
-    `Metodo_Screenshot`, così l'analisi può stratificare i risultati.
-  - Larghezza fissa e scala 1:1. Il viewport è 1920x1080 e non è impostato
-    `device_scale_factor`, quindi vale il default 1: un pixel dell'immagine
-    corrisponde a un pixel CSS. Questa proprietà è importante per i Moduli 3-4,
-    perché le soglie dimensionali (altezza dei tratti, area delle regioni
-    testuali) sono espresse in pixel raster e non in unità tipografiche.
-
-Limiti metodologici e minacce alla validità (materiale per la discussione):
-  - L'immagine NON è la pagina "così come la vede l'utente al primo caricamento".
-    Gli interventi attivi (sblocco 100vh, forzatura di opacity/transform,
-    neutralizzazione di fixed/sticky, clamp della larghezza) modificano il
-    rendering per ottenere un'immagine completa. Ciò migliora la copertura ma
-    può rivelare testo che l'utente non vedrebbe subito, o spostare elementi:
-    il contrasto misurato su tali regioni descrive lo stato forzato, non quello
-    di default. Gli interventi sono tracciati nel report per poter escludere o
-    stratificare le pagine interessate.
-  - Euristiche con soglie empiriche. I parametri UNLOCK_* (1,15; 0,85; 800x400;
-    50 px), le 6 pressioni di PageDown e il limite di 3 passate dello sblocco
-    leggero derivano da prove su casi concreti (nel codice è citato il caso
-    Salerno): sono tarati sul campione e non validati su un insieme indipendente.
-    Rischio di overfitting sul caso di sviluppo e di falsi positivi/negativi
-    su layout atipici.
-  - Stato volatile delle homepage. Caroselli, banner promozionali, notizie e
-    video in autoplay cambiano nel tempo e tra esecuzioni: lo screenshot è un
-    campione puntuale (registrato in `Timestamp`), non una grandezza stabile.
-    `animations="disabled"` congela le animazioni CSS nello scatto ma non
-    stabilizza i contenuti dinamici gestiti via JavaScript.
-  - Banner cookie. La chiusura è euristica (testi IT/EN e selettori di CMP noti):
-    un banner non riconosciuto resta nello scatto e può occultare o alterare
-    il contrasto di parti della pagina; viceversa l'accettazione dei cookie può
-    caricare contenuti di terze parti non presenti al primo accesso. Lo stato è
-    in `Cookie_Banner` (CLICKED/NOT_FOUND/ERROR) ma NOT_FOUND non distingue
-    "nessun banner" da "banner non riconosciuto".
-  - Anti-bot e CAPTCHA. La rilevazione è una ricerca di sottostringhe in URL,
-    titolo e (per pagine con poco testo) corpo visibile; non risolve né elude
-    le sfide. Un esito SUCCESS può quindi riferirsi a una pagina di sfida,
-    segnalata solo da `Anti_Bot_Rilevato`; risposte 403 immediate sono invece
-    classificate come errore non ritentabile (FAILED). Le pagine marcate vanno
-    ispezionate a mano ed eventualmente escluse dal campione di analisi.
-  - Elementi fixed/sticky. In FULL_PAGE restano nella posizione del viewport di
-    cattura (possono comparire una sola volta, in cima o in sovrimpressione);
-    in TILED sono resi `absolute`/`relative`, con possibile spostamento o
-    cambio di aspetto (es. header sticky che torna nel flusso).
-  - Troncamento. Oltre MAX_STITCH_HEIGHT_PX (50.000 px) l'immagine è tagliata
-    (`Screenshot_Troncato = YES`): le regioni in fondo (tipicamente il footer)
-    non entrano nell'analisi di contrasto.
-  - Dipendenza da rete e geografia. Esito e contenuto possono variare con
-    posizione dell'IP (geo-blocking, banner diversi) e con la versione di
-    Chromium usata; `locale`/`timezone_id` sono impostati su it-IT/Europe/Rome
-    ma non garantiscono l'identica risposta lato server.
-  - Persistenza del report. Il CSV di report è scritto una sola volta a fine
-    esecuzione: un'interruzione a metà lascia i PNG ma non il report (non c'è
-    ripresa incrementale). Le immagini sono sovrascritte a ogni esecuzione.
-  - Numerazione dei file. Il prefisso `<NN>` deriva dalla posizione nel CSV
-    del Modulo 1 (ordinato per `Nome`): l'aggiunta o la rimozione di un ateneo
-    sposta la numerazione. I moduli successivi devono perciò associare i
-    risultati tramite il nome file completo e non il solo indice.
+Input:  elenco_universita_statali.csv (colonne: Nome;Indirizzo;Sito_Web)
+Output: screenshot_universita/<NN>_<slug>.png + report_download_screenshot.csv
 """
 
 from __future__ import annotations
@@ -167,90 +30,57 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
-# Le immagini elaborate sono generate dallo script stesso (fiduciarie): si disattiva
-# il controllo "decompression bomb" di Pillow, che altrimenti segnalerebbe come
-# sospette le pagine molto alte (es. 1920x50.000 px).
+# Disattiva il limite decompression-bomb di Pillow per consentire l'elaborazione
+# di screenshot molto alti (es. 1920x50.000 px) generati dallo script stesso.
 Image.MAX_IMAGE_PIXELS = None
 
-# --------------------------------------------------------------------------- #
-# STEP 1 — CONFIGURAZIONE DI PERCORSI, VIEWPORT, SCROLL, RETRY E ANTI-BOT
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# CONFIGURAZIONE PERCORSI, VIEWPORT E PARAMETRI DI ACQUISIZIONE
+# ============================================================================
 INPUT_CSV = Path("elenco_universita_statali.csv")
 OUTPUT_DIR = Path("screenshot_universita")
 REPORT_CSV = Path("report_download_screenshot.csv")
 
 
 CSV_SEPARATOR = ";"
-# Viewport iniziale Full HD: è la risoluzione desktop più diffusa e fissa il
-# punto di rottura responsive in modo uniforme per tutti gli atenei (layout
-# "desktop", non mobile). Altezza 1080 px = riferimento per 100vh e per le
-# soglie UNLOCK_*. Nota: nessun `device_scale_factor` (default 1) -> 1 px
-# immagine = 1 px CSS; con schermi HiDPI i bordi del testo avrebbero più
-# livelli di grigio intermedi e le stime di contrasto raster cambierebbero.
+# Viewport desktop Full HD (scale factor default = 1 -> 1 px immagine = 1 px CSS)
 VIEWPORT = {"width": 1920, "height": 1080}
 MAX_WIDTH_PX = VIEWPORT["width"]  # larghezza massima di ogni screenshot / clip
 
-# Timeout: 45 s per goto() è un compromesso tra siti istituzionali lenti e
-# durata complessiva (fino a MAX_ATTEMPTS tentativi per URL, più eventuale
-# fallback di schema). "networkidle" e "load" sono volutamente BEST EFFORT:
-# siti con polling, chat o analytics non raggiungono mai la quiete di rete, e
-# bloccarsi su tale evento produrrebbe falsi fallimenti.
-# Navigazione e caricamento
+# Timeout: "networkidle" e "load" sono gestiti in best-effort perché siti con
+# analytics o chat attive potrebbero non raggiungere mai la quiete di rete.
 NAVIGATION_TIMEOUT_MS = 45_000    # timeout massimo di goto() e delle operazioni
 NETWORK_IDLE_TIMEOUT_MS = 10_000  # attesa (best effort) della quiete di rete
 LOAD_STATE_TIMEOUT_MS = 10_000    # attesa (best effort) dell'evento "load" prima dello scroll
 DOM_STABILIZE_PAUSE_MS = 2_000    # pausa di cortesia per stabilizzare il DOM
 
-# Con passo 600 px < altezza viewport (1080 px) ogni zona della pagina entra
-# almeno una volta nell'area visibile con sovrapposizione, condizione
-# necessaria per attivare IntersectionObserver e `loading="lazy"`. La pausa di
-# 300 ms per passo lascia iniziare il fetch delle immagini; il limite di 200
-# passi (~120.000 px) è un freno contro lo scroll infinito.
-# Scroll e lazy loading
+# Scroll graduale: passo < altezza viewport (600 < 1080) per far entrare ogni fascia
+# nell'area visibile e attivare IntersectionObserver / loading="lazy".
 SCROLL_STEP_PX = 600
 SCROLL_PAUSE_MS = 300             # scorrimento lento per dare tempo al lazy loading
 SCROLL_MAX_STEPS = 200            # limite di sicurezza contro l'infinite scroll
 IMAGES_WAIT_TIMEOUT_MS = 10_000    # attesa massima del completamento delle <img>
 FINAL_PAUSE_MS = 4_000            # pausa finale prima dello scatto (immagini tardive)
 
-# Scelta di progetto: forzare la larghezza evita scroll orizzontale e immagini
-# di larghezza variabile, che renderebbero non confrontabili le misure raster
-# tra atenei. Costo: se la pagina sborda orizzontalmente, il contenuto oltre
-# 1920 px viene tagliato (annotato in `Dettaglio_Tentativi`).
-# Larghezza esatta a 1920 px
-# Su <html> si usa sempre overflow-x: hidden. Su <body> si usa "clip" (default):
-# a differenza di "hidden" non crea un contenitore di scroll e non forza
-# overflow-y ad 'auto', quindi non può troncare in altezza i siti con
-# `html, body { height: 100% }`. Impostare "hidden" per il comportamento letterale.
+# Su <body> si usa "clip" invece di "hidden": a differenza di "hidden", "clip" non
+# crea un nuovo scroll container e non forza overflow-y: auto (evita troncamenti
+# verticali su pagine con html, body { height: 100% }).
 BODY_OVERFLOW_X = "clip"
 
-# 4 tentativi a distanza di 8 s assorbono errori transitori (rate limiting,
-# picchi di carico). IGNORE_HTTPS_ERRORS=False e FALLBACK_ON_SSL_ERRORS=False
-# mantengono il comportamento di un browser "normale": un certificato scaduto o
-# non valido è un dato osservabile sul sito (e un ostacolo reale per l'utente)
-# e non va mascherato. Impostarli a True aumenta la copertura ma altera la
-# natura del campione.
-# Retry e fallback di schema
+# Retry e fallback di schema (http <-> https)
 MAX_ATTEMPTS = 4                  # tentativi per ciascun URL
 RETRY_SLEEP_S = 8                 # pausa tra un tentativo e il successivo
 FALLBACK_ON_SSL_ERRORS = False    # se True, tenta http:// anche dopo errori SSL/certificato
 IGNORE_HTTPS_ERRORS = False
 
-# Mitigazioni minime e dichiarate: nascondere `navigator.webdriver`, usare un
-# User-Agent coerente con la versione reale di Chromium e un argomento di
-# avvio che disattiva il flag di automazione. NON si tenta di superare CAPTCHA
-# né di imitare in modo avanzato il comportamento umano. Nota: `--start-maximized`
-# non ha effetto in modalità headless (viewport governato da VIEWPORT).
-# Anti-detection
+# Opzioni browser e rilevamento pagine di blocco anti-bot
 BROWSER_ARGS = [
     "--disable-blink-features=AutomationControlled",
     "--disable-infobars",
     "--start-maximized",
 ]
-# Con None si usa il Chromium di Playwright; con "chrome" si usa Google Chrome
-# installato sul sistema (più difficile da riconoscere come automazione).
+
 BROWSER_CHANNEL: str | None = None
-# Se valorizzato, sostituisce lo User-Agent calcolato automaticamente.
 USER_AGENT_OVERRIDE: str | None = None
 ANTI_DETECTION_SCRIPT = (
     "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
@@ -262,12 +92,7 @@ BOT_CHALLENGE_MARKERS = (
     "verify you are human", "just a moment", "attention required",
 )
 
-# I parametri UNLOCK_* costituiscono un'euristica a soglie: la regola
-# "documento <= 1,15 x viewport" rende l'intervento condizionato a pagine
-# davvero bloccate (basso rischio di alterare siti normali), a prezzo di un
-# possibile mancato sblocco di layout bloccati ma con documento leggermente
-# più alto.
-# Sblocco dei layout bloccati a schermata singola (caso Salerno)
+# Soglie per lo sblocco di layout bloccati a singola schermata (100vh / slide impilate)
 UNLOCK_FULLSCREEN_LAYOUT = True
 # Lo sblocco si attiva SOLO se l'altezza del documento è <= viewport * questo rapporto
 # (pagina effettivamente bloccata a schermata singola). Oltre, non interviene mai.
@@ -305,17 +130,13 @@ COOKIE_WAIT_MS = 1_500            # attesa iniziale: molti banner compaiono con 
 COOKIE_POST_CLICK_MS = 800        # attesa dopo il click (animazione di chiusura)
 COOKIE_MAX_FRAMES = 8             # numero massimo di frame ispezionati (CMP in iframe)
 
-# --------------------------------------------------------------------------- #
-# STEP 2 — PATTERN E SELETTORI PER LA GESTIONE DEI BANNER COOKIE
-# --------------------------------------------------------------------------- #
-# Testi di accettazione "sicuri": usati ovunque nella pagina.
-# Disegno a due livelli per ridurre i falsi positivi (clic su pulsanti estranei
-# al banner): il pattern STRICT è ancorato (^...$) a testi di sola accettazione
-# e vale ovunque; il pattern LENIENT aggiunge etichette ambigue ("OK", "Chiudi",
-# "×") ed è usato solo DENTRO contenitori riconoscibili come cookie/consenso.
-# Limiti: copre solo italiano e inglese; non sceglie mai "rifiuta" o
-# "personalizza" (scelta di progetto: accettare per ottenere la pagina
-# completa, non per esprimere un consenso significativo).
+# ============================================================================
+# PATTERN E SELETTORI PER BANNER COOKIE E CLASSIFICAZIONE ERRORI
+# ============================================================================
+
+# Pattern a due livelli: STRICT è ancorato a testi di sola accettazione e vale
+# ovunque; LENIENT include etichette brevi ("OK", "Chiudi") ed è usato solo
+# dentro contenitori identificati come banner cookie/dialog.
 _ACCEPT_STRICT = (
     r"accetta(?:\s+(?:tutti|tutto)(?:\s+i\s+cookie)?|\s+e\s+chiudi|\s+i\s+cookie)?"
     r"|accetto(?:\s+tutti)?"
@@ -334,12 +155,7 @@ COOKIE_LENIENT_REGEX = re.compile(
     rf"^\s*(?:{_ACCEPT_STRICT}{_ACCEPT_LENIENT_EXTRA})\s*$", re.IGNORECASE
 )
 
-# Selettori diretti dei principali Consent Management Platform e pattern comuni.
-# I selettori sono in ordine di specificità decrescente: prima gli identificativi
-# di CMP noti (azione quasi certamente corretta), poi pattern generici su
-# id/class con flag `i` (case-insensitive). Un selettore generico troppo largo
-# potrebbe cliccare un pulsante "accetta" non legato ai cookie: è il motivo per
-# cui compaiono sia `cookie` sia `accept` nella stessa condizione.
+# Selettori diretti per i CMP più diffusi (OneTrust, Cookiebot, iubenda, ecc.)
 COOKIE_KNOWN_SELECTORS = [
     "#onetrust-accept-btn-handler",                              # OneTrust
     "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll",    # Cookiebot
@@ -374,10 +190,7 @@ SCREENSHOT_ERROR_REGEX = re.compile(r"screenshot|texture|too large|exceed", re.I
 
 NET_ERROR_REGEX = re.compile(r"net::(ERR_[A-Z0-9_]+)")
 
-# Codici d'errore che giustificano il tentativo con lo schema opposto
-# Solo errori di raggiungibilità/handshake giustificano l'inversione dello
-# schema (http<->https): un 404 o un 403 sul primo schema non migliorerebbe
-# cambiandolo. Gli errori TLS entrano nel set solo se FALLBACK_ON_SSL_ERRORS.
+# Errori di rete/connessione per cui ha senso tentare l'inversione http <-> https
 SCHEME_FALLBACK_CODES = {
     "TIMEOUT",
     "ERR_CONNECTION_REFUSED",
@@ -390,47 +203,15 @@ SCHEME_FALLBACK_CODES = {
     "ERR_TOO_MANY_REDIRECTS",
 }
 
-# --------------------------------------------------------------------------- #
-# STEP 3 — SCRIPT JAVASCRIPT PER SBLOCCO LAYOUT, SCROLL-REVEAL, LARGHEZZA E TILES
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# SCRIPT JAVASCRIPT INIETTATI NEL DOM
+# ============================================================================
 
-# Sblocco dei layout bloccati a schermata singola (caso Salerno: slide impilate
-# con position fixed/absolute, height 100vh e transform translate3d).
-#
-# Regola di attivazione: interviene SOLO se l'altezza del documento è
-# <= innerHeight * maxDocRatio. Se la pagina è già più alta non modifica nulla.
-#
-# Quando interviene:
-#   1) <html> e <body>: height auto, max-height none, overflow-y visible,
-#      position static (!important).
-#   2) CONTENITORI PRINCIPALI (main, section, article, div) con almeno uno di:
-#        - altezza a tutto schermo: clientHeight >= innerHeight * minHeightFraction;
-#        - overflow hidden/clip E dimensioni ampie (>= minLargeWidth x minLargeHeight);
-#        - position fixed/absolute E dimensioni ampie.
-#      Esclusi modali, dialog, cookie/consenso, menu/navigazione, popup, tooltip,
-#      dropdown e i loro discendenti. Ricevono (!important): position relative,
-#      height auto, min-height 0, max-height none, overflow visible, transform none,
-#      top/left/right/bottom auto: le slide sovrapposte si dispongono in verticale.
-#   3) SBLOCCO LEGGERO (criterio v7) sugli elementi rimasti con
-#      scrollHeight > clientHeight + minOverflowPx: height auto, max-height none,
-#      overflow-y visible. Fino a 3 passate.
-# Il criterio overflow:hidden richiede dimensioni ampie per non toccare i tanti
-# piccoli contenitori (card, wrapper di immagini, clearfix) con overflow nascosto.
-# <html>/<body> non vengono mai considerati contenitori da escludere.
-# Nota progettuale sullo script che segue:
-#  - Fase di lettura separata dalla scrittura (vedi docstring di modulo): la
-#    lista `heavy` è costruita senza alterare il DOM, poi trasformata in blocco.
-#  - Ordine dei test dal meno al più costoso: le condizioni geometriche/di stile
-#    precedono `closest(EXCLUDE)` (selettore composto, costoso su molti nodi).
-#  - Lo sblocco leggero itera fino a 3 volte perché, impostando `height:auto`
-#    su un elemento, cambia lo scrollHeight dei suoi antenati: occorre ripetere
-#    finché non ci sono più elementi troncati (punto fisso con limite superiore
-#    per garantire la terminazione).
-#  - Gli elementi in EXCLUDE (menu, modali, cookie, popup, ecc.) sono esclusi
-#    perché chiusi/sovrapposti per design: espanderli produrrebbe contenuto
-#    che l'utente non vede mai.
-#  - Rischio: la ricerca per sottostringa di classe (es. [class*="modal"])
-#    può escludere, o includere, contenitori non pertinenti.
+# Sblocca i layout bloccati a singola schermata (es. slide impilate con
+# position: fixed/absolute e height: 100vh).
+# Separazione lettura/scrittura: prima raccoglie i nodi target, poi applica
+# gli stili in blocco per evitare ricalcoli ripetuti del layout (layout thrashing).
+
 UNLOCK_LAYOUT_JS = """
 ({maxDocRatio, minOverflowPx, minHeightFraction, minLargeWidth, minLargeHeight}) => {
     const html = document.documentElement;
@@ -532,7 +313,7 @@ UNLOCK_LAYOUT_JS = """
 
 # Forza la comparsa degli elementi nascosti da animazioni scroll-reveal
 # (AOS, WOW.js, IntersectionObserver, ...).
-#
+
 # Due categorie di elementi:
 #   - ESPLICITI: [data-aos], .wow, .fade-in, .animate, .scroll-reveal, solo se
 #     risultano nascosti (opacity < 0.99 o visibility hidden). Quelli già visibili
@@ -544,15 +325,7 @@ UNLOCK_LAYOUT_JS = """
 #     popover, popup, offcanvas, lightbox, banner cookie/consenso e loro discendenti;
 #   - solo GENERICI: aria-hidden, overlay, caroselli/slider (slide inattive con
 #     opacity 0) e discendenti di elementi position:fixed.
-# Gli elementi <html>/<body> non vengono mai considerati contenitori da escludere
-# (alcuni siti mettono classi come "modal-open" sul <body>).
-# Nota progettuale: la forzatura di opacity/visibility/transform ripristina
-# l'aspetto "a fine animazione". Gli elementi ESPLICITI sono toccati solo se
-# risultano effettivamente nascosti, per non rimuovere transform legittimi; i
-# GENERICI (opacity ~0 nel flusso normale) sono più rischiosi e perciò filtrati
-# per posizione, dimensioni e assenza di antenati fixed. Limite: un elemento
-# volutamente a opacity 0 (es. testo per screen reader o stato iniziale di un
-# componente) potrebbe essere reso visibile e alterare l'immagine.
+
 REVEAL_JS = """
 () => {
     const REVEAL_SELECTOR = '[data-aos], .wow, .fade-in, .animate, .scroll-reveal';
@@ -627,16 +400,9 @@ REVEAL_JS = """
 }
 """
 
-# Larghezza esatta a maxWidth px su <html> e <body>:
-# width, max-width, overflow-x e margin: 0 auto (tutti !important).
-# Le proprietà sono impostate via CSSOM (style.setProperty), che non è bloccato
-# dalle Content-Security-Policy, a differenza dell'iniezione di tag <style>.
-# Restituisce lo scrollWidth rilevato PRIMA della modifica (per il report).
-# Nota progettuale: si usa il CSSOM (`style.setProperty`) invece di iniettare
-# `<style>` perché la CSP del sito può bloccare gli stili inline iniettati; la
-# misura `scrollWidth` PRIMA della modifica permette di documentare l'overflow
-# originale. Limite: forzare width/margin su <html> e <body> può alterare
-# layout che dipendono da larghezze percentuali o da `100vw`.
+# Impone la larghezza massima via CSSOM (style.setProperty) invece di iniettare
+# un tag , così funziona anche su siti con Content-Security-Policy restrittiva.
+
 CLAMP_X_JS = """
 ({maxWidth, bodyOverflowX}) => {
     const html = document.documentElement;
@@ -658,13 +424,9 @@ CLAMP_X_JS = """
 }
 """
 
-# Attende (max timeoutMs) che tutte le <img> renderizzate siano complete.
-# Le immagini lazy ancora incomplete vengono forzate a loading="eager".
-# Nota progettuale: oltre ad attendere `img.complete`, forza il caricamento di
-# immagini con attributi non standard (`data-src`, `data-lazy-src`,
-# `data-srcset`) usati da librerie di lazy loading che reagiscono solo a eventi
-# di scroll. Sono attese solo le <img> effettivamente renderizzate; sfondi CSS e
-# <video>/<canvas> non sono monitorati (limite: possibile contenuto tardivo).
+# Forza il caricamento delle immagini lazy (inclusi attributi custom data-src)
+# e attende che tutte le  visibili risultino complete.
+
 WAIT_IMAGES_JS = """
 async ({timeoutMs}) => {
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -703,12 +465,7 @@ async ({timeoutMs}) => {
 #   sticky  -> relative (+ offset azzerati): resta nel flusso, quindi il contenuto
 #              sottostante non "scorre su" come accadrebbe con absolute
 #   background-attachment: fixed -> scroll (sfondi parallax ripetuti nei tasselli)
-# Nota progettuale: mappatura scelta per preservare l'ordine di lettura del
-# contenuto. `sticky -> relative` lascia l'elemento nel flusso (nessuna
-# sovrapposizione al contenuto sottostante), mentre `fixed -> absolute` lo
-# ancora al documento (una sola copia, non una per tassello). L'intervento è
-# distruttivo per l'aspetto originale (header che scorre con la pagina) ed è
-# eseguito SOLO nel ripiego TILED.
+
 FREEZE_FIXED_JS = """
 () => {
     const fixedEls = [], stickyEls = [], bgEls = [];
@@ -735,9 +492,9 @@ FREEZE_FIXED_JS = """
 """
 
 
-# --------------------------------------------------------------------------- #
-# STEP 4 — STRUTTURE DATI ED ECCEZIONI DI ACQUISIZIONE
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# STRUTTURE DATI ED ECCEZIONI DI ACQUISIZIONE
+# ============================================================================
 # Playwright non solleva eccezioni per risposte 4xx/5xx: `goto` restituisce la
 # risposta. Per trattarle come errori classificabili (e decidere se ritentare)
 # si usa un'eccezione dedicata sollevata esplicitamente in `capture_screenshot`.
@@ -755,7 +512,7 @@ class HttpStatusError(Exception):
 # dal caso nominale (utile per l'audit del singolo ateneo).
 @dataclass
 class CaptureResult:
-    """Esito di una singola acquisizione riuscita."""
+    """Metadati tecnici raccolti durante la cattura di una pagina."""
     final_url: str = ""
     method: str = ""
     truncated: bool = False
@@ -767,18 +524,8 @@ class CaptureResult:
     image_size: str = ""
     notes: list[str] = field(default_factory=list)
 
-
-# --------------------------------------------------------------------------- #
-# STEP 5 — FUNZIONI DI UTILITÀ, CLASSIFICAZIONE ERRORI E ANTI-DETECTION
-# --------------------------------------------------------------------------- #
 def normalize_name(name: str) -> str:
-    """Slug sicuro per il filesystem (es. 'Università di Milano - Statale'
-    -> 'universita_di_milano_statale').
-
-    NFKD scompone le lettere accentate in base + segno diacritico; la codifica
-    ASCII con `ignore` scarta i diacritici. Eventuali collisioni di slug tra
-    atenei diversi sono evitate dal prefisso numerico del nome file.
-    """
+    """Normalizza il nome dell'ateneo in uno slug ASCII sicuro per il filesystem."""
     decomposed = unicodedata.normalize("NFKD", str(name))
     ascii_only = decomposed.encode("ascii", "ignore").decode("ascii")
     slug = re.sub(r"[^a-z0-9]+", "_", ascii_only.lower()).strip("_")
@@ -786,7 +533,7 @@ def normalize_name(name: str) -> str:
 
 
 def ensure_url_scheme(url: str) -> str:
-    """Aggiunge 'https://' se lo schema è assente."""
+    """Aggiunge 'https://' se lo schema manca."""
     url = str(url).strip()
     if not re.match(r"^https?://", url, flags=re.IGNORECASE):
         url = "https://" + url
@@ -872,8 +619,6 @@ def detect_bot_challenge(page) -> bool:
     la pagina contiene meno di 1.500 caratteri (le pagine di sfida sono quasi
     vuote; limitare il controllo evita falsi positivi su pagine ricche di testo
     che citano "captcha" in un modulo). Errori di valutazione -> False.
-    Limiti: non riconosce sfide di vendor non elencati né sfide caricate dopo
-    la rilevazione; è un indicatore di allerta, non una prova.
     """
     try:
         info = page.evaluate(
@@ -891,16 +636,12 @@ def detect_bot_challenge(page) -> bool:
         return False
 
 
-# --------------------------------------------------------------------------- #
-# STEP 6 — CHIUSURA EURISTICA DEI BANNER COOKIE
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# GESTIONE BANNER COOKIE, SCORRIMENTO E SBLOCCO LAYOUT
+# ============================================================================
 def _click_first_visible(locator, timeout_ms: int = 2_000) -> bool:
     """Clicca il primo elemento visibile del locator (max 5 candidati).
     Restituisce True se un click è andato a buon fine; non solleva mai eccezioni.
-
-    Il limite di 5 candidati contiene il costo quando un selettore generico
-    corrisponde a molti nodi; il timeout di 2 s per click evita blocchi su
-    elementi intercettati da overlay.
     """
     try:
         for i in range(min(locator.count(), 5)):
@@ -924,13 +665,6 @@ def dismiss_cookie_banner(page) -> str:
 
     Restituisce una stringa descrittiva per il report ('CLICKED ...', 'NOT_FOUND',
     'ERROR ...').
-
-    Ragionamento e limiti: si cerca per frame perché molti CMP vivono in iframe;
-    si ritorna al primo click riuscito (un solo banner per pagina). L'attesa
-    iniziale (COOKIE_WAIT_MS) precede la ricerca, quindi un banner che compare
-    dopo 1,5 s può non essere visto. NOT_FOUND è ambiguo (assenza di banner
-    oppure banner non riconosciuto). L'eccezione generica è intenzionale: un
-    errore nella gestione del banner non deve mai far perdere l'acquisizione.
     """
     try:
         page.wait_for_timeout(COOKIE_WAIT_MS)  # attesa dei banner a comparsa ritardata
@@ -964,9 +698,9 @@ def dismiss_cookie_banner(page) -> str:
         return f"ERROR {short_error(exc, 80)}"
 
 
-# --------------------------------------------------------------------------- #
-# STEP 7 — STABILIZZAZIONE, SCORRIMENTO, IMMAGINI, SBLOCCO LAYOUT E CATTURA
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# STABILIZZAZIONE, SCORRIMENTO, IMMAGINI, SBLOCCO LAYOUT E CATTURA
+# ============================================================================
 def wait_for_dom_stable(page) -> None:
     """Attende il load completo della pagina e concede una pausa di cortesia.
 
@@ -1062,10 +796,6 @@ def reveal_hidden_elements(page, result: CaptureResult) -> None:
     librerie (es. AOS con once:false) rinascondono gli elementi quando si risale
     in cima. Esclude menu, modali, tooltip, caroselli ed elementi display:none
     (vedi REVEAL_JS). Non solleva mai eccezioni.
-
-    Minaccia alla validità: il numero di elementi forzati (`Elementi_Rivelati`)
-    indica quanto il rendering finale si discosti dal primo caricamento; pagine
-    con valori alti andrebbero trattate come sottocampione distinto.
     """
     try:
         info = page.evaluate(REVEAL_JS)
@@ -1099,21 +829,11 @@ def apply_layout_unlock(page, result: CaptureResult) -> bool:
 
     Restituisce True se lo sblocco è stato applicato (e quindi lo scroll e la
     forzatura scroll-reveal sono già stati eseguiti). Non solleva mai eccezioni.
-
-    Ragionamento: le pressioni di PageDown precedono lo sblocco perché molte
-    pagine a schermata singola (full-page scroll) caricano o animano le sezioni
-    solo in risposta alla navigazione da tastiera/rotella; "Home" riporta la
-    vista in cima. Il numero (6) è empirico. Il valore restituito True non
-    implica che l'altezza sia aumentata: `Layout_Sbloccato` è YES solo se
-    `after > before`; negli altri casi resta una nota esplicativa.
-    Limite: l'intervento modifica in modo permanente (per quel contesto) il
-    DOM della pagina; l'immagine rappresenta quindi un layout "espanso" e non
-    quello nativo.
     """
     try:
 
         # Se la pagina è bloccata a schermata singola (es. Salerno), simula 6 pressioni
-    # di PageDown per attivare tutte le slide/sezioni dinamiche, incluso il footer
+        # di PageDown per attivare tutte le slide/sezioni dinamiche, incluso il footer
         if measure_scroll_height(page) <= VIEWPORT["height"] * UNLOCK_MAX_DOC_HEIGHT_RATIO:
             for _ in range(6):
                 page.keyboard.press("PageDown")
@@ -1207,15 +927,6 @@ def capture_tiled(page, output_path: Path, result: CaptureResult) -> None:
     altezza <= TILE_HEIGHT_PX, quindi ben al di sotto del limite di Chromium.
     Aggiorna `result.page_height` e `result.truncated` (True se l'immagine è stata
     troncata a MAX_STITCH_HEIGHT_PX).
-
-    Ragionamento: la tela RGB è pre-allocata (bianca) e i tasselli sono incollati
-    e rilasciati uno alla volta, così la RAM di picco resta limitata
-    (~tela + un tassello) invece di crescere con il numero di tasselli.
-    Limiti: i tasselli sono scattati in momenti diversi, quindi contenuti
-    dinamici (carosello, video) possono risultare incoerenti tra tasselli
-    adiacenti e produrre "giunture" visibili; la conversione in RGB scarta
-    l'eventuale canale alfa (sfondi trasparenti diventano il bianco della tela);
-    se l'altezza supera il tetto l'immagine è troncata e marcata.
     """
     # 1) Neutralizzazione di fixed/sticky (non fatale se fallisce)
     try:
@@ -1261,12 +972,6 @@ def take_robust_screenshot(page, output_path: Path, result: CaptureResult) -> No
     Gli errori non attinenti allo screenshot (es. pagina chiusa) vengono rilanciati.
     In tutti i livelli la larghezza non supera mai MAX_WIDTH_PX.
 
-    Ragionamento: la cascata privilegia la fedeltà (un solo scatto) e degrada
-    verso metodi più invasivi. Il livello 3 ridimensiona la viewport (fino a
-    16.000 px di altezza): ciò ricalcola le unità `vh` e può dilatare le sezioni
-    "100vh", quindi l'immagine può differire sensibilmente dal rendering
-    nativo; per questo `Metodo_Screenshot` va sempre riportato e le pagine
-    CAPPED_VIEWPORT considerate a parte nell'analisi.
     """
     result.page_height = measure_page_height(page)
 
@@ -1307,11 +1012,7 @@ def take_robust_screenshot(page, output_path: Path, result: CaptureResult) -> No
 def finalize_image(output_path: Path, result: CaptureResult) -> None:
     """Controllo post-scatto con Pillow: se il PNG è più largo di MAX_WIDTH_PX lo
     ritaglia a (0, 0, MAX_WIDTH_PX, altezza) mantenendo l'intera altezza, quindi
-    registra le dimensioni finali. Non solleva mai eccezioni.
-
-    Il ritaglio è una rete di sicurezza: in condizioni normali la larghezza è
-    già 1920 px per effetto di CLAMP_X_JS e del `clip`. Il ritaglio mantiene
-    il bordo sinistro (0,0): il contenuto eccedente a destra è perso (annotato).
+    registra le dimensioni finali.
     """
     try:
         cropped = None
@@ -1329,20 +1030,12 @@ def finalize_image(output_path: Path, result: CaptureResult) -> None:
         result.notes.append(f"Controllo larghezza immagine fallito ({short_error(exc, 100)})")
 
 
-# --------------------------------------------------------------------------- #
-# STEP 8 — ACQUISIZIONE DI UNA SINGOLA PAGINA CON CONTESTO ISOLATO E RETRY
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# ACQUISIZIONE DI UNA SINGOLA PAGINA CON CONTESTO ISOLATO E RETRY
+# ============================================================================
 def capture_screenshot(browser, url: str, output_path: Path) -> CaptureResult:
     """Un tentativo di acquisizione su un URL. Solleva eccezioni in caso di errore
     (gestite da acquire_with_retries).
-
-    Ragionamento: `wait_until="domcontentloaded"` rende la navigazione rapida e
-    deterministica; la quiete di rete è poi attesa in best effort (vedi STEP 1).
-    Lo script anti-detection è registrato prima del `goto` perché viene eseguito
-    a ogni caricamento di documento. La rilevazione anti-bot non cambia
-    l'esito: l'immagine viene comunque prodotta e marcata, lasciando la
-    decisione di esclusione all'analisi. Il `finally` chiude sempre il contesto
-    (nessuna perdita di risorse tra tentativi).
     """
     result = CaptureResult()
     # Nuovo contesto per ogni tentativo: niente contaminazioni di cookie/cache
@@ -1413,13 +1106,6 @@ def acquire_with_retries(browser, raw_url: str, output_path: Path) -> dict:
     Per ogni URL si effettuano fino a MAX_ATTEMPTS tentativi. Se tutti falliscono
     con un errore 'da connessione' (timeout, connessione rifiutata, ...) e non è
     ancora stato provato, si ripete l'intero ciclo con lo schema opposto.
-
-    Ragionamento: il fallback di schema si prova una sola volta (`fallback_used`)
-    per evitare cicli http<->https; ogni errore è classificato in un codice
-    sintetico (`classify_error`) che guida sia il retry sia il fallback. Il
-    totale dei tentativi (`attempts`) e il log completo finiscono nel report, per
-    ricostruire a posteriori la storia di ogni acquisizione. L'`except Exception`
-    è deliberatamente ampio: nessun singolo ateneo deve interrompere il batch.
     """
     url = ensure_url_scheme(raw_url)
     attempts = 0
@@ -1459,21 +1145,15 @@ def acquire_with_retries(browser, raw_url: str, output_path: Path) -> dict:
             "fallback": fallback_used, "log": log, "error": last_error}
 
 
-# --------------------------------------------------------------------------- #
-# STEP 9 — PIPELINE PRINCIPALE E GENERAZIONE DEL REPORT CSV
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# PIPELINE PRINCIPALE E GENERAZIONE DEL REPORT CSV
+# ============================================================================
 def main() -> int:
     """Esegue la cattura su tutti gli atenei del CSV e scrive il report.
 
     Ragionamento: l'elaborazione è sequenziale (un solo browser, un sito alla
     volta) per ridurre il carico sui server istituzionali e rendere i tempi e
-    gli errori riproducibili; il browser è riavviato se termina in modo
-    anomalo. Il file di un'acquisizione fallita viene rimosso per non lasciare
-    immagini parziali o obsolete, che i moduli successivi potrebbero scambiare
-    per valide. Il riepilogo a console elenca esplicitamente i casi da
-    verificare a mano (falliti, sbloccati, anti-bot, larghezza != 1920 px),
-    pensato come checklist di controllo qualità prima di passare al Modulo 3.
-    Codici di ritorno: 0 = completato, 1 = file/colonne di input assenti.
+    gli errori riproducibili.
     """
     if not INPUT_CSV.exists():
         print(f"[ERRORE] File non trovato: {INPUT_CSV.resolve()}", file=sys.stderr)
@@ -1580,7 +1260,7 @@ def main() -> int:
             except PlaywrightError:
                 pass
 
-    # --- Report finale ---------------------------------------------------- #
+    # Report finale 
     report = pd.DataFrame(records)
     report.to_csv(REPORT_CSV, sep=CSV_SEPARATOR, index=False, encoding="utf-8-sig")
 
