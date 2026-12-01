@@ -106,8 +106,8 @@ LOG = logging.getLogger("analisi_contrasto_wcag")
 # -----------------------------------------------------------------------------
 # Convenzioni e costanti
 # -----------------------------------------------------------------------------
-# Percorsi predefiniti allineati agli output dei moduli precedenti della pipeline
-# di tesi (acquisizione screenshot, simulazione CVD Machado et al., report e
+# Percorsi predefiniti allineati agli output dei moduli precedenti
+# (acquisizione screenshot, simulazione CVD Machado et al., report e
 # cartelle di diagnostica visiva e tabellare).
 DEFAULT_REPORT = Path("report_download_screenshot.csv")
 DEFAULT_INPUT_DIR = Path("screenshot_universita")
@@ -667,7 +667,7 @@ class PaddleOCRAdapter:
         except ImportError as exc:
             raise OCRUnavailableError(
                 "PaddleOCR 3.x non è installato. Installare paddleocr e paddlepaddle "
-                "nell'ambiente Python usato per la tesi."
+                "nell'ambiente Python."
             ) from exc
 
         model_suffix = "medium" if tier == "medium" else "small"
@@ -1489,13 +1489,7 @@ def _polygon_mask(points: list[list[float]], width: int, height: int) -> np.ndar
 def estimate_local_contrast(image: Image.Image, polygon: list[list[float]]) -> ContrastEstimate:
     """Stima il contrasto raster con polarità ricavata dalla distribuzione dei pixel.
 
-    La versione precedente decideva la polarità confrontando direttamente le
-    percentuali di risposta degli operatori morfologici close/open. In alcune regioni
-    testuali su fondi uniformi o leggermente sfumati questa euristica poteva invertire
-    testo scuro e testo chiaro: il foreground finiva per essere stimato dal fondo e il
-    rapporto risultava artificialmente basso.
-
-    Qui la polarità viene prima stimata dalla coda della distribuzione di luminanza
+    La polarità viene prima stimata dalla coda della distribuzione di luminanza
     interna al poligono (p2, mediana, p98): se la coda inferiore si allontana di più
     dalla mediana, il testo è considerato più scuro; se prevale quella superiore, più
     chiaro. Gli operatori morfologici vengono poi usati per localizzare i tratti,
