@@ -94,29 +94,30 @@ L'ultimo modulo rappresenta il cuore diagnostico del progetto: individua dove si
 ## Fase 6 - Analisi risultati e conclusione 
 1.	Confronto intra-ateneo. Osservo come cambia il numero di violazioni tra normale, protanopia, deuteranopia e tritanopia all'interno dello stesso ateneo. 
 
-_Premessa: lo studio è stato fatto su immagini, di conseguenza estrapolazione di tutto il testo in modo preciso ha riportato certe volte la selezione di anche loghi o zone che il programma ha riconosciuto falsamente come testo. Ho approfondito questo fattore e ho stabilito un livello di precisione minimo tale da garantirmi di selezionare tutto il testo reale (dal più grande al più piccolo). Di conseguenza eventuali evidenziature non su testo è un rischio calcolato e che semplicemente non verrà poi eventualmente preso in considerazione in fase di miglioramento cromatico della pagina._  
+_Premessa: lo studio è stato fatto su immagini, di conseguenza estrapolazione di tutto il testo in modo preciso ha riportato certe volte la selezione di anche loghi o zone che il programma ha riconosciuto falsamente come testo. Ho approfondito questo fattore e ho stabilito un livello di precisione minimo tale da garantirmi di selezionare tutto il testo reale (dal più grande al più piccolo). Di conseguenza eventuali evidenziature non su testo è un rischio noto e che non verrà poi eventualmente preso in considerazione dal programmatore in fase di miglioramento cromatico della pagina. La seguente analisi studierà il report sul contrasto che contiene il numero di violazioni gravi e base sulle 4 versioni, di conseguenza è importante sapere che il numero indicato non è il valore definitivo ma è affidabile per una prima valutazione._  
 
   Suddivisione in 3 casi: 
 
-    **A.** Buoni livelli di contrasto nelle quattro condizioni:  
+    A. Buoni livelli di contrasto nelle quattro condizioni:  
     Candidato: Università per Stranieri di Siena  
     Secondo il report, contiene 0 violazioni gravi (sotto la soglia 3.0) in tutte le 4 versioni di vista; mentre per le violazioni base (tra 3.0 e 4.5) ne ha solo tra 2 e 6.  
-    --> Cosa evidenziare: Mostra che una progettazione cromatica attenta mantiene basso il numero di criticità gravi anche quando cambia la simulazione, pur potendo far emergere qualche caso in fascia 3.0–4.5 in specifiche condizioni.  
+    --> Cosa evidenziare: Una progettazione cromatica attenta alla radice garantisce la stabilità dell'accessibilità. Il numero di criticità gravi rimane azzerato anche quando i colori vengono trasformati dall'algoritmo di simulazione 
     
-    **B.** Criticità già presenti nella visione normale:  
+    B. Criticità già presenti nella visione normale:  
     Candidato: Università di Trieste  
     Secondo il report, nelle violazioni gravi ci sono già 40 nella vista normale e 40-44 nelle altre 3 viste.  
-    --> Cosa evidenziare: Il problema non nasce solo con la simulazione del daltonismo: esistono già criticità di contrasto nella visione standard, che tendono a mantenersi o a spostarsi leggermente tra le diverse condizioni.  
+    --> Cosa evidenziare: Il problema non nasce con il daltonismo: la pagina presenta già carenze strutturali di contrasto per gli utenti normovedenti, che permangono in modo omogeneo attraverso le diverse simulazioni. 
     
-    **C.** Peggioramento evidente in una o più simulazioni:  
+    C. Peggioramento evidente in una o più simulazioni:  
     Candidato: Università di Genova  
     Secondo il report, i casi gravi passano da 22 in normale a 76 in protanopia e tritanopia.  
-    --> Cosa evidenziare: È il cuore del legame tra accessibilità e daltonismo: la stessa homepage mostra un quadro diverso quando i colori vengono trasformati dalla simulazione.  
+    --> Cosa evidenziare: È il caso rappresentativo dell'impatto del daltonismo sull'accessibilità web: accostamenti cromatici apparentemente tollerabili in visione standard perdono drasticamente leggibilità quando specifici coni della vista (come i coni L per la protanopia) vengono simulati. 
 
 2. Vantaggi e limiti
    
    Limiti  
-   * Senza accesso al codice HTML/CSS, il sistema non distingue automaticamente tra testo normale (soglia 4.5:1) e testo grande (soglia 3.0:1), né riconosce le eccezioni previste dalle WCAG (come logotipi, marchi o testo puramente decorativo). Per questi motivi, il tool nasce come strumento di screening e diagnostica visiva a supporto dell'analisi, non come certificazione legale automatica.
+   * Senza accesso al codice HTML/CSS, il sistema non distingue automaticamente tra testo normale (soglia 4.5:1) e testo grande (soglia 3.0:1), e non riconosce alcune eccezioni da non selezionare (come logotipi, marchi o testo puramente decorativo). Per questi motivi, il tool nasce come strumento di screening e diagnostica visiva a supporto dell'analisi, non come certificazione legale automatica.
+     Controllo manuale: Dato le selezioni di contrasto tra 3.0 e 4.5 (arancio), è necessario che il progettista controlli di persona se il testo selezionato è di grandi dimensioni (non necessita di modifiche) oppure se è di dimensioni normali (richiede un intervento di cambio cromatico tra testo e/o sfondo). 
      
    Vantaggi  
    * Valuta ciò che l'utente vede realmente a schermo, includendo testi sovrapposti a fotografie, sfondi sfumati, banner, elementi grafici complessi e stati resi visibili dopo il caricamento.  
