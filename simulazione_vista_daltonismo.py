@@ -9,8 +9,38 @@ protanopia, deuteranopia e tritanopia in spazio RGB lineare tramite backend
 a strisce orizzontali per contenere la RAM e genera le immagini simulate, il
 manifesto CSV ('report_simulazione.csv') e i metadati JSON della run.
 
-Input:  report_download_screenshot.csv + screenshot_universita/<File>
-Output: simulazione_vista_daltonismo/<deficit>/<File> + report_simulazione.csv
+Input:
+  - report_download_screenshot.csv : report del Modulo 2; vengono elaborati i
+    record con `Esito == SUCCESS` il cui file PNG esiste nella cartella degli
+    screenshot.
+  - screenshot_universita/<File> (configurato in `DEFAULT_INPUT_DIR`, o
+    passato con `--input-dir`) : screenshot PNG originali a pagina intera.
+
+Output generati:
+  - <output-dir>/<deficit>/<File> (la cartella principale è `simulazione_vista_daltonismo`,
+    con sottocartelle `protanopia/`, `deuteranopia/`, `tritanopia/`) :
+    screenshot PNG simulati con metadati di provenienza incorporati nel PNG.
+  - report_simulazione.csv : manifesto CSV (separatore ';') con hash SHA-256
+    dell'originale, dimensioni, stato per ciascun deficit, tempo, delta medio
+    assoluto e percentuale di pixel modificati.
+  - report_simulazione.meta.json : file JSON di metadati di run con parametri,
+    conteggi e versioni delle librerie.
+
+Istruzioni dipendenze e import:
+  1. Installazione dipendenze:
+       pip install numpy pandas pillow daltonlens
+  2. Import principali e relativo ruolo:
+       - argparse, hashlib, io, json, logging, math, os, platform, sys, time,
+         dataclasses, datetime, enum, importlib.metadata, pathlib, typing :
+         CLI, hash SHA-256, I/O sicuro, log, strutture dati e metadati.
+       - numpy, numpy.typing.NDArray : calcolo vettoriale, LUT sRGB -> lineare,
+         prodotti matriciali 3x3 e metriche di variazione pixel.
+       - pandas : lettura del report di acquisizione e scrittura del CSV manifesto.
+       - PIL (Image, ImageCms) e PIL.PngImagePlugin.PngInfo : lettura PNG,
+         gestione canale alpha e conversione profilo ICC verso sRGB, salvataggio
+         atomico con metadati testuali.
+       - daltonlens.simulate (importato in `DaltonLensBackend`) : motore di
+         simulazione Machado et al. (2009).
 """
 
 from __future__ import annotations
