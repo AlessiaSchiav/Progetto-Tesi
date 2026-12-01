@@ -1,149 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-===============================================================================
-MODULO 3 — MOTORE DI SIMULAZIONE DEI DEFICIT VISIVI CROMATICI (MACHADO ET AL., 2009)
-===============================================================================
+Modulo 3: Motore di simulazione dei deficit visivi cromatici (Machado et al., 2009).
 
-Cosa fa:
-  Applica alle immagini PNG delle homepage acquisite nella visione normale la
-  simulazione fisiologica dei deficit della visione dei colori (Color Vision
-  Deficiency, CVD) — protanopia, deuteranopia e tritanopia — elaborando a
-  strisce orizzontali in spazio RGB lineare secondo il modello di Machado,
-  Oliveira e Fernandes (2009) tramite backend `daltonlens` (predefinito) o
-  backend `numpy` di riferimento per severità 1.0 (dicromazia).
+Applica agli screenshot PNG delle homepage la simulazione fisiologica di
+protanopia, deuteranopia e tritanopia in spazio RGB lineare tramite backend
+`daltonlens` (predefinito) o `numpy` (solo severity = 1.0). Elabora le immagini
+a strisce orizzontali per contenere la RAM e genera le immagini simulate, il
+manifesto CSV ('report_simulazione.csv') e i metadati JSON della run.
 
-Ruolo nella pipeline e nella tesi:
-  Ricopre il ruolo di **tool per la simulazione del daltonismo** (non calcola
-  direttamente il contrasto WCAG, ma genera le versioni cromaticamente
-  trasformate su cui il Modulo 4 valuterà il contrasto raster).
-  Perché la scelta di Machado et al. (2009):
-    - Modella l'ipotesi dello spostamento spettrale dei fotopigmenti L/M nella
-      tricromia anomala e i casi limite di dicromazia (`severity = 1.0`),
-      sintetizzando l'intera catena (spazio RGB lineare con bianchi D65,
-      risposte dei coni, canali opponenti e ritorno alle coordinate primarie)
-      in matrici 3x3 compatte e computazionalmente efficienti su immagini
-      full-page ad alta risoluzione.
-    - Utilizza la decodifica/codifica sRGB standard IEC 61966-2-1, coerente
-      con il calcolo della luminanza relativa (spesso indicata come $Y$ in
-      colorimetria/CIE XYZ e come luminanza relativa $L$ nella formulazione
-      WCAG) usata per il contrasto.
-    - Limite noto da discutere: l'estensione alla tritanopia è meno
-      fondata sul piano fisiologico rispetto a protanopia/deuteranopia e va
-      letta in chiave esplorativa (a confronto con modelli LMS come Brettel o
-      Viénot).
-
-File in input:
-  - report_download_screenshot.csv : report del Modulo 2; vengono elaborati i
-    record con `Esito == SUCCESS` il cui file PNG esiste nella cartella degli
-    screenshot.
-  - screenshot_universita/<File> (configurato in `DEFAULT_INPUT_DIR`, o
-    passato con `--input-dir`) : screenshot PNG originali a pagina intera.
-
-Output generati:
-  - <output-dir>/<deficit>/<File> (la cartella principale è `simulazione_vista_daltonismo`,
-    con sottocartelle `protanopia/`, `deuteranopia/`, `tritanopia/`) :
-    screenshot PNG simulati con metadati di provenienza incorporati nel PNG.
-  - report_simulazione.csv : manifesto CSV (separatore ';') con hash SHA-256
-    dell'originale, dimensioni, stato per ciascun deficit, tempo, delta medio
-    assoluto e percentuale di pixel modificati.
-  - report_simulazione.meta.json : file JSON di metadati di run con parametri,
-    conteggi e versioni delle librerie.
-
-Istruzioni da terminale, dipendenze e import:
-  1. Installazione dipendenze:
-       pip install numpy pandas pillow daltonlens
-  2. Esecuzione dal terminale:
-       python simulazione_vista_daltonismo.py --self-test
-       python simulazione_vista_daltonismo.py
-       python simulazione_vista_daltonismo.py --output-dir simulazione_vista_daltonismo
-  3. Import principali e relativo ruolo:
-       - argparse, hashlib, io, json, logging, math, os, platform, sys, time,
-         dataclasses, datetime, enum, importlib.metadata, pathlib, typing :
-         CLI, hash SHA-256, I/O sicuro, log, strutture dati e metadati.
-       - numpy, numpy.typing.NDArray : calcolo vettoriale, LUT sRGB -> lineare,
-         prodotti matriciali 3x3 e metriche di variazione pixel.
-       - pandas : lettura del report di acquisizione e scrittura del CSV manifesto.
-       - PIL (Image, ImageCms) e PIL.PngImagePlugin.PngInfo : lettura PNG,
-         gestione canale alpha e conversione profilo ICC verso sRGB, salvataggio
-         atomico con metadati testuali.
-       - daltonlens.simulate (importato in `DaltonLensBackend`) : motore di
-         simulazione Machado et al. (2009).
-
-Quadro teorico e colorimetrico (per la sezione "Metodo"):
-  - Catena di calcolo applicata a ogni pixel: (1) decodifica sRGB a 8 bit ->
-    intensità lineare tramite la funzione di trasferimento IEC 61966-2-1
-    (tratto lineare c/12,92 per c <= 0,04045; altrimenti ((c+0,055)/1,055)^2,4);
-    (2) prodotto matriciale v' = M v con M 3x3 di Machado et al. (2009) su
-    vettori colonna [R, G, B] lineari (primari sRGB, bianco D65); (3) clipping in
-    [0, 1]; (4) codifica inversa (1,055*c^(1/2,4) - 0,055; 12,92*c sotto
-    0,0031308) e arrotondamento al livello a 8 bit più vicino.
-  - La linearizzazione è necessaria perché il prodotto matriciale modella una
-    somma di risposte dei coni, grandezza additiva in spazio lineare: applicarlo
-    ai valori codificati (gamma) darebbe risultati fisicamente privi di senso.
-  - Proprietà strutturale delle matrici a severità 1.0: ogni riga somma a 1
-    (entro l'arrotondamento a 6 decimali delle matrici pubblicate). Ne segue
-    che un colore acromatico (r = g = b) resta acromatico e invariato: è la
-    proprietà verificata dal controllo "rampa di grigi" del self-test.
-  - Parametro `severity` in [0, 1]: 1.0 = dicromazia (assenza completa di un
-    tipo di cono); valori intermedi corrispondono a tricromia anomala (spostamento
-    parziale del fotopigmento). Il default 1.0 rappresenta lo scenario peggiore.
-  - Le metriche di impatto (`DeltaMedio_*`, `PixelAlterati_*_pct`) sono
-    calcolate sui livelli sRGB codificati a 8 bit, quindi non sono distanze
-    percettive (non sono ΔE) né variazioni di luminanza: servono come indicatori
-    di quanto la trasformazione abbia modificato l'immagine, non come misure di
-    degrado dell'accessibilità.
-
-Ragionamento progettuale:
-  - Due backend indipendenti. `daltonlens` è il backend predefinito (libreria
-    mantenuta, supporta severità intermedie); `numpy` è un'implementazione
-    esplicita e leggibile (solo severity = 1.0) usata come riferimento per un
-    controllo incrociato nel self-test. Non c'è fallback silenzioso tra
-    backend: un backend mancante interrompe l'esecuzione (riproducibilità).
-  - Elaborazione a strisce. Il modello è una trasformazione puntuale (nessun
-    contesto spaziale), quindi l'elaborazione a strisce di ~2 milioni di pixel è
-    matematicamente identica a quella dell'immagine intera ma evita i picchi di
-    RAM: per ogni striscia si materializzano array float64 (8 byte per canale)
-    molto più grandi dell'originale uint8 (1 byte per canale).
-  - Scritture atomiche e verificate. I PNG sono scritti su file `.tmp` e poi
-    rinominati con `os.replace`, quindi un'interruzione non lascia file
-    parziali con il nome definitivo; subito dopo si rilegge l'intestazione per
-    controllare dimensioni e modalità.
-  - Tracciabilità. SHA-256 dell'originale, versioni delle librerie, parametri
-    e metadati di provenienza nei chunk testuali del PNG consentono di
-    ricostruire quale input e quale configurazione hanno prodotto ciascun file.
-
-Limiti metodologici e minacce alla validità (materiale per la discussione):
-  - Validità del modello. Machado et al. (2009) è un modello fisiologico validato
-    soprattutto per protanopia/deuteranopia e per la tricromia anomala L/M.
-    L'estensione alla tritanopia è meno fondata (condizione molto rara, con
-    dati sperimentali più scarsi): i risultati per questo deficit vanno
-    presentati come esplorativi e confrontati, se possibile, con modelli di
-    riferimento diversi (es. Brettel et al., Viénot et al.).
-  - Scenario peggiore e variabilità individuale. A severità 1.0 si simula la
-    dicromazia, mentre la maggior parte delle persone con CVD è tricromatica
-    anomala (deuteranomalia in primis): i risultati sono quindi un limite
-    superiore dell'effetto. Il modello descrive inoltre un osservatore
-    "tipico" e non la variabilità tra individui.
-  - Assunzioni sullo spazio colore. Si assume che lo screenshot sia in sRGB
-    (vero per Chromium senza profilo incorporato) e che la pagina sia vista
-    in condizioni standard: non si modellano calibrazione del monitor, luce
-    ambientale, dimensione angolare dei dettagli né adattamento cromatico.
-  - Contrasto e luminanza nei deficit. La formula WCAG usa coefficienti di
-    luminanza relativa dell'osservatore standard tricromatico (0,2126; 0,7152;
-    0,0722). Nei dicromati l'efficienza luminosa spettrale è diversa (ad es. la
-    perdita dei coni L riduce la luminosità percepita dei rossi), quindi il
-    contrasto calcolato sulle immagini simulate è un proxy esplorativo e non
-    una misura conforme a SC 1.4.3, che non è definito per osservatori CVD.
-  - Clipping. Dopo la trasformazione alcuni valori escono dall'intervallo
-    [0, 1] (colori fuori dal gamut sRGB della simulazione) e vengono saturati:
-    il clipping è una non linearità che può appiattire differenze tra colori
-    molto saturi.
-  - Riprendibilità. L'opzione `--skip-existing` verifica soltanto dimensioni e
-    modalità dei PNG già presenti, non che siano stati generati con lo stesso
-    backend/severità: non va usata dopo aver cambiato parametri senza ripulire
-    la cartella di output. Per tali file le metriche di delta restano vuote
-    nel manifesto.
+Input:  report_download_screenshot.csv + screenshot_universita/<File>
+Output: simulazione_vista_daltonismo/<deficit>/<File> + report_simulazione.csv
 """
 
 from __future__ import annotations
@@ -171,23 +38,15 @@ from numpy.typing import NDArray
 from PIL import Image, ImageCms
 from PIL.PngImagePlugin import PngInfo
 
-# Gli screenshot sono prodotti dalla pipeline stessa (fonte fiduciaria) e possono
-# superare il limite "decompression bomb" di Pillow (es. 1920x50.000 px).
+# Disattiva il limite decompression-bomb di Pillow per elaborare screenshot
+# molto alti (es. 1920x50.000 px) generati dalla pipeline stessa.
 Image.MAX_IMAGE_PIXELS = None
 
 LOG = logging.getLogger("simulation_engine")
 
-# --------------------------------------------------------------------------- #
-# STEP 1 — CONFIGURAZIONE DI DEFAULT E DEFINIZIONE DEI DEFICIT CVD
-# --------------------------------------------------------------------------- #
-# Nota sulle costanti: DEFAULT_CHUNK_PIXELS = 2.000.000 pixel per striscia
-# (~1.040 righe a 1920 px di larghezza) è un compromesso tra RAM di picco
-# (per striscia: ~48 MB di RGB lineare float64, più i temporanei del prodotto
-# matriciale) e numero di chiamate al backend. SELF_TEST_TOLERANCE = 2 livelli
-# a 8 bit assorbe le differenze di arrotondamento/precisione tra implementazioni
-# della stessa formula (es. precisione aritmetica diversa o LUT intermedie).
-# PNG_COMPRESS_LEVEL = 6 è il compromesso zlib standard: la compressione è
-# senza perdita, quindi non altera i valori dei pixel.
+# ============================================================================
+# CONFIGURAZIONE DI DEFAULT E DEFINIZIONE DEI DEFICIT
+# ============================================================================
 DEFAULT_REPORT = Path("report_download_screenshot.csv")
 DEFAULT_INPUT_DIR = Path("screenshot_universita")
 DEFAULT_OUTPUT_DIR = Path("simulazione_vista_daltonismo")
@@ -213,49 +72,32 @@ class Deficiency(str, Enum):
     TRITANOPIA = "tritanopia"      # assenza dei coni S (corte lunghezze d'onda)
 
 
-# --------------------------------------------------------------------------- #
-# STEP 2 — LINEARIZZAZIONE sRGB (IEC 61966-2-1:1999) E CODIFICA INVERSA
-# --------------------------------------------------------------------------- #
-# Nota accademica: i canali RGB a 8 bit codificati
-# con funzione di trasferimento sRGB non sono lineari rispetto all'intensità
-# radiometrica né alla luminanza (spesso indicata come Y in CIE XYZ o come L
-# nella luminanza relativa WCAG). La decodifica verso lo spazio lineare è
-# indispensabile sia prima delle trasformazioni matriciali di Machado sia per
-# calcolare correttamente la luminanza.
-
-# Formula IEC 61966-2-1: per c <= 0,04045 vale c/12,92 (tratto lineare vicino al
-# nero, che evita la pendenza infinita della potenza); oltre, ((c+0,055)/1,055)^2,4.
-# L'esponente 2,4 con offset non equivale a un gamma puro 2,2: la differenza è
-# piccola ma sistematica nelle ombre, ed è la stessa definizione usata dalla
-# formula di luminanza relativa WCAG 2.1 (coerenza con il Modulo 4).
+# ============================================================================
+# LINEARIZZAZIONE sRGB (IEC 61966-2-1) E MATRICI DI MACHADO ET AL. (2009)
+# ============================================================================
 def _srgb_to_linear(encoded: NDArray[np.float64]) -> NDArray[np.float64]:
-    """Decodifica sRGB -> intensità lineare, per valori codificati in [0, 1]."""
+    """Decodifica sRGB in intensità RGB lineare (IEC 61966-2-1).
+
+    La linearizzazione è necessaria prima del prodotto matriciale perché le
+    matrici di Machado operano su risposte dei coni additive in spazio lineare,
+    non sui valori sRGB codificati con curva gamma."""
     return np.where(encoded <= 0.04045,
                     encoded / 12.92,
                     ((encoded + 0.055) / 1.055) ** 2.4)
 
 
-# Tabella di decodifica a 256 voci: ogni livello a 8 bit -> valore lineare (float64).
-# Poiché l'input è a 8 bit esistono solo 256 valori possibili: precalcolarli
-# una volta (LUT) sostituisce, per ogni pixel, un'elevazione a potenza in virgola
-# mobile con un semplice accesso a tabella (fancy indexing `LUT[rgb]`) ed è
-# esatto: nessun errore di arrotondamento aggiuntivo rispetto al calcolo diretto.
+# LUT precalcolata per i 256 valori uint8 possibili: evita di ricalcolare
+# potenze in virgola mobile su decine di milioni di pixel.
 SRGB_TO_LINEAR_LUT: NDArray[np.float64] = _srgb_to_linear(
     np.arange(256, dtype=np.float64) / 255.0
 )
 
 
 def linear_to_srgb_u8(linear: NDArray[np.float64]) -> NDArray[np.uint8]:
-    """Codifica RGB lineare -> sRGB a 8 bit con clipping esplicito in [0, 1] e
-    arrotondamento al livello più vicino.
+     """Codifica RGB lineare -> sRGB uint8 con clipping in.
 
-    Inversa della funzione di trasferimento: tratto lineare 12,92*c sotto
-    0,0031308 (soglia corrispondente a 0,04045 nello spazio codificato), poi
-    1,055*c^(1/2,4) - 0,055. Il clipping precede la codifica perché la potenza
-    frazionaria di un numero negativo non è definita; `np.rint` arrotonda al
-    livello intero più vicino (metà al pari), evitando il bias verso il basso
-    di un semplice troncamento. Questo passo è l'unica fonte di errore di
-    quantizzazione dell'intera simulazione (±0,5 livelli).
+    Satura i valori fuori gamut prima dell'elevazione a potenza frazionaria e
+    arrotonda al livello intero più vicino (`np.rint`) per evitare bias sistematici.
     """
     clipped = np.clip(linear, 0.0, 1.0)
     encoded = np.where(clipped <= 0.0031308,
@@ -264,20 +106,9 @@ def linear_to_srgb_u8(linear: NDArray[np.float64]) -> NDArray[np.uint8]:
     return np.rint(encoded * 255.0).astype(np.uint8)
 
 
-# --------------------------------------------------------------------------- #
-# STEP 3 — MATRICI 3x3 DI MACHADO ET AL. (2009) PER DICROMATIA (SEVERITÀ 1.0)
-# --------------------------------------------------------------------------- #
-# Matrici 3x3 pubblicate dagli autori per la dicromazia (severity = 1.0), da
-# applicare a vettori colonna [R, G, B] lineari (primari sRGB, D65).
-# Provenienza: matrici tabulate nel lavoro di Machado, Oliveira & Fernandes
-# (IEEE TVCG, 2009) per la dicromazia (severity = 1.0). Il modello deriva
-# dall'ipotesi di spostamento spettrale del fotopigmento e riassume in un'unica
-# matrice 3x3 la catena RGB lineare -> risposte dei coni -> canali opponenti ->
-# ritorno ai primari. Va applicata a vettori colonna lineari: nel codice il
-# prodotto è realizzato per righe come `linear @ M.T` (equivalente a M v).
-# Il valore dei coefficienti è copiato con 6 decimali (precisione di
-# pubblicazione): non va "corretto" né riarrotondato. Controllo di coerenza:
-# ogni riga somma a 1 (entro 1e-6), così i grigi restano invariati.
+# Matrici 3x3 tabulate da Machado, Oliveira & Fernandes (2009) per dicromazia
+# (severity = 1.0), definite su primari sRGB con punto di bianco D65.
+# Ogni riga somma a ~1.0, garantendo che i toni di grigio restino invariati.
 MACHADO_2009_SEVERITY_1: Dict[Deficiency, NDArray[np.float64]] = {
     Deficiency.PROTANOPIA: np.array([
         [0.152286, 1.052583, -0.204868],
@@ -297,20 +128,12 @@ MACHADO_2009_SEVERITY_1: Dict[Deficiency, NDArray[np.float64]] = {
 }
 
 
-# --------------------------------------------------------------------------- #
-# STEP 4 — BACKEND DI SIMULAZIONE (DALTONLENS E RIFERIMENTO NUMPY)
-# --------------------------------------------------------------------------- #
-# Eccezione dedicata: permette a `main` di distinguere un problema di
-# ambiente (libreria assente/API diversa, codice d'uscita 1 con messaggio
-# operativo) da un errore di elaborazione su singolo file.
+# ============================================================================
+# BACKEND DI SIMULAZIONE (DALTONLENS E RIFERIMENTO NUMPY)
+# ============================================================================
 class BackendUnavailableError(RuntimeError):
     """Il backend richiesto non è utilizzabile (libreria assente o API diversa)."""
 
-
-# `Protocol` (tipizzazione strutturale) invece di una classe base: i backend non
-# devono ereditare da nulla, basta che espongano `name` e `simulate`. Il
-# contratto è volutamente minimo e puntuale (uint8 -> uint8, stessa forma) in
-# modo che la logica a strisce e le metriche siano indipendenti dal backend.
 class CVDBackend(Protocol):
     """Interfaccia comune: trasformazione puntuale RGB uint8 -> RGB uint8."""
 
@@ -323,19 +146,10 @@ class CVDBackend(Protocol):
 
 
 class DaltonLensBackend:
-    """Backend principale: `daltonlens.simulate.Simulator_Machado2009`.
+    """Backend principale basato su `daltonlens.simulate.Simulator_Machado2009`.
 
-    La libreria riceve un array uint8 sRGB (H, W, 3) e restituisce un array uint8
-    sRGB della stessa forma; la linearizzazione sRGB e la riconversione sono
-    eseguite internamente dalla libreria.
-
-    Note: l'import è tardivo (nel costruttore) perché `daltonlens` è una
-    dipendenza opzionale (il backend NumPy funziona senza); l'ambiente senza
-    la libreria ottiene un errore con istruzioni invece di un ImportError a
-    livello di modulo. Il controllo `AttributeError` intercetta versioni della
-    libreria con API diversa. Poiché i dettagli interni (precisione aritmetica,
-    arrotondamento, gestione delle severità intermedie) sono responsabilità
-    della libreria, la versione installata è registrata nei metadati di run.
+    L'import è eseguito nel costruttore così da permettere l'uso del backend
+    NumPy anche in ambienti in cui `daltonlens` non è installato.
     """
 
     name = "daltonlens"
@@ -375,13 +189,6 @@ class NumpyMachadoBackend:
     (2) prodotto matriciale 3x3 di Machado et al. (2009) in float64;
     (3) clipping in [0, 1]; (4) codifica lineare -> sRGB e arrotondamento a uint8.
     Usato come riferimento indipendente per il controllo incrociato.
-
-    Il controllo incrociato valida l'IMPLEMENTAZIONE numerica (accordo entro
-    la tolleranza tra due codici) ma non la validità fisiologica del modello:
-    entrambi i backend usano le stesse matrici pubblicate.
-    Il calcolo è in float64 sull'intera striscia: la LUT produce un array
-    (H, W, 3) float64, il prodotto `reshape(-1, 3) @ M.T` applica M a ogni
-    pixel in un'unica chiamata BLAS vettorizzata.
     """
 
     name = "numpy"
@@ -425,9 +232,9 @@ def package_version(distribution: str) -> str:
         return "n/d"
 
 
-# --------------------------------------------------------------------------- #
-# STEP 5 — STRUTTURE DATI PER CONFIGURAZIONE, RECORD E RISULTATI
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# STRUTTURE DATI E LETTURA DEL REPORT DI ACQUISIZIONE
+# ============================================================================
 @dataclass
 class SimulationConfig:
     """Parametri di esecuzione (tutti registrati nel file di metadati).
@@ -492,22 +299,15 @@ class ImageResult:
     results: Dict[Deficiency, DeficiencyResult] = field(default_factory=dict)
 
 
-# --------------------------------------------------------------------------- #
-# STEP 6 — LETTURA DEL REPORT DI ACQUISIZIONE E SELEZIONE DEI RECORD IDONEI
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# LETTURA DEL REPORT DI ACQUISIZIONE E SELEZIONE DEI RECORD IDONEI
+# ============================================================================
 def read_report(path: Path, separator: Optional[str] = None) -> pd.DataFrame:
     """Legge il report di acquisizione.
 
     Se `separator` non è indicato, prova in sequenza ';', ',' e tabulazione e
     accetta il primo che produce le colonne richieste (REQUIRED_REPORT_COLUMNS).
-    Tutti i campi sono letti come stringa, con rimozione dell'eventuale BOM.
-
-    Ragionamento: `dtype=str` e `keep_default_na=False` evitano conversioni
-    implicite (un nome file come "NA" o un numero con zero iniziale non devono
-    essere reinterpretati); `utf-8-sig` gestisce il BOM scritto dal Modulo 2.
-    Il rilevamento a cascata del separatore accetta il primo che produce le
-    colonne richieste: il separatore atteso è ';', ma l'auto-rilevamento rende
-    il modulo tollerante a un report riesportato da un foglio di calcolo.
+    Tutti i campi sono letti come stringa.
     """
     if not path.exists():
         raise FileNotFoundError(f"Report non trovato: {path.resolve()}")
@@ -559,9 +359,9 @@ def build_records(frame: pd.DataFrame, input_dir: Path) -> List[ReportRecord]:
     return records
 
 
-# --------------------------------------------------------------------------- #
-# STEP 7 — CARICAMENTO IMMAGINI, GESTIONE ALPHA E NORMALIZZAZIONE sRGB
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# CARICAMENTO IMMAGINI, GESTIONE ALPHA E NORMALIZZAZIONE sRGB
+# ============================================================================
 class UnsupportedImageError(ValueError):
     """Modalità o contenuto dell'immagine non gestito in modo esplicito."""
 
@@ -569,12 +369,6 @@ class UnsupportedImageError(ValueError):
 def _composite_on_white(rgba: Image.Image) -> Image.Image:
     """Compone un'immagine RGBA su sfondo bianco opaco (tela predefinita di una
     pagina web) e restituisce un'immagine RGB.
-
-    Il bianco è la tela di default di un browser: è la scelta più coerente per
-    rappresentare ciò che l'utente vedrebbe. Il composito non premoltiplicato
-    di Pillow è eseguito in spazio sRGB codificato (non lineare), che è lo
-    stesso modo in cui un browser compone gli strati: coerente con il rendering
-    reale, ma non fisicamente "corretto" per i pixel semitrasparenti.
     """
     background = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
     return Image.alpha_composite(background, rgba).convert("RGB")
@@ -585,14 +379,6 @@ def _ensure_srgb(rgb_image: Image.Image, icc_profile: Optional[bytes],
     """Se l'immagine incorpora un profilo ICC diverso da sRGB lo converte in sRGB
     (intento percettivo). Senza profilo si assume sRGB (caso degli screenshot
     di Chromium).
-
-    Nota: la presenza di "srgb" nella descrizione del profilo è un criterio
-    testuale approssimato (profili come "sRGB IEC61966-2.1" passano; un profilo
-    con nome diverso ma equivalente verrebbe convertito, con effetto trascurabile).
-    Gli screenshot prodotti dal Modulo 2 non incorporano profilo, quindi il ramo
-    di conversione è una protezione per input esterni. L'intento percettivo
-    comprime il gamut in modo morbido ma non è l'unico possibile: per input
-    fuori dal gamut sRGB un intento colorimetrico relativo darebbe valori diversi.
     """
     if not icc_profile:
         return rgb_image
@@ -620,12 +406,6 @@ def load_srgb_uint8(path: Path) -> LoadedImage:
         (con avviso).
       * Scala di grigi, palette, 1 bit: espansione esatta a RGB.
       * Altre modalità (16 bit, CMYK, float...): rifiutate (nessuna scorciatoia).
-
-    Ragionamento: rifiutare esplicitamente ciò che non si è in grado di
-    trattare in modo corretto è preferibile a conversioni implicite che
-    altererebbero i valori.
-    `np.ascontiguousarray` garantisce memoria contigua, requisito di alcune
-    librerie di backend e più efficiente nel prodotto matriciale.
     """
     warnings: List[str] = []
     with Image.open(path) as image:
@@ -658,35 +438,18 @@ def load_srgb_uint8(path: Path) -> LoadedImage:
                        warnings=warnings)
 
 
-# --------------------------------------------------------------------------- #
-# STEP 8 — SIMULAZIONE PER STRISCE ORIZZONTALI E METRICHE DI IMPATTO VISIVO
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# SIMULAZIONE PER STRISCE ORIZZONTALI E METRICHE DI IMPATTO VISIVO
+# ============================================================================
 def simulate_chunked(rgb: NDArray[np.uint8], backend: CVDBackend,
                      deficiency: Deficiency, severity: float,
                      chunk_pixels: int) -> Tuple[NDArray[np.uint8], float, float]:
-    """Applica la simulazione per strisce orizzontali.
-
-    Il modello di Machado et al. (2009) è una trasformazione puntuale (nessun
-    contesto spaziale): elaborare l'immagine a strisce è quindi *matematicamente
-    equivalente* all'elaborazione intera, ma limita il picco di RAM sulle pagine
-    molto alte. Per ogni striscia si verificano forma e tipo dell'output.
-
-    Returns:
-        (immagine simulata, differenza media assoluta per canale in livelli 0-255,
-        percentuale di pixel con almeno un canale modificato).
-
-    Dettagli di implementazione: l'output è pre-allocato (`np.empty_like`) e
-    riempito per strisce; la differenza è calcolata in int16 (con uint8 la
-    sottrazione andrebbe in overflow circolare); la somma delle differenze usa
-    int64 per non saturare su immagini molto grandi (1920x50.000x3 canali x 255
-    supera il range di int32). `source.copy()` fornisce al backend un buffer
-    indipendente, così un'eventuale modifica in place da parte della libreria
-    non altera l'originale usato per il confronto. Il controllo di forma e
-    tipo dell'output è una barriera contro backend difettosi. Le due metriche
-    sono medie su tutta l'immagine: una pagina con ampie aree acromatiche
-    (sfondi bianchi) mostrerà valori bassi anche se gli elementi cromatici
-    cambiano molto; vanno lette come indicatori complessivi e non come stima
-    dell'impatto sul singolo elemento.
+   """Applica la simulazione per strisce orizzontali e calcola i delta sui pixel.
+   
+    Essendo una trasformazione puntuale (pixel-wise), l'elaborazione a strisce
+    produce lo stesso identico risultato dell'immagine intera ma evita picchi di
+    RAM quando si convertono strisce in float64. Le differenze sono accumulate
+    in int16/int64 per evitare overflow sui conteggi.
     """
     height, width, _ = rgb.shape
     output = np.empty_like(rgb)
@@ -713,9 +476,9 @@ def simulate_chunked(rgb: NDArray[np.uint8], backend: CVDBackend,
     return output, mean_abs_delta, changed_pct
 
 
-# --------------------------------------------------------------------------- #
-# STEP 9 — SALVATAGGIO ATOMICO PNG, VERIFICA INTEGRITÀ E HASH SHA-256
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# SALVATAGGIO ATOMICO PNG, VERIFICA INTEGRITÀ E HASH SHA-256
+# ============================================================================
 def save_png_atomic(rgb: NDArray[np.uint8], path: Path, deficiency: Deficiency,
                     severity: float, backend_name: str) -> None:
     """Salva un PNG RGB scrivendo prima su file temporaneo e poi rinominando
@@ -746,14 +509,7 @@ def save_png_atomic(rgb: NDArray[np.uint8], path: Path, deficiency: Deficiency,
 
 
 def verify_saved_png(path: Path, expected_size: Tuple[int, int]) -> None:
-    """Rilegge l'intestazione del PNG salvato e verifica dimensioni e modalità.
-
-    Limite: `Image.open` è pigro e legge solo l'intestazione; il controllo non
-    decodifica i dati dei pixel, quindi non rileva corruzioni nel flusso
-    compresso. È un controllo di coerenza economico, non una verifica di
-    integrità completa (che richiederebbe `image.load()` e raddoppierebbe il
-    tempo di I/O).
-    """
+    """Rilegge l'intestazione del PNG salvato e verifica dimensioni e modalità."""
     with Image.open(path) as image:
         if image.size != expected_size or image.mode != "RGB":
             raise RuntimeError(
@@ -777,9 +533,9 @@ def sha256_of_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-# --------------------------------------------------------------------------- #
-# STEP 10 — ELABORAZIONE DI UN SINGOLO RECORD SUI DEFICIT RICHIESTI
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# ELABORAZIONE DI UN SINGOLO RECORD SUI DEFICIT RICHIESTI
+# ============================================================================
 def process_record(record: ReportRecord, config: SimulationConfig,
                    backend: CVDBackend) -> ImageResult:
     """Carica lo screenshot e simula ciascun deficit richiesto. Un errore su un
@@ -850,9 +606,9 @@ def process_record(record: ReportRecord, config: SimulationConfig,
     return result
 
 
-# --------------------------------------------------------------------------- #
-# STEP 11 — SCRITTURA MANIFESTO CSV E METADATI JSON DI ESECUZIONE
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# SCRITTURA MANIFESTO CSV E METADATI JSON DI ESECUZIONE
+# ============================================================================
 def result_to_row(result: ImageResult, config: SimulationConfig) -> Dict[str, object]:
     """Appiattisce un ImageResult in una riga del manifesto CSV.
 
@@ -952,9 +708,9 @@ def write_run_metadata(config: SimulationConfig, backend: CVDBackend,
     return path
 
 
-# --------------------------------------------------------------------------- #
-# STEP 12 — SELF-TEST SINTETICO (INVARIATO ACROMATICO E CONFRONTO CON NUMPY)
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# SELF-TEST SINTETICO (INVARIATO ACROMATICO E CONFRONTO CON NUMPY)
+# ============================================================================
 def run_self_test(backend: CVDBackend, severity: float,
                   tolerance: int = SELF_TEST_TOLERANCE) -> bool:
     """Verifica sintetica del backend, senza accesso ai file del dataset.
@@ -1003,9 +759,9 @@ def run_self_test(backend: CVDBackend, severity: float,
     return all_ok
 
 
-# --------------------------------------------------------------------------- #
-# STEP 13 — PARSING ARGOMENTI CLI E MAIN
-# --------------------------------------------------------------------------- #
+# ============================================================================
+# PARSING ARGOMENTI CLI E MAIN
+# ============================================================================
 def configure_logging(verbose: bool, log_file: Optional[Path]) -> None:
     """Logging su terminale (e, opzionalmente, su file).
 
