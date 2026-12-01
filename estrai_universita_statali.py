@@ -532,7 +532,7 @@ def applica_correzioni(item: Dict[str, str]) -> None:
 
 
 # ============================================================================
-# STEP 8 — ORCHESTRAZIONE DELLA PIPELINE E SALVATAGGIO DEL CSV FINALE
+# ORCHESTRAZIONE DELLA PIPELINE E SALVATAGGIO DEL CSV FINALE
 # ============================================================================
 
 def main():
