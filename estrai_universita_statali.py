@@ -13,7 +13,6 @@ Cosa fa:
   di pulizia e normalizzazione, integra indirizzi/URL certificati e salva il
   dataset ordinato in formato CSV.
 
-Ruolo nella pipeline e nella tesi:
   Costituisce il primo stadio riproducibile della raccolta dati: definisce il
   perimetro degli atenei statali italiani da sottoporre all'acquisizione
   visiva (Modulo 2), alla simulazione CVD (Modulo 3) e all'analisi di
@@ -65,34 +64,6 @@ Impianto metodologico (ragionamento progettuale):
     pagine il risultato è deterministico (ordine di inserimento del
     dizionario "first wins" e ordinamento finale per `Nome`). Tuttavia le
     pagine sono sorgenti vive: vedi limiti sotto.
-
-Limiti metodologici e minacce alla validità (materiale per la discussione):
-  - Dipendenza dalla struttura HTML corrente. Lo scraping assume che i link
-    degli atenei compaiano come `<a href="http...">` con testo del collegamento
-    contenente una delle PAROLE_ATENEO. Una riprogettazione del portale MUR
-    cambierebbe silenziosamente la copertura. Il modulo non salva lo
-    snapshot HTML grezzo né la data di acquisizione: per una piena
-    riproducibilità sperimentale è opportuno archiviare esternamente (es.
-    Wayback Machine/PDF della pagina) la versione consultata e riportare nella
-    tesi la data di estrazione.
-  - Copertura del perimetro. Il filtro per parola-chiave sul testo del link è
-    un'euristica di precisione, non una garanzia di richiamo: denominazioni
-    che non contengano alcuna parola di PAROLE_ATENEO verrebbero escluse (es.
-    possibili denominazioni di scuole ad ordinamento speciale diverse da quelle
-    elencate). Si raccomanda di verificare il numero di righe del CSV rispetto
-    al conteggio dichiarato dal MUR e di citare l'esito del riscontro.
-  - Link relativi scartati. Vengono considerati solo href che iniziano con
-    "http": eventuali collegamenti relativi/protocol-relative nella pagina MUR
-    non sono risolti (nessun `urljoin`).
-  - Contributo marginale della CRUI sul campo `Indirizzo`. Sia per MUR sia per
-    CRUI l'indirizzo è derivato dallo stesso dizionario INDIRIZZI_PULITI
-    (stessa chiave di dominio): il fallback CRUI è quindi soprattutto una
-    misura di robustezza strutturale e può risultare ridondante nel caso
-    comune. Nella tesi è corretto descriverlo come tale, e non come fonte
-    indipendente di verifica degli indirizzi.
-  - Qualità dell'indirizzo. `Indirizzo` è un attributo di contorno, non
-    entra nelle misure di accessibilità dei moduli successivi; il dizionario
-    è stato curato manualmente e non è validato automaticamente.
 """
 
 import csv
@@ -112,12 +83,10 @@ from bs4 import BeautifulSoup
 # Le costanti sono centralizzate in testa al modulo per rendere esplicito
 # (e quindi citabile nel capitolo metodologico) quali sono le uniche due
 # sorgenti remote del dataset e dove viene scritto l'unico artefatto di output.
-# Nota: il nome `URL_MUR_STATATALI` contiene un refuso storico ("STATATALI");
-# è lasciato invariato perché identificatore usato nel resto del modulo.
 
 URL_CRUI = "https://www.crui.it/atenei-e-rettori-crui.html"
 
-URL_MUR_STATATALI = (
+URL_MUR_STATALI = (
     "https://www.mur.gov.it/it/aree-tematiche/universita/"
     "le-universita/universita-statali"
 )
@@ -662,7 +631,7 @@ def scarica_mur_statali(
 
     try:
         response = session.get(
-            URL_MUR_STATATALI,
+            URL_MUR_STATALI,
             headers=HEADERS,
             timeout=20,
         )
@@ -745,9 +714,6 @@ def applica_correzioni(item: Dict[str, str]) -> None:
       - Il test CASD sul solo nome ("casd" in Nome) è volutamente largo:
         massimizza il richiamo per un ente con denominazioni diverse, ma
         potrebbe catturare nomi non correlati contenenti quella sequenza.
-      - L'assegnazione `dominio = "unicasd.difesa.it"` nel blocco CASD non è
-        successivamente letta: è un residuo innocuo (nessun effetto sul
-        risultato) che non viene rimosso per preservare il codice originale.
     """
     sito = item.get("Sito_Web", "")
     dominio = dominio_identificativo(sito)
