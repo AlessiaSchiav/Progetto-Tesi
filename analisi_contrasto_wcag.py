@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
-
 """
+Modulo 4: Analisi raster del contrasto per WCAG 2.1 SC 1.4.3.
 
-Modulo 4 — Analisi raster del contrasto per WCAG 2.1 SC 1.4.3
-================================================================
-Versione 4.5 — polarità robusta, contrasto raster calibrato e batch incrementali
+Rileva le regioni testuali sugli screenshot originali tramite PaddleOCR
+(PP-OCRv6) a tasselli sovrapposti, riutilizza le geometrie estratte sulle
+immagini simulate CVD (Modulo 3) e stima il rapporto di contrasto locale
+su luminanza lineare sRGB (IEC 61966-2-1).
 
 Input previsti (coerenti con i tre moduli esistenti):
   - report_download_screenshot.csv
@@ -43,30 +43,18 @@ Limite scientifico fondamentale:
   Un'analisi di soli screenshot non può certificare automaticamente WCAG 1.4.3.
   Non può ricavare con certezza font-size CSS, font-weight effettivo, natura del
   logotipo/decorazione, ordine dei livelli grafici o colore CSS di origine.
-  I rapporti ottenuti sono quindi stime raster di screening, da validare su un
-  campione annotato. Le due fasce <3.0 e 3.0–<4.5 sono classi operative richieste
-  dal protocollo, non una classificazione WCAG definitiva per ogni testo. La classe
+  Le due fasce <3.0 e 3.0–<4.5 sono classi definite. La classe
   usa la mediana dei rapporti locali; p10 e p90 restano indicatori di variabilità.
-  Il testo
-  grande ha soglia 3:1, mentre il testo normale ha soglia 4.5:1.
+  Il testo grande ha soglia 3:1, mentre il testo normale ha soglia 4.5:1.
 
 Dipendenze:
   pip install numpy pandas pillow opencv-python-headless paddleocr paddlepaddle
 
-Esempi:
-  python analisi_contrasto_wcag.py --self-test
-  python analisi_contrasto_wcag.py --limit 3 --batch-size 5 --save-ocr-review --ocr-preprocess clahe
-  python analisi_contrasto_wcag.py --batch-size 5 --ocr-preprocess dual --vertical-scan full --no-unrecognized-boxes --min-conf 0.45
-  python analisi_contrasto_wcag.py --batch-size 5 --ocr-preprocess dual --vertical-scan full --no-unrecognized-boxes --min-conf 0.45 --resume
-  python analisi_contrasto_wcag.py --limit 3 --save-ocr-review --ocr-preprocess dual
-  python analisi_contrasto_wcag.py --limit 1 --ocr-preprocess dual --vertical-scan full --show-filtered-icons-in-review
-  python analisi_contrasto_wcag.py --ocr-tier small --limit 3 --vertical-scan edges
-  python analisi_contrasto_wcag.py
-
 L'API utilizzata è quella di PaddleOCR 3.x (PaddleOCR.predict). Il modulo inizializza
 un solo motore OCR per l'intera esecuzione. I risultati vengono salvati cumulativamente
-a gruppi di dimensione configurabile (default 5), con checkpoint per la ripresa. Le homepage sono analizzate a tasselli sovrapposti
-per mantenere leggibili i caratteri senza ridurre tutta la pagina al lato massimo.
+a gruppi di dimensione configurabile (default 5), con checkpoint per la ripresa. 
+Le homepage sono analizzate a tasselli sovrapposti per mantenere leggibili i caratteri 
+senza ridurre tutta la pagina al lato massimo.
 """
 
 from __future__ import annotations
