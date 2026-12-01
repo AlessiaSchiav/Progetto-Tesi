@@ -9,8 +9,29 @@ Gestisce banner cookie, lazy loading delle immagini, sblocco di layout bloccati 
 singola schermata (es. 100vh), animazioni scroll-reveal, retry con fallback
 http <-> https e strategia a cascata per la cattura (FULL_PAGE -> TILED -> CAPPED_VIEWPORT).
 
-Input:  elenco_universita_statali.csv (colonne: Nome;Indirizzo;Sito_Web)
-Output: screenshot_universita/<NN>_<slug>.png + report_download_screenshot.csv
+Input:
+  - elenco_universita_statali.csv : elenco degli atenei con almeno le colonne `Nome` e `Sito_Web`.
+
+Output generati:
+  - screenshot_universita/ : cartella contenente i file PNG numerati a pagina
+    intera (`<NN>_<slug_ateneo>.png`), con larghezza massima pari a 1920 px.
+  - report_download_screenshot.csv : file CSV di tracciamento metodologico e
+    tecnico (separatore ';') con esito, URL finale, metodo di cattura,
+    eventuale troncamento, sblocco layout, elementi scroll-reveal attivati,
+    stato cookie banner, rilevamento sfide anti-bot e log dettagliato.
+
+Istruzioni da terminale, dipendenze e import:
+  1. Installazione dipendenze e browser Chromium:
+       pip install playwright pandas pillow
+       playwright install chromium
+  2. Import principali e relativo ruolo:
+       - io, re, sys, time, unicodedata, dataclasses, datetime, pathlib : slug
+         file, regex, pause/timeout, strutture dati, timestamp e percorsi.
+       - pandas : lettura del CSV degli atenei e salvataggio del report finale.
+       - PIL (Image) : ricomposizione a tasselli (TILED), controllo/ritaglio
+         a 1920 px e disattivazione del limite decompression-bomb su pagine alte.
+       - playwright.sync_api : controllo sincrono di Chromium, navigazione,
+         esecuzione script DOM/CSSOM e cattura screenshot.
 """
 
 from __future__ import annotations
