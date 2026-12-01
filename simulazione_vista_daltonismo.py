@@ -28,7 +28,7 @@ Ruolo nella pipeline e nella tesi:
       con il calcolo della luminanza relativa (spesso indicata come $Y$ in
       colorimetria/CIE XYZ e come luminanza relativa $L$ nella formulazione
       WCAG) usata per il contrasto.
-    - Limite noto da discutere in tesi: l'estensione alla tritanopia è meno
+    - Limite noto da discutere: l'estensione alla tritanopia è meno
       fondata sul piano fisiologico rispetto a protanopia/deuteranopia e va
       letta in chiave esplorativa (a confronto con modelli LMS come Brettel o
       Viénot).
@@ -216,7 +216,7 @@ class Deficiency(str, Enum):
 # --------------------------------------------------------------------------- #
 # STEP 2 — LINEARIZZAZIONE sRGB (IEC 61966-2-1:1999) E CODIFICA INVERSA
 # --------------------------------------------------------------------------- #
-# Nota accademica (relatori / colorimetria): i canali RGB a 8 bit codificati
+# Nota accademica: i canali RGB a 8 bit codificati
 # con funzione di trasferimento sRGB non sono lineari rispetto all'intensità
 # radiometrica né alla luminanza (spesso indicata come Y in CIE XYZ o come L
 # nella luminanza relativa WCAG). La decodifica verso lo spazio lineare è
@@ -623,7 +623,7 @@ def load_srgb_uint8(path: Path) -> LoadedImage:
 
     Ragionamento: rifiutare esplicitamente ciò che non si è in grado di
     trattare in modo corretto è preferibile a conversioni implicite che
-    altererebbero i valori senza che il lettore della tesi possa saperlo.
+    altererebbero i valori.
     `np.ascontiguousarray` garantisce memoria contigua, requisito di alcune
     librerie di backend e più efficiente nel prodotto matriciale.
     """
@@ -1024,10 +1024,7 @@ def configure_logging(verbose: bool, log_file: Optional[Path]) -> None:
 
 # Interfaccia a riga di comando: ogni opzione ha un default coerente con le
 # costanti del modulo (visibile con --help) e i valori fuori intervallo
-# vengono rifiutati subito (severità in [0, 1], chunk >= 1). Nota editoriale:
-# la stringa di descrizione riporta l'etichetta "Modulo 2", numerazione
-# storica diversa da quella adottata in questo documento (Modulo 3); non
-# influisce sul funzionamento ed è lasciata invariata.
+# vengono rifiutati subito (severità in [0, 1], chunk >= 1). 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Modulo 2 - Simulazione CVD (Machado et al., 2009) sugli screenshot."
