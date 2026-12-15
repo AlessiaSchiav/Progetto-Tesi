@@ -499,6 +499,5 @@ python .\genera_grafici_tesi.py --blocco tutti
 
 I Moduli 2–5 utilizzano i percorsi predefiniti della struttura numerata. Se gli output sono già presenti e validati, non è necessario rieseguire l'intera pipeline per aggiornare i risultati del Modulo 5: è possibile rilanciare soltanto `prepara_dataset_ricerca.py` e `genera_grafici_tesi.py`, dopo aver verificato che gli input dei Moduli 2, 3 e 4 siano quelli desiderati.
 
-Per conservare la tracciabilità scientifica, si raccomanda di archiviare insieme ai risultati i report CSV, i manifest JSON, il dizionario dei dati, gli hash e le versioni software registrate dai moduli.
 
 ---
