@@ -1,0 +1,130 @@
+{
+  "modulo": "acquisizione_screenshot_metadati.py",
+  "schema_version": "2.0",
+  "session_id": "batch_20261214T144605Z_6aa2bf5c",
+  "condizione_visiva_base": "tricromia",
+  "descrizione": "Acquisizione di screenshot e metadati DOM/CSS nella stessa navigazione, nella stessa pagina Playwright e nello stesso stato preparato. Lo snapshot DOM viene eseguito immediatamente dopo il completamento dello screenshot.",
+  "input": {
+    "elenco_universita_csv": "elenco_universita_statali.csv",
+    "sha256_elenco_universita_csv": "17ebf35729c44147b6b7f6c24d193164219ee7e1aea1783b9612da27a2608765"
+  },
+  "output": {
+    "cartella_screenshot": "screenshot_universita",
+    "cartella_metadati_dom_css": "metadati_testo_dom_css",
+    "report_acquisizione_unificata_csv": "report_acquisizione_unificata.csv",
+    "manifest_sessione_json": "report_acquisizione_unificata.meta.json",
+    "file_per_ateneo": {
+      "screenshot": "<Numero>_<slug>.png",
+      "metadati_dom_css": "<Numero>_<slug>.json"
+    }
+  },
+  "parametri_esecuzione": {
+    "input_csv": "elenco_universita_statali.csv",
+    "screenshot_dir": "screenshot_universita",
+    "metadata_dir": "metadati_testo_dom_css",
+    "report_csv": "report_acquisizione_unificata.csv",
+    "limit": null,
+    "filter_ateneo": "Università degli Studi di Salerno",
+    "condition": "tricromia",
+    "merge_existing_report": true,
+    "master_report_rows_after_merge": 61,
+    "records_processed_in_current_session": 1
+  },
+  "parametri_screenshot": {
+    "viewport_css_px": {
+      "width": 1920,
+      "height": 1080
+    },
+    "device_pixel_ratio": 1,
+    "cookie_wait_ms": 1500,
+    "scroll_step_px": 600,
+    "scroll_pause_ms": 300,
+    "final_pause_ms": 4000,
+    "max_attempts": 3,
+    "max_width_px": 1920,
+    "tile_height_px": 8000,
+    "max_stitch_height_px": 50000,
+    "max_viewport_height_px": 16000,
+    "screenshot_methods": [
+      "FULL_PAGE",
+      "TILED",
+      "CAPPED_VIEWPORT"
+    ],
+    "animations": "disabled"
+  },
+  "parametri_metadati": {
+    "max_text_runs": 200000,
+    "max_shadow_depth": 20,
+    "max_iframe_depth": 8,
+    "shadow_dom": "ricorsivo; solo ShadowRoot aperti",
+    "iframe": "ricorsivo; documenti same-origin accessibili",
+    "coordinate": "coordinate CSS del documento principale; frame trasformati rispetto al rettangolo iframe",
+    "fase_snapshot_dom": "immediatamente dopo il completamento dello screenshot"
+  },
+  "ambiente": {
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "architettura": "AMD64",
+    "python": "3.13.5",
+    "pandas": "2.3.1",
+    "pillow": "11.3.0",
+    "playwright": "1.65.2",
+    "browser": "Chromium tramite Playwright",
+    "browser_version": "159.0.8154.6"
+  },
+  "codice": {
+    "file_sorgente": "acquisizione_screenshot_metadati.py",
+    "sha256_file_sorgente": "0bba3a88ce1475702217c1952d2d6a19eb6f0f47b7983568368947eca50c6480",
+    "versione_modulo": "2.1-single-master-report-salerno48"
+  },
+  "timestamp": {
+    "inizio_sessione_utc": "2026-12-13T11:53:13.384350+00:00",
+    "fine_sessione_utc": "2026-12-14T14:46:44.227066+00:00"
+  },
+  "riepilogo": {
+    "atenei_elaborati": 61,
+    "screenshot_success": 61,
+    "screenshot_failed": 0,
+    "metadata_success": 61,
+    "metadata_non_success_su_screenshot_validi": 0,
+    "metodi_screenshot": {
+      "FULL_PAGE": 60,
+      "TILED": 1,
+      "CAPPED_VIEWPORT": 0
+    },
+    "screenshot_troncati": 0,
+    "fallback_schema": 1,
+    "layout_sbloccati": 1,
+    "pagine_con_scroll_reveal": 1,
+    "sfide_anti_bot_rilevate": 0,
+    "larghezza_diversa_da_1920_px": 0,
+    "nodi_testuali_dom_totali": 11840,
+    "atenei_con_metadati_dom_troncati": 0,
+    "nodi_testuali_shadow_dom_totali": 128,
+    "shadow_root_aperti_totali": 261,
+    "pseudo_elementi_css_totali": 2576,
+    "iframe_totali": 48,
+    "byte_screenshot_totali": 249197259
+  },
+  "integrita": {
+    "sha256_report_acquisizione_unificata_csv": "2a89dc29cc268a7c8fbaf82e9df8d3d577892895ad3f7877de2dca89eda22732",
+    "sha256_input_csv": "17ebf35729c44147b6b7f6c24d193164219ee7e1aea1783b9612da27a2608765",
+    "sha256_script": "0bba3a88ce1475702217c1952d2d6a19eb6f0f47b7983568368947eca50c6480"
+  },
+  "nota_metodologica": "L'acquisizione unificata elimina la seconda navigazione separata e riduce le discrepanze tra screenshot e DOM. Non implica identità temporale assoluta: contenuti dinamici, animazioni non controllabili, font tardivi, canvas, immagini e Shadow DOM chiusi possono ancora introdurre limiti. I timestamp individuali e gli avvisi per ateneo sono registrati nei rispettivi JSON e nel CSV master.",
+  "sessioni_incluse": [
+    "batch_20261213T115313Z_9c4e451b",
+    "batch_20261214T144605Z_6aa2bf5c"
+  ],
+  "consolidamento_incrementale": {
+    "ateneo_aggiornato": "Università degli Studi di Salerno",
+    "numero": "48",
+    "sessione_aggiornamento": "batch_20261214T144605Z_6aa2bf5c",
+    "sessioni_incluse_nel_manifest": [
+      "batch_20261213T115313Z_9c4e451b",
+      "batch_20261214T144605Z_6aa2bf5c"
+    ],
+    "righe_master_totali": 61,
+    "righe_precedenti_conservate": 60,
+    "nota": "Manifesto consolidato: riepilogo ricalcolato sull'intero CSV master; la sessione incrementale ha aggiornato esclusivamente l'ID 48."
+  }
+}
