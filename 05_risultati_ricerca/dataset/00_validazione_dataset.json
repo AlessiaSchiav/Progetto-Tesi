@@ -1,0 +1,20 @@
+{
+  "timestamp_generazione_utc": "2026-12-14T22:06:33.151308+00:00",
+  "file_input": {
+    "acquisizione": "02_acquisizione\\report_acquisizione_unificata.csv",
+    "simulazione": "03_simulazione\\report_simulazione.csv",
+    "contrasto": "04_analisi_contrasto\\report_contrasto.csv",
+    "meta_contrasto": "04_analisi_contrasto\\report_contrasto.meta.json",
+    "cartella_regioni": "04_analisi_contrasto\\_regioni_json"
+  },
+  "atenei_report_acquisizione": 61,
+  "atenei_report_simulazione": 61,
+  "atenei_report_contrasto": 61,
+  "json_regionali": 61,
+  "atenei_inclusi_blocco1": 61,
+  "atenei_inclusi_blocchi2_3": 61,
+  "atenei_esclusi_blocchi2_3": [],
+  "problemi_globali": [],
+  "inclusione_forzata_dati_incoerenti": false,
+  "valutazione": "OK"
+}

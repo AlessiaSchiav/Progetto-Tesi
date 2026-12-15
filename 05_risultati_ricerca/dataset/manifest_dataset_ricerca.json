@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-12-14T22:06:33.244649+00:00",
+  "valid_atenei_blocco1": 61,
+  "valid_atenei_blocchi2_3": 61,
+  "atenei_esclusi_blocchi2_3": 0,
+  "expected_atenei": 61,
+  "files": {
+    "00_validazione_dataset.csv": {
+      "sha256": "36ef479117cc87a228324e48d1bfa0eb386ffa9c441b7759378f2a2a8a50e656",
+      "bytes": 17840
+    },
+    "00_validazione_dataset.json": {
+      "sha256": "5e862dcd1e1e745f7d17fe82de2c3fcd6a257027ab30f3abd24a3b5c929cdfd8",
+      "bytes": 771
+    },
+    "B1_dom_non_dom_tricromia.csv": {
+      "sha256": "0661a4def2709c5383f7cc9f4e741dd6a8e6598d823e3867ed9e0a5cbb67185d",
+      "bytes": 4212
+    },
+    "B1_tabella_DOM.csv": {
+      "sha256": "dfc820586f3cc3a4dc3db5c626a5debe1093a01741ada15d08ee7fc0afc60689",
+      "bytes": 131
+    },
+    "B1_tabella_senza_DOM.csv": {
+      "sha256": "95c16860538ee7c31427503d2a356ac982bacf0b87e0d331cdd66d8b2d84716e",
+      "bytes": 131
+    },
+    "B2_casi_studio.csv": {
+      "sha256": "8173867790f968c86136c4c63fc027e5a2ae23fd0e443daef4173f214d312467",
+      "bytes": 1197
+    },
+    "B2_condizioni_visive.csv": {
+      "sha256": "bafe8daa94068166a029362edd9de1b40a978e65b00f1088daf3d12a96690130",
+      "bytes": 24671
+    },
+    "B2_differenze_heatmap.csv": {
+      "sha256": "dab721463ffe46f3a33642e3f2d4894d4f5caeb77ee11d77398ef90d9179edff",
+      "bytes": 46161
+    },
+    "B2_heatmap_arancione.csv": {
+      "sha256": "6f0fef1540fec70f60865a4aeaa865ba8d042c516b6db1ee9a6b546f77126e9d",
+      "bytes": 3459
+    },
+    "B2_heatmap_rosso.csv": {
+      "sha256": "8e91f62ab4156475375814bb77c085f31318c6ae1a2141b8122be73da144410b",
+      "bytes": 3466
+    },
+    "B2_heatmap_totale.csv": {
+      "sha256": "5f5ce6a0f317ce84d094045a05c98637f3545bf2fae043ff08099d409f85e837",
+      "bytes": 3523
+    },
+    "B3_confronto_atenei.csv": {
+      "sha256": "1fb2e665c0698bf343e91e30b696cd11a024663f0403fead336c669d1ba5ef4d",
+      "bytes": 20400
+    },
+    "B3_confronto_atenei_long.csv": {
+      "sha256": "b9cb31cd46cf409ce10a4866d4bc99594cbec4ccd9dd17378ecbc6dfcc5dca27",
+      "bytes": 23149
+    },
+    "dizionario_dati_modulo5.md": {
+      "sha256": "fb61e62d37c20d2ab54f3af080ea399dd8edb7cb9c40acfb09b95d5504250b6d",
+      "bytes": 2635
+    },
+    "legenda_atenei.csv": {
+      "sha256": "d8ce9588f847788bda9c7a4999d7583724d6d75eab26f3c019784131f08045d5",
+      "bytes": 4663
+    }
+  },
+  "notes": [
+    "I CSV derivano dai JSON regionali del Modulo 4; il CSV riepilogativo è usato per riconciliazione.",
+    "Il dato DOM diretto e proxy è aggregato in un'unica categoria DOM affidabile.",
+    "I confronti tra condizioni usano le stesse regioni misurabili in tutti e quattro gli scenari."
+  ]
+}

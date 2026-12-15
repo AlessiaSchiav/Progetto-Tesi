@@ -1,0 +1,550 @@
+﻿Numero;Ateneo;Condizione;Indicatore;Conteggio_Tricromia;Conteggio_Simulazione;Delta_Occorrenze;Esito_Descrittivo;Soglia_Stabilita_Occorrenze
+01;Politecnico di Bari;Protanopia;Rosso;26;32;6;PEGGIORAMENTO;3
+01;Politecnico di Bari;Protanopia;Arancione;34;51;17;PEGGIORAMENTO;3
+01;Politecnico di Bari;Protanopia;Totale;60;83;23;PEGGIORAMENTO;3
+01;Politecnico di Bari;Deuteranopia;Rosso;26;21;-5;MIGLIORAMENTO;3
+01;Politecnico di Bari;Deuteranopia;Arancione;34;30;-4;MIGLIORAMENTO;3
+01;Politecnico di Bari;Deuteranopia;Totale;60;51;-9;MIGLIORAMENTO;3
+01;Politecnico di Bari;Tritanopia;Rosso;26;30;4;PEGGIORAMENTO;3
+01;Politecnico di Bari;Tritanopia;Arancione;34;54;20;PEGGIORAMENTO;3
+01;Politecnico di Bari;Tritanopia;Totale;60;84;24;PEGGIORAMENTO;3
+02;Politecnico di Milano;Protanopia;Rosso;6;5;-1;STABILE;3
+02;Politecnico di Milano;Protanopia;Arancione;6;9;3;STABILE;3
+02;Politecnico di Milano;Protanopia;Totale;12;14;2;STABILE;3
+02;Politecnico di Milano;Deuteranopia;Rosso;6;5;-1;STABILE;3
+02;Politecnico di Milano;Deuteranopia;Arancione;6;7;1;STABILE;3
+02;Politecnico di Milano;Deuteranopia;Totale;12;12;0;STABILE;3
+02;Politecnico di Milano;Tritanopia;Rosso;6;6;0;STABILE;3
+02;Politecnico di Milano;Tritanopia;Arancione;6;7;1;STABILE;3
+02;Politecnico di Milano;Tritanopia;Totale;12;13;1;STABILE;3
+03;Politecnico di Torino;Protanopia;Rosso;10;7;-3;STABILE;3
+03;Politecnico di Torino;Protanopia;Arancione;3;49;46;PEGGIORAMENTO;3
+03;Politecnico di Torino;Protanopia;Totale;13;56;43;PEGGIORAMENTO;3
+03;Politecnico di Torino;Deuteranopia;Rosso;10;10;0;STABILE;3
+03;Politecnico di Torino;Deuteranopia;Arancione;3;3;0;STABILE;3
+03;Politecnico di Torino;Deuteranopia;Totale;13;13;0;STABILE;3
+03;Politecnico di Torino;Tritanopia;Rosso;10;10;0;STABILE;3
+03;Politecnico di Torino;Tritanopia;Arancione;3;46;43;PEGGIORAMENTO;3
+03;Politecnico di Torino;Tritanopia;Totale;13;56;43;PEGGIORAMENTO;3
+04;Università IUAV - Venezia;Protanopia;Rosso;18;18;0;STABILE;3
+04;Università IUAV - Venezia;Protanopia;Arancione;22;25;3;STABILE;3
+04;Università IUAV - Venezia;Protanopia;Totale;40;43;3;STABILE;3
+04;Università IUAV - Venezia;Deuteranopia;Rosso;18;16;-2;STABILE;3
+04;Università IUAV - Venezia;Deuteranopia;Arancione;22;24;2;STABILE;3
+04;Università IUAV - Venezia;Deuteranopia;Totale;40;40;0;STABILE;3
+04;Università IUAV - Venezia;Tritanopia;Rosso;18;18;0;STABILE;3
+04;Università IUAV - Venezia;Tritanopia;Arancione;22;23;1;STABILE;3
+04;Università IUAV - Venezia;Tritanopia;Totale;40;41;1;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Protanopia;Rosso;3;2;-1;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Protanopia;Arancione;5;4;-1;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Protanopia;Totale;8;6;-2;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Deuteranopia;Rosso;3;4;1;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Deuteranopia;Arancione;5;5;0;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Deuteranopia;Totale;8;9;1;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Tritanopia;Rosso;3;3;0;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Tritanopia;Arancione;5;7;2;STABILE;3
+05;Università Politecnica delle Marche – Ancona;Tritanopia;Totale;8;10;2;STABILE;3
+06;Università degli Studi Federico II – Napoli;Protanopia;Rosso;2;2;0;STABILE;3
+06;Università degli Studi Federico II – Napoli;Protanopia;Arancione;10;8;-2;STABILE;3
+06;Università degli Studi Federico II – Napoli;Protanopia;Totale;12;10;-2;STABILE;3
+06;Università degli Studi Federico II – Napoli;Deuteranopia;Rosso;2;2;0;STABILE;3
+06;Università degli Studi Federico II – Napoli;Deuteranopia;Arancione;10;22;12;PEGGIORAMENTO;3
+06;Università degli Studi Federico II – Napoli;Deuteranopia;Totale;12;24;12;PEGGIORAMENTO;3
+06;Università degli Studi Federico II – Napoli;Tritanopia;Rosso;2;2;0;STABILE;3
+06;Università degli Studi Federico II – Napoli;Tritanopia;Arancione;10;22;12;PEGGIORAMENTO;3
+06;Università degli Studi Federico II – Napoli;Tritanopia;Totale;12;24;12;PEGGIORAMENTO;3
+07;Università degli Studi L'Orientale – Napoli;Protanopia;Rosso;12;32;20;PEGGIORAMENTO;3
+07;Università degli Studi L'Orientale – Napoli;Protanopia;Arancione;4;5;1;STABILE;3
+07;Università degli Studi L'Orientale – Napoli;Protanopia;Totale;16;37;21;PEGGIORAMENTO;3
+07;Università degli Studi L'Orientale – Napoli;Deuteranopia;Rosso;12;13;1;STABILE;3
+07;Università degli Studi L'Orientale – Napoli;Deuteranopia;Arancione;4;3;-1;STABILE;3
+07;Università degli Studi L'Orientale – Napoli;Deuteranopia;Totale;16;16;0;STABILE;3
+07;Università degli Studi L'Orientale – Napoli;Tritanopia;Rosso;12;18;6;PEGGIORAMENTO;3
+07;Università degli Studi L'Orientale – Napoli;Tritanopia;Arancione;4;5;1;STABILE;3
+07;Università degli Studi L'Orientale – Napoli;Tritanopia;Totale;16;23;7;PEGGIORAMENTO;3
+08;Università degli Studi Parthenope – Napoli;Protanopia;Rosso;12;12;0;STABILE;3
+08;Università degli Studi Parthenope – Napoli;Protanopia;Arancione;20;33;13;PEGGIORAMENTO;3
+08;Università degli Studi Parthenope – Napoli;Protanopia;Totale;32;45;13;PEGGIORAMENTO;3
+08;Università degli Studi Parthenope – Napoli;Deuteranopia;Rosso;12;12;0;STABILE;3
+08;Università degli Studi Parthenope – Napoli;Deuteranopia;Arancione;20;19;-1;STABILE;3
+08;Università degli Studi Parthenope – Napoli;Deuteranopia;Totale;32;31;-1;STABILE;3
+08;Università degli Studi Parthenope – Napoli;Tritanopia;Rosso;12;12;0;STABILE;3
+08;Università degli Studi Parthenope – Napoli;Tritanopia;Arancione;20;36;16;PEGGIORAMENTO;3
+08;Università degli Studi Parthenope – Napoli;Tritanopia;Totale;32;48;16;PEGGIORAMENTO;3
+09;Università degli Studi del Molise - Campobasso;Protanopia;Rosso;16;17;1;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Protanopia;Arancione;24;26;2;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Protanopia;Totale;40;43;3;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Deuteranopia;Rosso;16;16;0;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Deuteranopia;Arancione;24;25;1;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Deuteranopia;Totale;40;41;1;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Tritanopia;Rosso;16;16;0;STABILE;3
+09;Università degli Studi del Molise - Campobasso;Tritanopia;Arancione;24;28;4;PEGGIORAMENTO;3
+09;Università degli Studi del Molise - Campobasso;Tritanopia;Totale;40;44;4;PEGGIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Protanopia;Rosso;5;5;0;STABILE;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Protanopia;Arancione;12;8;-4;MIGLIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Protanopia;Totale;17;13;-4;MIGLIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Deuteranopia;Rosso;5;8;3;STABILE;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Deuteranopia;Arancione;12;16;4;PEGGIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Deuteranopia;Totale;17;24;7;PEGGIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Tritanopia;Rosso;5;5;0;STABILE;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Tritanopia;Arancione;12;17;5;PEGGIORAMENTO;3
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Tritanopia;Totale;17;22;5;PEGGIORAMENTO;3
+11;Università degli Studi del Salento – Lecce;Protanopia;Rosso;3;3;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Protanopia;Arancione;5;5;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Protanopia;Totale;8;8;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Deuteranopia;Rosso;3;3;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Deuteranopia;Arancione;5;4;-1;STABILE;3
+11;Università degli Studi del Salento – Lecce;Deuteranopia;Totale;8;7;-1;STABILE;3
+11;Università degli Studi del Salento – Lecce;Tritanopia;Rosso;3;3;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Tritanopia;Arancione;5;5;0;STABILE;3
+11;Università degli Studi del Salento – Lecce;Tritanopia;Totale;8;8;0;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Protanopia;Rosso;34;34;0;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Protanopia;Arancione;27;28;1;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Protanopia;Totale;61;62;1;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Deuteranopia;Rosso;34;35;1;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Deuteranopia;Arancione;27;24;-3;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Deuteranopia;Totale;61;59;-2;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Tritanopia;Rosso;34;35;1;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Tritanopia;Arancione;27;26;-1;STABILE;3
+12;Università degli Studi del Sannio – Benevento;Tritanopia;Totale;61;61;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Protanopia;Rosso;2;2;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Protanopia;Arancione;0;0;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Protanopia;Totale;2;2;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Deuteranopia;Rosso;2;2;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Deuteranopia;Arancione;0;1;1;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Deuteranopia;Totale;2;3;1;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Tritanopia;Rosso;2;2;0;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Tritanopia;Arancione;0;1;1;STABILE;3
+13;Università degli Studi dell'Insubria – Varese e Como;Tritanopia;Totale;2;3;1;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Protanopia;Rosso;8;12;4;PEGGIORAMENTO;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Protanopia;Arancione;10;8;-2;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Protanopia;Totale;18;20;2;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Deuteranopia;Rosso;8;9;1;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Deuteranopia;Arancione;10;8;-2;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Deuteranopia;Totale;18;17;-1;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Tritanopia;Rosso;8;12;4;PEGGIORAMENTO;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Tritanopia;Arancione;10;9;-1;STABILE;3
+14;Università degli Studi della Basilicata – Potenza e Matera;Tritanopia;Totale;18;21;3;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Protanopia;Rosso;13;14;1;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Protanopia;Arancione;17;9;-8;MIGLIORAMENTO;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Protanopia;Totale;30;23;-7;MIGLIORAMENTO;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Deuteranopia;Rosso;13;12;-1;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Deuteranopia;Arancione;17;18;1;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Deuteranopia;Totale;30;30;0;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Tritanopia;Rosso;13;13;0;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Tritanopia;Arancione;17;14;-3;STABILE;3
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Tritanopia;Totale;30;27;-3;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Protanopia;Rosso;10;17;7;PEGGIORAMENTO;3
+16;Università degli Studi della Tuscia – Viterbo;Protanopia;Arancione;47;40;-7;MIGLIORAMENTO;3
+16;Università degli Studi della Tuscia – Viterbo;Protanopia;Totale;57;57;0;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Deuteranopia;Rosso;10;7;-3;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Deuteranopia;Arancione;47;49;2;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Deuteranopia;Totale;57;56;-1;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Tritanopia;Rosso;10;11;1;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Tritanopia;Arancione;47;47;0;STABILE;3
+16;Università degli Studi della Tuscia – Viterbo;Tritanopia;Totale;57;58;1;STABILE;3
+17;Università degli Studi dell’Aquila;Protanopia;Rosso;5;3;-2;STABILE;3
+17;Università degli Studi dell’Aquila;Protanopia;Arancione;1;3;2;STABILE;3
+17;Università degli Studi dell’Aquila;Protanopia;Totale;6;6;0;STABILE;3
+17;Università degli Studi dell’Aquila;Deuteranopia;Rosso;5;5;0;STABILE;3
+17;Università degli Studi dell’Aquila;Deuteranopia;Arancione;1;1;0;STABILE;3
+17;Università degli Studi dell’Aquila;Deuteranopia;Totale;6;6;0;STABILE;3
+17;Università degli Studi dell’Aquila;Tritanopia;Rosso;5;5;0;STABILE;3
+17;Università degli Studi dell’Aquila;Tritanopia;Arancione;1;1;0;STABILE;3
+17;Università degli Studi dell’Aquila;Tritanopia;Totale;6;6;0;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Protanopia;Rosso;15;16;1;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Protanopia;Arancione;5;3;-2;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Protanopia;Totale;20;19;-1;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Deuteranopia;Rosso;15;15;0;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Deuteranopia;Arancione;5;9;4;PEGGIORAMENTO;3
+18;Università degli Studi di Bari Aldo Moro;Deuteranopia;Totale;20;24;4;PEGGIORAMENTO;3
+18;Università degli Studi di Bari Aldo Moro;Tritanopia;Rosso;15;15;0;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Tritanopia;Arancione;5;5;0;STABILE;3
+18;Università degli Studi di Bari Aldo Moro;Tritanopia;Totale;20;20;0;STABILE;3
+19;Università degli Studi di Bergamo;Protanopia;Rosso;41;42;1;STABILE;3
+19;Università degli Studi di Bergamo;Protanopia;Arancione;19;19;0;STABILE;3
+19;Università degli Studi di Bergamo;Protanopia;Totale;60;61;1;STABILE;3
+19;Università degli Studi di Bergamo;Deuteranopia;Rosso;41;40;-1;STABILE;3
+19;Università degli Studi di Bergamo;Deuteranopia;Arancione;19;20;1;STABILE;3
+19;Università degli Studi di Bergamo;Deuteranopia;Totale;60;60;0;STABILE;3
+19;Università degli Studi di Bergamo;Tritanopia;Rosso;41;42;1;STABILE;3
+19;Università degli Studi di Bergamo;Tritanopia;Arancione;19;20;1;STABILE;3
+19;Università degli Studi di Bergamo;Tritanopia;Totale;60;62;2;STABILE;3
+20;Università degli Studi di Bologna;Protanopia;Rosso;5;5;0;STABILE;3
+20;Università degli Studi di Bologna;Protanopia;Arancione;7;4;-3;STABILE;3
+20;Università degli Studi di Bologna;Protanopia;Totale;12;9;-3;STABILE;3
+20;Università degli Studi di Bologna;Deuteranopia;Rosso;5;6;1;STABILE;3
+20;Università degli Studi di Bologna;Deuteranopia;Arancione;7;9;2;STABILE;3
+20;Università degli Studi di Bologna;Deuteranopia;Totale;12;15;3;STABILE;3
+20;Università degli Studi di Bologna;Tritanopia;Rosso;5;5;0;STABILE;3
+20;Università degli Studi di Bologna;Tritanopia;Arancione;7;8;1;STABILE;3
+20;Università degli Studi di Bologna;Tritanopia;Totale;12;13;1;STABILE;3
+21;Università degli Studi di Brescia;Protanopia;Rosso;4;4;0;STABILE;3
+21;Università degli Studi di Brescia;Protanopia;Arancione;3;3;0;STABILE;3
+21;Università degli Studi di Brescia;Protanopia;Totale;7;7;0;STABILE;3
+21;Università degli Studi di Brescia;Deuteranopia;Rosso;4;4;0;STABILE;3
+21;Università degli Studi di Brescia;Deuteranopia;Arancione;3;2;-1;STABILE;3
+21;Università degli Studi di Brescia;Deuteranopia;Totale;7;6;-1;STABILE;3
+21;Università degli Studi di Brescia;Tritanopia;Rosso;4;4;0;STABILE;3
+21;Università degli Studi di Brescia;Tritanopia;Arancione;3;4;1;STABILE;3
+21;Università degli Studi di Brescia;Tritanopia;Totale;7;8;1;STABILE;3
+22;Università degli Studi di Cagliari;Protanopia;Rosso;12;12;0;STABILE;3
+22;Università degli Studi di Cagliari;Protanopia;Arancione;6;7;1;STABILE;3
+22;Università degli Studi di Cagliari;Protanopia;Totale;18;19;1;STABILE;3
+22;Università degli Studi di Cagliari;Deuteranopia;Rosso;12;12;0;STABILE;3
+22;Università degli Studi di Cagliari;Deuteranopia;Arancione;6;2;-4;MIGLIORAMENTO;3
+22;Università degli Studi di Cagliari;Deuteranopia;Totale;18;14;-4;MIGLIORAMENTO;3
+22;Università degli Studi di Cagliari;Tritanopia;Rosso;12;12;0;STABILE;3
+22;Università degli Studi di Cagliari;Tritanopia;Arancione;6;8;2;STABILE;3
+22;Università degli Studi di Cagliari;Tritanopia;Totale;18;20;2;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Protanopia;Rosso;30;31;1;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Protanopia;Arancione;20;10;-10;MIGLIORAMENTO;3
+23;Università degli Studi di Camerino – Camerino (MC);Protanopia;Totale;50;41;-9;MIGLIORAMENTO;3
+23;Università degli Studi di Camerino – Camerino (MC);Deuteranopia;Rosso;30;30;0;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Deuteranopia;Arancione;20;20;0;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Deuteranopia;Totale;50;50;0;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Tritanopia;Rosso;30;30;0;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Tritanopia;Arancione;20;21;1;STABILE;3
+23;Università degli Studi di Camerino – Camerino (MC);Tritanopia;Totale;50;51;1;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Protanopia;Rosso;14;12;-2;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Protanopia;Arancione;5;11;6;PEGGIORAMENTO;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Protanopia;Totale;19;23;4;PEGGIORAMENTO;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Deuteranopia;Rosso;14;14;0;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Deuteranopia;Arancione;5;5;0;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Deuteranopia;Totale;19;19;0;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Tritanopia;Rosso;14;11;-3;STABILE;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Tritanopia;Arancione;5;10;5;PEGGIORAMENTO;3
+24;Università degli Studi di Cassino e del Lazio Meridionale;Tritanopia;Totale;19;21;2;STABILE;3
+25;Università degli Studi di Catania;Protanopia;Rosso;0;0;0;STABILE;3
+25;Università degli Studi di Catania;Protanopia;Arancione;6;20;14;PEGGIORAMENTO;3
+25;Università degli Studi di Catania;Protanopia;Totale;6;20;14;PEGGIORAMENTO;3
+25;Università degli Studi di Catania;Deuteranopia;Rosso;0;0;0;STABILE;3
+25;Università degli Studi di Catania;Deuteranopia;Arancione;6;5;-1;STABILE;3
+25;Università degli Studi di Catania;Deuteranopia;Totale;6;5;-1;STABILE;3
+25;Università degli Studi di Catania;Tritanopia;Rosso;0;0;0;STABILE;3
+25;Università degli Studi di Catania;Tritanopia;Arancione;6;22;16;PEGGIORAMENTO;3
+25;Università degli Studi di Catania;Tritanopia;Totale;6;22;16;PEGGIORAMENTO;3
+26;Università degli Studi di Catanzaro Magna Graecia;Protanopia;Rosso;27;28;1;STABILE;3
+26;Università degli Studi di Catanzaro Magna Graecia;Protanopia;Arancione;11;17;6;PEGGIORAMENTO;3
+26;Università degli Studi di Catanzaro Magna Graecia;Protanopia;Totale;38;45;7;PEGGIORAMENTO;3
+26;Università degli Studi di Catanzaro Magna Graecia;Deuteranopia;Rosso;27;26;-1;STABILE;3
+26;Università degli Studi di Catanzaro Magna Graecia;Deuteranopia;Arancione;11;12;1;STABILE;3
+26;Università degli Studi di Catanzaro Magna Graecia;Deuteranopia;Totale;38;38;0;STABILE;3
+26;Università degli Studi di Catanzaro Magna Graecia;Tritanopia;Rosso;27;27;0;STABILE;3
+26;Università degli Studi di Catanzaro Magna Graecia;Tritanopia;Arancione;11;18;7;PEGGIORAMENTO;3
+26;Università degli Studi di Catanzaro Magna Graecia;Tritanopia;Totale;38;45;7;PEGGIORAMENTO;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Protanopia;Rosso;33;36;3;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Protanopia;Arancione;43;39;-4;MIGLIORAMENTO;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Protanopia;Totale;76;75;-1;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Deuteranopia;Rosso;33;32;-1;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Deuteranopia;Arancione;43;44;1;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Deuteranopia;Totale;76;76;0;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Tritanopia;Rosso;33;34;1;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Tritanopia;Arancione;43;43;0;STABILE;3
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Tritanopia;Totale;76;77;1;STABILE;3
+28;Università degli Studi di Ferrara;Protanopia;Rosso;17;17;0;STABILE;3
+28;Università degli Studi di Ferrara;Protanopia;Arancione;32;61;29;PEGGIORAMENTO;3
+28;Università degli Studi di Ferrara;Protanopia;Totale;49;78;29;PEGGIORAMENTO;3
+28;Università degli Studi di Ferrara;Deuteranopia;Rosso;17;17;0;STABILE;3
+28;Università degli Studi di Ferrara;Deuteranopia;Arancione;32;27;-5;MIGLIORAMENTO;3
+28;Università degli Studi di Ferrara;Deuteranopia;Totale;49;44;-5;MIGLIORAMENTO;3
+28;Università degli Studi di Ferrara;Tritanopia;Rosso;17;17;0;STABILE;3
+28;Università degli Studi di Ferrara;Tritanopia;Arancione;32;61;29;PEGGIORAMENTO;3
+28;Università degli Studi di Ferrara;Tritanopia;Totale;49;78;29;PEGGIORAMENTO;3
+29;Università degli Studi di Firenze;Protanopia;Rosso;6;6;0;STABILE;3
+29;Università degli Studi di Firenze;Protanopia;Arancione;5;4;-1;STABILE;3
+29;Università degli Studi di Firenze;Protanopia;Totale;11;10;-1;STABILE;3
+29;Università degli Studi di Firenze;Deuteranopia;Rosso;6;5;-1;STABILE;3
+29;Università degli Studi di Firenze;Deuteranopia;Arancione;5;6;1;STABILE;3
+29;Università degli Studi di Firenze;Deuteranopia;Totale;11;11;0;STABILE;3
+29;Università degli Studi di Firenze;Tritanopia;Rosso;6;6;0;STABILE;3
+29;Università degli Studi di Firenze;Tritanopia;Arancione;5;5;0;STABILE;3
+29;Università degli Studi di Firenze;Tritanopia;Totale;11;11;0;STABILE;3
+30;Università degli Studi di Foggia;Protanopia;Rosso;36;36;0;STABILE;3
+30;Università degli Studi di Foggia;Protanopia;Arancione;4;5;1;STABILE;3
+30;Università degli Studi di Foggia;Protanopia;Totale;40;41;1;STABILE;3
+30;Università degli Studi di Foggia;Deuteranopia;Rosso;36;37;1;STABILE;3
+30;Università degli Studi di Foggia;Deuteranopia;Arancione;4;3;-1;STABILE;3
+30;Università degli Studi di Foggia;Deuteranopia;Totale;40;40;0;STABILE;3
+30;Università degli Studi di Foggia;Tritanopia;Rosso;36;36;0;STABILE;3
+30;Università degli Studi di Foggia;Tritanopia;Arancione;4;5;1;STABILE;3
+30;Università degli Studi di Foggia;Tritanopia;Totale;40;41;1;STABILE;3
+31;Università degli Studi di Genova;Protanopia;Rosso;28;81;53;PEGGIORAMENTO;3
+31;Università degli Studi di Genova;Protanopia;Arancione;47;4;-43;MIGLIORAMENTO;3
+31;Università degli Studi di Genova;Protanopia;Totale;75;85;10;PEGGIORAMENTO;3
+31;Università degli Studi di Genova;Deuteranopia;Rosso;28;27;-1;STABILE;3
+31;Università degli Studi di Genova;Deuteranopia;Arancione;47;46;-1;STABILE;3
+31;Università degli Studi di Genova;Deuteranopia;Totale;75;73;-2;STABILE;3
+31;Università degli Studi di Genova;Tritanopia;Rosso;28;83;55;PEGGIORAMENTO;3
+31;Università degli Studi di Genova;Tritanopia;Arancione;47;2;-45;MIGLIORAMENTO;3
+31;Università degli Studi di Genova;Tritanopia;Totale;75;85;10;PEGGIORAMENTO;3
+32;Università degli Studi di Macerata;Protanopia;Rosso;17;18;1;STABILE;3
+32;Università degli Studi di Macerata;Protanopia;Arancione;34;33;-1;STABILE;3
+32;Università degli Studi di Macerata;Protanopia;Totale;51;51;0;STABILE;3
+32;Università degli Studi di Macerata;Deuteranopia;Rosso;17;18;1;STABILE;3
+32;Università degli Studi di Macerata;Deuteranopia;Arancione;34;34;0;STABILE;3
+32;Università degli Studi di Macerata;Deuteranopia;Totale;51;52;1;STABILE;3
+32;Università degli Studi di Macerata;Tritanopia;Rosso;17;19;2;STABILE;3
+32;Università degli Studi di Macerata;Tritanopia;Arancione;34;37;3;STABILE;3
+32;Università degli Studi di Macerata;Tritanopia;Totale;51;56;5;PEGGIORAMENTO;3
+33;Università degli Studi di Messina;Protanopia;Rosso;6;10;4;PEGGIORAMENTO;3
+33;Università degli Studi di Messina;Protanopia;Arancione;15;20;5;PEGGIORAMENTO;3
+33;Università degli Studi di Messina;Protanopia;Totale;21;30;9;PEGGIORAMENTO;3
+33;Università degli Studi di Messina;Deuteranopia;Rosso;6;8;2;STABILE;3
+33;Università degli Studi di Messina;Deuteranopia;Arancione;15;16;1;STABILE;3
+33;Università degli Studi di Messina;Deuteranopia;Totale;21;24;3;STABILE;3
+33;Università degli Studi di Messina;Tritanopia;Rosso;6;8;2;STABILE;3
+33;Università degli Studi di Messina;Tritanopia;Arancione;15;19;4;PEGGIORAMENTO;3
+33;Università degli Studi di Messina;Tritanopia;Totale;21;27;6;PEGGIORAMENTO;3
+34;Università degli Studi di Milano Bicocca;Protanopia;Rosso;28;28;0;STABILE;3
+34;Università degli Studi di Milano Bicocca;Protanopia;Arancione;10;8;-2;STABILE;3
+34;Università degli Studi di Milano Bicocca;Protanopia;Totale;38;36;-2;STABILE;3
+34;Università degli Studi di Milano Bicocca;Deuteranopia;Rosso;28;28;0;STABILE;3
+34;Università degli Studi di Milano Bicocca;Deuteranopia;Arancione;10;11;1;STABILE;3
+34;Università degli Studi di Milano Bicocca;Deuteranopia;Totale;38;39;1;STABILE;3
+34;Università degli Studi di Milano Bicocca;Tritanopia;Rosso;28;28;0;STABILE;3
+34;Università degli Studi di Milano Bicocca;Tritanopia;Arancione;10;10;0;STABILE;3
+34;Università degli Studi di Milano Bicocca;Tritanopia;Totale;38;38;0;STABILE;3
+35;Università degli Studi di Milano Statale;Protanopia;Rosso;21;21;0;STABILE;3
+35;Università degli Studi di Milano Statale;Protanopia;Arancione;13;13;0;STABILE;3
+35;Università degli Studi di Milano Statale;Protanopia;Totale;34;34;0;STABILE;3
+35;Università degli Studi di Milano Statale;Deuteranopia;Rosso;21;20;-1;STABILE;3
+35;Università degli Studi di Milano Statale;Deuteranopia;Arancione;13;14;1;STABILE;3
+35;Università degli Studi di Milano Statale;Deuteranopia;Totale;34;34;0;STABILE;3
+35;Università degli Studi di Milano Statale;Tritanopia;Rosso;21;20;-1;STABILE;3
+35;Università degli Studi di Milano Statale;Tritanopia;Arancione;13;14;1;STABILE;3
+35;Università degli Studi di Milano Statale;Tritanopia;Totale;34;34;0;STABILE;3
+36;Università degli Studi di Modena e Reggio Emilia;Protanopia;Rosso;3;9;6;PEGGIORAMENTO;3
+36;Università degli Studi di Modena e Reggio Emilia;Protanopia;Arancione;1;0;-1;STABILE;3
+36;Università degli Studi di Modena e Reggio Emilia;Protanopia;Totale;4;9;5;PEGGIORAMENTO;3
+36;Università degli Studi di Modena e Reggio Emilia;Deuteranopia;Rosso;3;2;-1;STABILE;3
+36;Università degli Studi di Modena e Reggio Emilia;Deuteranopia;Arancione;1;10;9;PEGGIORAMENTO;3
+36;Università degli Studi di Modena e Reggio Emilia;Deuteranopia;Totale;4;12;8;PEGGIORAMENTO;3
+36;Università degli Studi di Modena e Reggio Emilia;Tritanopia;Rosso;3;9;6;PEGGIORAMENTO;3
+36;Università degli Studi di Modena e Reggio Emilia;Tritanopia;Arancione;1;1;0;STABILE;3
+36;Università degli Studi di Modena e Reggio Emilia;Tritanopia;Totale;4;10;6;PEGGIORAMENTO;3
+37;Università degli Studi di Padova;Protanopia;Rosso;9;7;-2;STABILE;3
+37;Università degli Studi di Padova;Protanopia;Arancione;8;8;0;STABILE;3
+37;Università degli Studi di Padova;Protanopia;Totale;17;15;-2;STABILE;3
+37;Università degli Studi di Padova;Deuteranopia;Rosso;9;9;0;STABILE;3
+37;Università degli Studi di Padova;Deuteranopia;Arancione;8;8;0;STABILE;3
+37;Università degli Studi di Padova;Deuteranopia;Totale;17;17;0;STABILE;3
+37;Università degli Studi di Padova;Tritanopia;Rosso;9;8;-1;STABILE;3
+37;Università degli Studi di Padova;Tritanopia;Arancione;8;10;2;STABILE;3
+37;Università degli Studi di Padova;Tritanopia;Totale;17;18;1;STABILE;3
+38;Università degli Studi di Palermo;Protanopia;Rosso;27;27;0;STABILE;3
+38;Università degli Studi di Palermo;Protanopia;Arancione;27;34;7;PEGGIORAMENTO;3
+38;Università degli Studi di Palermo;Protanopia;Totale;54;61;7;PEGGIORAMENTO;3
+38;Università degli Studi di Palermo;Deuteranopia;Rosso;27;28;1;STABILE;3
+38;Università degli Studi di Palermo;Deuteranopia;Arancione;27;19;-8;MIGLIORAMENTO;3
+38;Università degli Studi di Palermo;Deuteranopia;Totale;54;47;-7;MIGLIORAMENTO;3
+38;Università degli Studi di Palermo;Tritanopia;Rosso;27;27;0;STABILE;3
+38;Università degli Studi di Palermo;Tritanopia;Arancione;27;29;2;STABILE;3
+38;Università degli Studi di Palermo;Tritanopia;Totale;54;56;2;STABILE;3
+39;Università degli Studi di Parma;Protanopia;Rosso;7;8;1;STABILE;3
+39;Università degli Studi di Parma;Protanopia;Arancione;3;3;0;STABILE;3
+39;Università degli Studi di Parma;Protanopia;Totale;10;11;1;STABILE;3
+39;Università degli Studi di Parma;Deuteranopia;Rosso;7;7;0;STABILE;3
+39;Università degli Studi di Parma;Deuteranopia;Arancione;3;3;0;STABILE;3
+39;Università degli Studi di Parma;Deuteranopia;Totale;10;10;0;STABILE;3
+39;Università degli Studi di Parma;Tritanopia;Rosso;7;8;1;STABILE;3
+39;Università degli Studi di Parma;Tritanopia;Arancione;3;4;1;STABILE;3
+39;Università degli Studi di Parma;Tritanopia;Totale;10;12;2;STABILE;3
+40;Università degli Studi di Pavia;Protanopia;Rosso;11;11;0;STABILE;3
+40;Università degli Studi di Pavia;Protanopia;Arancione;27;27;0;STABILE;3
+40;Università degli Studi di Pavia;Protanopia;Totale;38;38;0;STABILE;3
+40;Università degli Studi di Pavia;Deuteranopia;Rosso;11;11;0;STABILE;3
+40;Università degli Studi di Pavia;Deuteranopia;Arancione;27;33;6;PEGGIORAMENTO;3
+40;Università degli Studi di Pavia;Deuteranopia;Totale;38;44;6;PEGGIORAMENTO;3
+40;Università degli Studi di Pavia;Tritanopia;Rosso;11;11;0;STABILE;3
+40;Università degli Studi di Pavia;Tritanopia;Arancione;27;32;5;PEGGIORAMENTO;3
+40;Università degli Studi di Pavia;Tritanopia;Totale;38;43;5;PEGGIORAMENTO;3
+41;Università degli Studi di Perugia;Protanopia;Rosso;3;3;0;STABILE;3
+41;Università degli Studi di Perugia;Protanopia;Arancione;4;3;-1;STABILE;3
+41;Università degli Studi di Perugia;Protanopia;Totale;7;6;-1;STABILE;3
+41;Università degli Studi di Perugia;Deuteranopia;Rosso;3;3;0;STABILE;3
+41;Università degli Studi di Perugia;Deuteranopia;Arancione;4;4;0;STABILE;3
+41;Università degli Studi di Perugia;Deuteranopia;Totale;7;7;0;STABILE;3
+41;Università degli Studi di Perugia;Tritanopia;Rosso;3;3;0;STABILE;3
+41;Università degli Studi di Perugia;Tritanopia;Arancione;4;4;0;STABILE;3
+41;Università degli Studi di Perugia;Tritanopia;Totale;7;7;0;STABILE;3
+42;Università degli Studi di Pisa;Protanopia;Rosso;1;1;0;STABILE;3
+42;Università degli Studi di Pisa;Protanopia;Arancione;0;0;0;STABILE;3
+42;Università degli Studi di Pisa;Protanopia;Totale;1;1;0;STABILE;3
+42;Università degli Studi di Pisa;Deuteranopia;Rosso;1;1;0;STABILE;3
+42;Università degli Studi di Pisa;Deuteranopia;Arancione;0;0;0;STABILE;3
+42;Università degli Studi di Pisa;Deuteranopia;Totale;1;1;0;STABILE;3
+42;Università degli Studi di Pisa;Tritanopia;Rosso;1;1;0;STABILE;3
+42;Università degli Studi di Pisa;Tritanopia;Arancione;0;0;0;STABILE;3
+42;Università degli Studi di Pisa;Tritanopia;Totale;1;1;0;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Protanopia;Rosso;16;17;1;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Protanopia;Arancione;22;11;-11;MIGLIORAMENTO;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Protanopia;Totale;38;28;-10;MIGLIORAMENTO;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Deuteranopia;Rosso;16;16;0;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Deuteranopia;Arancione;22;21;-1;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Deuteranopia;Totale;38;37;-1;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Tritanopia;Rosso;16;15;-1;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Tritanopia;Arancione;22;20;-2;STABILE;3
+43;Università degli Studi di Reggio Calabria Mediterranea;Tritanopia;Totale;38;35;-3;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Protanopia;Rosso;19;17;-2;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Protanopia;Arancione;27;17;-10;MIGLIORAMENTO;3
+44;Università degli Studi di Roma Foro Italico;Protanopia;Totale;46;34;-12;MIGLIORAMENTO;3
+44;Università degli Studi di Roma Foro Italico;Deuteranopia;Rosso;19;19;0;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Deuteranopia;Arancione;27;28;1;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Deuteranopia;Totale;46;47;1;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Tritanopia;Rosso;19;17;-2;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Tritanopia;Arancione;27;30;3;STABILE;3
+44;Università degli Studi di Roma Foro Italico;Tritanopia;Totale;46;47;1;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Protanopia;Rosso;8;8;0;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Protanopia;Arancione;11;11;0;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Protanopia;Totale;19;19;0;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Deuteranopia;Rosso;8;8;0;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Deuteranopia;Arancione;11;12;1;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Deuteranopia;Totale;19;20;1;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Tritanopia;Rosso;8;9;1;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Tritanopia;Arancione;11;10;-1;STABILE;3
+45;Università degli Studi di Roma La Sapienza;Tritanopia;Totale;19;19;0;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Protanopia;Rosso;26;25;-1;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Protanopia;Arancione;11;33;22;PEGGIORAMENTO;3
+46;Università degli Studi di Roma Tor Vergata;Protanopia;Totale;37;58;21;PEGGIORAMENTO;3
+46;Università degli Studi di Roma Tor Vergata;Deuteranopia;Rosso;26;26;0;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Deuteranopia;Arancione;11;13;2;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Deuteranopia;Totale;37;39;2;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Tritanopia;Rosso;26;26;0;STABILE;3
+46;Università degli Studi di Roma Tor Vergata;Tritanopia;Arancione;11;17;6;PEGGIORAMENTO;3
+46;Università degli Studi di Roma Tor Vergata;Tritanopia;Totale;37;43;6;PEGGIORAMENTO;3
+47;Università degli Studi di Roma Tre;Protanopia;Rosso;1;1;0;STABILE;3
+47;Università degli Studi di Roma Tre;Protanopia;Arancione;2;4;2;STABILE;3
+47;Università degli Studi di Roma Tre;Protanopia;Totale;3;5;2;STABILE;3
+47;Università degli Studi di Roma Tre;Deuteranopia;Rosso;1;1;0;STABILE;3
+47;Università degli Studi di Roma Tre;Deuteranopia;Arancione;2;4;2;STABILE;3
+47;Università degli Studi di Roma Tre;Deuteranopia;Totale;3;5;2;STABILE;3
+47;Università degli Studi di Roma Tre;Tritanopia;Rosso;1;2;1;STABILE;3
+47;Università degli Studi di Roma Tre;Tritanopia;Arancione;2;2;0;STABILE;3
+47;Università degli Studi di Roma Tre;Tritanopia;Totale;3;4;1;STABILE;3
+48;Università degli Studi di Salerno;Protanopia;Rosso;2;2;0;STABILE;3
+48;Università degli Studi di Salerno;Protanopia;Arancione;5;2;-3;STABILE;3
+48;Università degli Studi di Salerno;Protanopia;Totale;7;4;-3;STABILE;3
+48;Università degli Studi di Salerno;Deuteranopia;Rosso;2;2;0;STABILE;3
+48;Università degli Studi di Salerno;Deuteranopia;Arancione;5;6;1;STABILE;3
+48;Università degli Studi di Salerno;Deuteranopia;Totale;7;8;1;STABILE;3
+48;Università degli Studi di Salerno;Tritanopia;Rosso;2;2;0;STABILE;3
+48;Università degli Studi di Salerno;Tritanopia;Arancione;5;6;1;STABILE;3
+48;Università degli Studi di Salerno;Tritanopia;Totale;7;8;1;STABILE;3
+49;Università degli Studi di Sassari;Protanopia;Rosso;8;9;1;STABILE;3
+49;Università degli Studi di Sassari;Protanopia;Arancione;56;57;1;STABILE;3
+49;Università degli Studi di Sassari;Protanopia;Totale;64;66;2;STABILE;3
+49;Università degli Studi di Sassari;Deuteranopia;Rosso;8;8;0;STABILE;3
+49;Università degli Studi di Sassari;Deuteranopia;Arancione;56;38;-18;MIGLIORAMENTO;3
+49;Università degli Studi di Sassari;Deuteranopia;Totale;64;46;-18;MIGLIORAMENTO;3
+49;Università degli Studi di Sassari;Tritanopia;Rosso;8;8;0;STABILE;3
+49;Università degli Studi di Sassari;Tritanopia;Arancione;56;41;-15;MIGLIORAMENTO;3
+49;Università degli Studi di Sassari;Tritanopia;Totale;64;49;-15;MIGLIORAMENTO;3
+50;Università degli Studi di Siena;Protanopia;Rosso;11;11;0;STABILE;3
+50;Università degli Studi di Siena;Protanopia;Arancione;7;6;-1;STABILE;3
+50;Università degli Studi di Siena;Protanopia;Totale;18;17;-1;STABILE;3
+50;Università degli Studi di Siena;Deuteranopia;Rosso;11;11;0;STABILE;3
+50;Università degli Studi di Siena;Deuteranopia;Arancione;7;3;-4;MIGLIORAMENTO;3
+50;Università degli Studi di Siena;Deuteranopia;Totale;18;14;-4;MIGLIORAMENTO;3
+50;Università degli Studi di Siena;Tritanopia;Rosso;11;10;-1;STABILE;3
+50;Università degli Studi di Siena;Tritanopia;Arancione;7;8;1;STABILE;3
+50;Università degli Studi di Siena;Tritanopia;Totale;18;18;0;STABILE;3
+51;Università degli Studi di Teramo;Protanopia;Rosso;9;7;-2;STABILE;3
+51;Università degli Studi di Teramo;Protanopia;Arancione;8;9;1;STABILE;3
+51;Università degli Studi di Teramo;Protanopia;Totale;17;16;-1;STABILE;3
+51;Università degli Studi di Teramo;Deuteranopia;Rosso;9;9;0;STABILE;3
+51;Università degli Studi di Teramo;Deuteranopia;Arancione;8;16;8;PEGGIORAMENTO;3
+51;Università degli Studi di Teramo;Deuteranopia;Totale;17;25;8;PEGGIORAMENTO;3
+51;Università degli Studi di Teramo;Tritanopia;Rosso;9;9;0;STABILE;3
+51;Università degli Studi di Teramo;Tritanopia;Arancione;8;12;4;PEGGIORAMENTO;3
+51;Università degli Studi di Teramo;Tritanopia;Totale;17;21;4;PEGGIORAMENTO;3
+52;Università degli Studi di Torino;Protanopia;Rosso;13;11;-2;STABILE;3
+52;Università degli Studi di Torino;Protanopia;Arancione;21;3;-18;MIGLIORAMENTO;3
+52;Università degli Studi di Torino;Protanopia;Totale;34;14;-20;MIGLIORAMENTO;3
+52;Università degli Studi di Torino;Deuteranopia;Rosso;13;16;3;STABILE;3
+52;Università degli Studi di Torino;Deuteranopia;Arancione;21;91;70;PEGGIORAMENTO;3
+52;Università degli Studi di Torino;Deuteranopia;Totale;34;107;73;PEGGIORAMENTO;3
+52;Università degli Studi di Torino;Tritanopia;Rosso;13;15;2;STABILE;3
+52;Università degli Studi di Torino;Tritanopia;Arancione;21;91;70;PEGGIORAMENTO;3
+52;Università degli Studi di Torino;Tritanopia;Totale;34;106;72;PEGGIORAMENTO;3
+53;Università degli Studi di Trento;Protanopia;Rosso;4;4;0;STABILE;3
+53;Università degli Studi di Trento;Protanopia;Arancione;3;3;0;STABILE;3
+53;Università degli Studi di Trento;Protanopia;Totale;7;7;0;STABILE;3
+53;Università degli Studi di Trento;Deuteranopia;Rosso;4;4;0;STABILE;3
+53;Università degli Studi di Trento;Deuteranopia;Arancione;3;3;0;STABILE;3
+53;Università degli Studi di Trento;Deuteranopia;Totale;7;7;0;STABILE;3
+53;Università degli Studi di Trento;Tritanopia;Rosso;4;4;0;STABILE;3
+53;Università degli Studi di Trento;Tritanopia;Arancione;3;3;0;STABILE;3
+53;Università degli Studi di Trento;Tritanopia;Totale;7;7;0;STABILE;3
+54;Università degli Studi di Trieste;Protanopia;Rosso;35;40;5;PEGGIORAMENTO;3
+54;Università degli Studi di Trieste;Protanopia;Arancione;10;8;-2;STABILE;3
+54;Università degli Studi di Trieste;Protanopia;Totale;45;48;3;STABILE;3
+54;Università degli Studi di Trieste;Deuteranopia;Rosso;35;35;0;STABILE;3
+54;Università degli Studi di Trieste;Deuteranopia;Arancione;10;10;0;STABILE;3
+54;Università degli Studi di Trieste;Deuteranopia;Totale;45;45;0;STABILE;3
+54;Università degli Studi di Trieste;Tritanopia;Rosso;35;36;1;STABILE;3
+54;Università degli Studi di Trieste;Tritanopia;Arancione;10;10;0;STABILE;3
+54;Università degli Studi di Trieste;Tritanopia;Totale;45;46;1;STABILE;3
+55;Università degli Studi di Udine;Protanopia;Rosso;3;4;1;STABILE;3
+55;Università degli Studi di Udine;Protanopia;Arancione;5;6;1;STABILE;3
+55;Università degli Studi di Udine;Protanopia;Totale;8;10;2;STABILE;3
+55;Università degli Studi di Udine;Deuteranopia;Rosso;3;3;0;STABILE;3
+55;Università degli Studi di Udine;Deuteranopia;Arancione;5;5;0;STABILE;3
+55;Università degli Studi di Udine;Deuteranopia;Totale;8;8;0;STABILE;3
+55;Università degli Studi di Udine;Tritanopia;Rosso;3;4;1;STABILE;3
+55;Università degli Studi di Udine;Tritanopia;Arancione;5;6;1;STABILE;3
+55;Università degli Studi di Udine;Tritanopia;Totale;8;10;2;STABILE;3
+56;Università degli Studi di Urbino Carlo Bo;Protanopia;Rosso;19;19;0;STABILE;3
+56;Università degli Studi di Urbino Carlo Bo;Protanopia;Arancione;37;28;-9;MIGLIORAMENTO;3
+56;Università degli Studi di Urbino Carlo Bo;Protanopia;Totale;56;47;-9;MIGLIORAMENTO;3
+56;Università degli Studi di Urbino Carlo Bo;Deuteranopia;Rosso;19;30;11;PEGGIORAMENTO;3
+56;Università degli Studi di Urbino Carlo Bo;Deuteranopia;Arancione;37;26;-11;MIGLIORAMENTO;3
+56;Università degli Studi di Urbino Carlo Bo;Deuteranopia;Totale;56;56;0;STABILE;3
+56;Università degli Studi di Urbino Carlo Bo;Tritanopia;Rosso;19;19;0;STABILE;3
+56;Università degli Studi di Urbino Carlo Bo;Tritanopia;Arancione;37;37;0;STABILE;3
+56;Università degli Studi di Urbino Carlo Bo;Tritanopia;Totale;56;56;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Protanopia;Rosso;15;15;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Protanopia;Arancione;10;10;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Protanopia;Totale;25;25;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Deuteranopia;Rosso;15;14;-1;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Deuteranopia;Arancione;10;11;1;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Deuteranopia;Totale;25;25;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Tritanopia;Rosso;15;15;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Tritanopia;Arancione;10;10;0;STABILE;3
+57;Università degli Studi di Venezia Ca’ Foscari;Tritanopia;Totale;25;25;0;STABILE;3
+58;Università degli Studi di Verona;Protanopia;Rosso;18;16;-2;STABILE;3
+58;Università degli Studi di Verona;Protanopia;Arancione;7;20;13;PEGGIORAMENTO;3
+58;Università degli Studi di Verona;Protanopia;Totale;25;36;11;PEGGIORAMENTO;3
+58;Università degli Studi di Verona;Deuteranopia;Rosso;18;17;-1;STABILE;3
+58;Università degli Studi di Verona;Deuteranopia;Arancione;7;9;2;STABILE;3
+58;Università degli Studi di Verona;Deuteranopia;Totale;25;26;1;STABILE;3
+58;Università degli Studi di Verona;Tritanopia;Rosso;18;18;0;STABILE;3
+58;Università degli Studi di Verona;Tritanopia;Arancione;7;19;12;PEGGIORAMENTO;3
+58;Università degli Studi di Verona;Tritanopia;Totale;25;37;12;PEGGIORAMENTO;3
+59;Università della Calabria – Arcavacata di Rende (CS);Protanopia;Rosso;7;7;0;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Protanopia;Arancione;1;0;-1;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Protanopia;Totale;8;7;-1;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Deuteranopia;Rosso;7;7;0;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Deuteranopia;Arancione;1;5;4;PEGGIORAMENTO;3
+59;Università della Calabria – Arcavacata di Rende (CS);Deuteranopia;Totale;8;12;4;PEGGIORAMENTO;3
+59;Università della Calabria – Arcavacata di Rende (CS);Tritanopia;Rosso;7;7;0;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Tritanopia;Arancione;1;0;-1;STABILE;3
+59;Università della Calabria – Arcavacata di Rende (CS);Tritanopia;Totale;8;7;-1;STABILE;3
+60;Università per Stranieri di Perugia;Protanopia;Rosso;22;23;1;STABILE;3
+60;Università per Stranieri di Perugia;Protanopia;Arancione;13;13;0;STABILE;3
+60;Università per Stranieri di Perugia;Protanopia;Totale;35;36;1;STABILE;3
+60;Università per Stranieri di Perugia;Deuteranopia;Rosso;22;24;2;STABILE;3
+60;Università per Stranieri di Perugia;Deuteranopia;Arancione;13;11;-2;STABILE;3
+60;Università per Stranieri di Perugia;Deuteranopia;Totale;35;35;0;STABILE;3
+60;Università per Stranieri di Perugia;Tritanopia;Rosso;22;22;0;STABILE;3
+60;Università per Stranieri di Perugia;Tritanopia;Arancione;13;13;0;STABILE;3
+60;Università per Stranieri di Perugia;Tritanopia;Totale;35;35;0;STABILE;3
+61;Università per Stranieri di Siena;Protanopia;Rosso;0;0;0;STABILE;3
+61;Università per Stranieri di Siena;Protanopia;Arancione;8;8;0;STABILE;3
+61;Università per Stranieri di Siena;Protanopia;Totale;8;8;0;STABILE;3
+61;Università per Stranieri di Siena;Deuteranopia;Rosso;0;0;0;STABILE;3
+61;Università per Stranieri di Siena;Deuteranopia;Arancione;8;12;4;PEGGIORAMENTO;3
+61;Università per Stranieri di Siena;Deuteranopia;Totale;8;12;4;PEGGIORAMENTO;3
+61;Università per Stranieri di Siena;Tritanopia;Rosso;0;0;0;STABILE;3
+61;Università per Stranieri di Siena;Tritanopia;Arancione;8;8;0;STABILE;3
+61;Università per Stranieri di Siena;Tritanopia;Totale;8;8;0;STABILE;3

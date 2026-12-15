@@ -1,0 +1,62 @@
+﻿Numero;Ateneo;Incluso_Analisi;Motivo_Esclusione;N_Regioni_OCR;N_Misurabili_Tricromia;Rosso_DOM;Arancione_DOM;Rosso_SenzaDOM;Arancione_SenzaDOM
+01;Politecnico di Bari;SI;;194;194;2;8;24;26
+02;Politecnico di Milano;SI;;221;221;0;1;6;5
+03;Politecnico di Torino;SI;;229;228;0;0;10;3
+04;Università IUAV - Venezia;SI;;221;221;6;16;12;6
+05;Università Politecnica delle Marche – Ancona;SI;;158;158;0;0;3;5
+06;Università degli Studi Federico II – Napoli;SI;;190;189;0;3;2;7
+07;Università degli Studi L'Orientale – Napoli;SI;;217;217;0;0;12;4
+08;Università degli Studi Parthenope – Napoli;SI;;195;195;0;10;12;10
+09;Università degli Studi del Molise - Campobasso;SI;;236;236;0;0;16;24
+10;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;SI;;145;145;0;3;5;9
+11;Università degli Studi del Salento – Lecce;SI;;134;134;0;0;3;5
+12;Università degli Studi del Sannio – Benevento;SI;;236;235;0;8;34;19
+13;Università degli Studi dell'Insubria – Varese e Como;SI;;158;158;0;0;2;0
+14;Università degli Studi della Basilicata – Potenza e Matera;SI;;224;224;1;1;7;9
+15;Università degli Studi della Campania Luigi Vanvitelli – Caserta;SI;;127;127;0;7;13;10
+16;Università degli Studi della Tuscia – Viterbo;SI;;191;191;4;39;6;8
+17;Università degli Studi dell’Aquila;SI;;135;135;1;0;4;1
+18;Università degli Studi di Bari Aldo Moro;SI;;180;180;0;0;15;5
+19;Università degli Studi di Bergamo;SI;;270;270;0;0;41;19
+20;Università degli Studi di Bologna;SI;;147;147;1;0;4;7
+21;Università degli Studi di Brescia;SI;;219;219;0;0;4;3
+22;Università degli Studi di Cagliari;SI;;179;179;0;4;12;2
+23;Università degli Studi di Camerino – Camerino (MC);SI;;228;227;0;1;30;19
+24;Università degli Studi di Cassino e del Lazio Meridionale;SI;;224;224;4;0;10;5
+25;Università degli Studi di Catania;SI;;205;205;0;3;0;3
+26;Università degli Studi di Catanzaro Magna Graecia;SI;;197;197;4;7;23;4
+27;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;SI;;252;252;16;19;17;24
+28;Università degli Studi di Ferrara;SI;;233;233;1;31;16;1
+29;Università degli Studi di Firenze;SI;;166;165;0;0;6;5
+30;Università degli Studi di Foggia;SI;;199;199;25;0;11;4
+31;Università degli Studi di Genova;SI;;285;285;2;42;26;5
+32;Università degli Studi di Macerata;SI;;248;248;0;16;17;18
+33;Università degli Studi di Messina;SI;;201;201;0;0;6;15
+34;Università degli Studi di Milano Bicocca;SI;;163;163;1;0;27;10
+35;Università degli Studi di Milano Statale;SI;;199;199;0;6;21;7
+36;Università degli Studi di Modena e Reggio Emilia;SI;;219;219;0;0;3;1
+37;Università degli Studi di Padova;SI;;277;277;3;0;6;8
+38;Università degli Studi di Palermo;SI;;303;303;2;8;25;19
+39;Università degli Studi di Parma;SI;;195;195;0;0;7;3
+40;Università degli Studi di Pavia;SI;;206;206;3;23;9;4
+41;Università degli Studi di Perugia;SI;;168;168;0;0;3;4
+42;Università degli Studi di Pisa;SI;;157;157;1;0;0;0
+43;Università degli Studi di Reggio Calabria Mediterranea;SI;;201;201;8;11;8;11
+44;Università degli Studi di Roma Foro Italico;SI;;287;287;1;15;18;12
+45;Università degli Studi di Roma La Sapienza;SI;;273;271;0;1;8;10
+46;Università degli Studi di Roma Tor Vergata;SI;;221;221;8;0;18;11
+47;Università degli Studi di Roma Tre;SI;;258;258;0;0;1;2
+48;Università degli Studi di Salerno;SI;;164;162;0;1;2;4
+49;Università degli Studi di Sassari;SI;;290;290;0;46;8;10
+50;Università degli Studi di Siena;SI;;167;167;1;5;10;2
+51;Università degli Studi di Teramo;SI;;183;183;1;1;8;7
+52;Università degli Studi di Torino;SI;;231;231;0;10;13;11
+53;Università degli Studi di Trento;SI;;156;156;0;0;4;3
+54;Università degli Studi di Trieste;SI;;201;201;23;0;12;10
+55;Università degli Studi di Udine;SI;;274;274;0;0;3;5
+56;Università degli Studi di Urbino Carlo Bo;SI;;397;397;7;31;12;6
+57;Università degli Studi di Venezia Ca’ Foscari;SI;;218;218;2;6;13;4
+58;Università degli Studi di Verona;SI;;291;291;0;3;18;4
+59;Università della Calabria – Arcavacata di Rende (CS);SI;;253;253;0;0;7;1
+60;Università per Stranieri di Perugia;SI;;225;225;0;1;22;12
+61;Università per Stranieri di Siena;SI;;156;156;0;0;0;8
