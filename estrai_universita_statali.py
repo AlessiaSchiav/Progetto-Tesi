@@ -184,8 +184,8 @@ INDIRIZZI_PULITI = {'iuav.it': 'Via Santa Croce, 191 - 30135 Venezia',
  'unive.it': 'Dorsoduro, 3246 - 30123 Venezia',
  'univpm.it': 'P.zza Roma, 22 - 60121 Ancona',
  'univr.it': "Via dell'Artigliere, 8 - 37129 Verona"}
-# Override canonici preesistenti. Nella nuova logica vengono usati come ultima
-# risorsa, dopo il test del link MUR e l'eventuale fallback CRUI.
+# Override canonici preesistenti, utilizzati come ultima
+# risorsa dopo il test del link MUR e l'eventuale fallback CRUI.
 SITI_PULITI = {'unibas.it': 'https://www.unibas.it/',
  'unimol.it': 'https://www.unimol.it/',
  'unipv.it': 'https://www.unipv.it/',
@@ -743,7 +743,7 @@ def nome_crui_da_scheda(anchor: Tag, card: Optional[Tag]) -> str:
 
 
 def scarica_crui(session: requests.Session, timeout_s: int) -> tuple[list[CruiRecord], SourceSnapshot, dict[str, int]]:
-    """Legge schede CRUI e recupera davvero link e indirizzi dal relativo HTML."""
+    """Legge le schede CRUI e recupera link istituzionali e indirizzi dal relativo HTML."""
     logging.info("Acquisizione della pagina CRUI (fonte complementare)...")
     content, snapshot = acquisisci_pagina(session, URL_CRUI, timeout_s)
     snapshot.source = "CRUI_ATENEI_ASSOCIATI"
