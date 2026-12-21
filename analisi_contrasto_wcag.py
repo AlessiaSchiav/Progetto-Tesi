@@ -1259,7 +1259,7 @@ def filter_icon_regions(
         max_side = geometry["max_side_px"]
 
         # Una regione realmente allungata in verticale viene protetta prima delle
-        # regole anti-icone: è il caso importante delle scritte UNIMI ruotate.
+        # regole anti-icone: preserva le etichette testuali disposte in verticale.
         # La provenienza da full_ccw/full_cw, da sola, non basta più.
         if vertical:
             vertical_protected_count += 1
@@ -1875,8 +1875,7 @@ def draw_diagnostic(
         needs_manual_review = bool(
             result.get("needs_manual_review", result.get("green_border", False))
         )
-        # Compatibilità con risultati/checkpoint precedenti che conservano solo
-        # green_border: il nuovo flag needs_manual_review è la sorgente primaria.
+        # Compatibilità con checkpoint che conservano solo green_border; needs_manual_review è il flag primario.
         green_border = needs_manual_review
         outline = GREEN_REVIEW_OUTLINE if green_border else OUTLINE_COLORS[classification]
         # Il bordo verde è intenzionalmente più spesso per restare distinguibile
@@ -3264,7 +3263,7 @@ def associate_ocr_regions_with_dom(
         )
         candidates: dict[str, dict[str, Any]] = {}
 
-        # 1. Matching testuale/geometrico tradizionale, invariato nella sostanza.
+        # 1. Matching testuale e geometrico principale.
         by_run: dict[int, list[DOMTextFragment]] = {}
         for fragment in nearby:
             by_run.setdefault(fragment.run_index, []).append(fragment)
@@ -3325,11 +3324,8 @@ def associate_ocr_regions_with_dom(
             near_classes = {item["size_class"] for item in near_ranked}
             top = ranked[0]
 
-            # Nota: un nodo DOM che contiene ESATTAMENTE l'intera trascrizione OCR
-            # deve prevalere su un candidato aggregato (elemento/parent) che ingloba
-            # anche altri nodi e per questo risulta MIXED. Il conflitto precedente
-            # produceva falsi AMBIGUOUS anche quando esisteva un unico text node
-            # esatto, visibile e geometricamente ben sovrapposto.
+            # Un nodo DOM che contiene esattamente l'intera trascrizione OCR
+            # prevale su un candidato aggregato MIXED.
             # La precedenza è deliberatamente stretta: testo normalizzato identico,
             # un solo run DOM esatto nell'intera pagina, un solo run nel candidato,
             # classe tipografica univoca e copertura geometrica forte. Se il testo
@@ -4353,8 +4349,7 @@ def _batch_signature(args: argparse.Namespace, rows: list[dict[str, str]]) -> st
     parameters["dom_alignment_min_text_score"] = DOM_ALIGNMENT_MIN_TEXT_SCORE
     parameters["dom_alignment_min_horizontal_overlap"] = DOM_ALIGNMENT_MIN_HORIZONTAL_OVERLAP
     parameters["dom_alignment_min_anchor_margin"] = DOM_ALIGNMENT_MIN_ANCHOR_MARGIN
-    # Impedisce di riutilizzare checkpoint prodotti con la precedente politica
-    # che sopprimeva gli avvisi senza DOM e scartava globalmente HEIGHT_MISMATCH.
+    # Garantisce l'incompatibilità con checkpoint generati con criteri di classificazione diversi.
     parameters["classification_policy"] = "dom-truncation-warning-and-tricromia-condition-labels"
     parameters["dom_matching_policy"] = (
         "unique_exact_dom_text_run_priority_then_text_geometry_and_semantic_component_style_proxy"
@@ -4921,7 +4916,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test loader DOM con height mismatch fallito: %s", exc)
         ok = False
 
-    # Test v5: un frammento DOM oltre il bordo inferiore può essere recuperato
+    # Test: un frammento DOM oltre il bordo inferiore può essere recuperato
     # con un'ancora testuale esatta senza scartare tutto il documento.
     try:
         with tempfile.TemporaryDirectory(prefix="wcag_dom_overflow_selftest_") as temp_dir:
@@ -4981,7 +4976,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test DOM overflow fallito: %s", exc)
         ok = False
 
-    # Test v5: un proxy di componente con ruolo e geometria coerenti può
+    # Test: un proxy di componente con ruolo e geometria coerenti può
     # recuperare la classe WCAG senza fingere di conoscere il testo originale.
     try:
         proxy_region = OCRRegion(
@@ -5009,7 +5004,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test proxy stile componente fallito: %s", exc)
         ok = False
 
-    # Test Nota: tolleranza locale per frammenti DOM adiacenti al box OCR.
+    # Test: tolleranza locale per frammenti DOM adiacenti al box OCR.
     # adiacenti per meno di 1 px e il testo OCR è contenuto nella riga DOM.
     try:
         adjacent_region = OCRRegion(
@@ -5033,7 +5028,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test proxy geometria adiacente fallito: %s", exc)
         ok = False
 
-    # Test Nota: un'etichetta evento aggiornata può usare il template CSS del
+    # Test: un'etichetta evento aggiornata può usare il template CSS del
     # medesimo ruolo se si trova nell'area del componente eventi.
     try:
         template_region = OCRRegion(
@@ -5064,7 +5059,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test template globale ruolo evento fallito: %s", exc)
         ok = False
 
-    # Test Nota: testo descrittivo di un avviso dinamico; il DOM della seconda
+    # Test: testo descrittivo di un avviso dinamico; il DOM della seconda
     # visita conserva ruolo e stile, ma il rettangolo della riga OCR è adiacente
     # (non sovrapposto) al fragment originale.
     try:
@@ -5090,7 +5085,7 @@ def run_self_test() -> bool:
         LOG.exception("Self-test proxy avviso adiacente fallito: %s", exc)
         ok = False
 
-    # Test Nota: titolo di un evento aggiornato tra screenshot e snapshot DOM.
+    # Test: titolo di un evento aggiornato tra screenshot e snapshot DOM.
     # La posizione orizzontale è quasi coincidente e il gap verticale resta entro 24 px.
     try:
         event_region = OCRRegion(
@@ -5119,10 +5114,8 @@ def run_self_test() -> bool:
         LOG.exception("Self-test proxy titolo evento adiacente fallito: %s", exc)
         ok = False
 
-    # Test Nota: un unico Text node DOM esatto e ben sovrapposto deve prevalere
-    # su un candidato aggregato MIXED generato da un nodo decorativo/frammento
-    # adiacente. Riproduce il falso bordo verde osservato su UniMi per la frase
-    # "La qualità di sempre, ora anche online".
+    # Test: un unico Text node DOM esatto e ben sovrapposto deve prevalere
+    # su un candidato aggregato MIXED generato da un nodo decorativo adiacente.
     try:
         exact_text = "La qualità di sempre, ora anche online"
         exact_normalized = _normalize_match_text(exact_text)
@@ -5159,9 +5152,8 @@ def run_self_test() -> bool:
         LOG.exception("Self-test priorità Text node esatto fallito: %s", exc)
         ok = False
 
-    # Test Nota: OCR per singola riga su Text node DOM multilinei, con offset
-    # verticale condiviso stimato da ancore testuali ESATTE adiacenti (come nella
-    # sezione del Politecnico: le card a una riga ancorano la fascia delle card multilinea).
+    # Test: OCR per singola riga su Text node DOM multilinei, con offset
+    # verticale condiviso stimato da ancore testuali esatte adiacenti.
     try:
         alignment_delta = -34.58
         anchor_regions: list[OCRRegion] = []
@@ -5295,7 +5287,7 @@ def run_self_test() -> bool:
             [single_line_region], DOMTypographyIndex([single_line_fragment]), "VALID"
         )
         if not single_line_matches or single_line_matches[0].get("status") == "MATCHED_NORMAL":
-            LOG.error("Self-test Nota: sottostringa accettata impropriamente su nodo DOM monoriga: %s", single_line_matches)
+            LOG.error("Self-test: sottostringa accettata impropriamente su nodo DOM monoriga: %s", single_line_matches)
             ok = False
     except Exception as exc:
         LOG.exception("Self-test precedente nodo monoriga fallito: %s", exc)
@@ -5368,8 +5360,8 @@ def run_self_test() -> bool:
         LOG.exception("Self-test registrazione DOM locale fallito: %s", exc)
         ok = False
 
-    # Test Nota: un'ancora testuale esatta può avere uno scarto verticale pari
-    # al mismatch documentale senza essere esclusa dal raggio locale (caso Polito).
+    # Test: un'ancora testuale esatta può avere uno scarto verticale pari
+    # al mismatch documentale senza essere esclusa dal raggio locale.
     try:
         mismatch_anchor_region = OCRRegion(
             index=21, text="Biblioteche", confidence=0.99,
@@ -5396,7 +5388,7 @@ def run_self_test() -> bool:
         ok = False
 
     # Test regressione: una buona sovrapposizione geometrica non deve associare
-    # testo semanticamente diverso (caso riscontrato in alcune regioni UniTo).
+    # testo semanticamente diverso.
     weak_text_region = OCRRegion(
         index=15, text="iniziative di UniTo", confidence=0.99,
         polygon=[[10, 10], [180, 10], [180, 34], [10, 34]],
