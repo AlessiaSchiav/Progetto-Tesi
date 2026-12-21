@@ -399,7 +399,7 @@ UNLOCK_LAYOUT_JS = """
     const done = new Set(heavy);
     for (const el of heavy) { unlockHeavy(el); changed++; }
 
-    // ---- Sblocco leggero (criterio v7) sugli elementi ancora troncati ----
+    // ---- Sblocco leggero sugli elementi ancora troncati ----
     let light = 0;
     for (let pass = 0; pass < 3; pass++) {
         const batch = [];
@@ -2201,7 +2201,7 @@ def hydrate_dynamic_sections(page, result: CaptureResult) -> None:
                 )
                 break
 
-        # Reset esplicito richiesto: utile come rete di sicurezza dopo l'ultimo
+        # Reset esplicito di sicurezza a inizio pagina dopo l'ultimo
         # evento wheel e compatibile con lo scroll nativo del documento.
         page.evaluate("window.scrollTo(0, 0)")
         page.wait_for_timeout(150)
