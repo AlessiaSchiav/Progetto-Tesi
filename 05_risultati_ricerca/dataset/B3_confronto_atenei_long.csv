@@ -1,0 +1,245 @@
+﻿Numero;Ateneo;Condizione;N_Regioni_OCR;N_Comuni_4_Condizioni;Rosso;Arancione;Totale_Criticita;Percentuale_Rosso;Percentuale_Arancione;Percentuale_Totale
+01;Politecnico di Bari;Tricromia;197;197;27;35;62;13.7056;17.7665;31.4721
+01;Politecnico di Bari;Protanopia;197;197;33;51;84;16.7513;25.8883;42.6396
+01;Politecnico di Bari;Deuteranopia;197;197;22;31;53;11.1675;15.736;26.9036
+01;Politecnico di Bari;Tritanopia;197;197;31;54;85;15.736;27.4112;43.1472
+02;Politecnico di Milano;Tricromia;238;238;5;8;13;2.1008;3.3613;5.4622
+02;Politecnico di Milano;Protanopia;238;238;4;12;16;1.6807;5.042;6.7227
+02;Politecnico di Milano;Deuteranopia;238;238;4;9;13;1.6807;3.7815;5.4622
+02;Politecnico di Milano;Tritanopia;238;238;5;10;15;2.1008;4.2017;6.3025
+03;Politecnico di Torino;Tricromia;241;239;13;8;21;5.4393;3.3473;8.7866
+03;Politecnico di Torino;Protanopia;241;239;4;62;66;1.6736;25.9414;27.6151
+03;Politecnico di Torino;Deuteranopia;241;239;13;7;20;5.4393;2.9289;8.3682
+03;Politecnico di Torino;Tritanopia;241;239;13;53;66;5.4393;22.1757;27.6151
+04;Università degli Studi del Molise - Campobasso;Tricromia;256;254;17;28;45;6.6929;11.0236;17.7165
+04;Università degli Studi del Molise - Campobasso;Protanopia;256;254;18;29;47;7.0866;11.4173;18.5039
+04;Università degli Studi del Molise - Campobasso;Deuteranopia;256;254;17;27;44;6.6929;10.6299;17.3228
+04;Università degli Studi del Molise - Campobasso;Tritanopia;256;254;17;30;47;6.6929;11.811;18.5039
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Tricromia;119;119;2;7;9;1.6807;5.8824;7.563
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Protanopia;119;119;2;4;6;1.6807;3.3613;5.042
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Deuteranopia;119;119;5;9;14;4.2017;7.563;11.7647
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;Tritanopia;119;119;2;11;13;1.6807;9.2437;10.9244
+06;Università degli Studi del Salento – Lecce;Tricromia;135;135;6;3;9;4.4444;2.2222;6.6667
+06;Università degli Studi del Salento – Lecce;Protanopia;135;135;6;3;9;4.4444;2.2222;6.6667
+06;Università degli Studi del Salento – Lecce;Deuteranopia;135;135;6;2;8;4.4444;1.4815;5.9259
+06;Università degli Studi del Salento – Lecce;Tritanopia;135;135;6;3;9;4.4444;2.2222;6.6667
+07;Università degli Studi del Sannio – Benevento;Tricromia;239;237;34;28;62;14.346;11.8143;26.1603
+07;Università degli Studi del Sannio – Benevento;Protanopia;239;237;36;27;63;15.1899;11.3924;26.5823
+07;Università degli Studi del Sannio – Benevento;Deuteranopia;239;237;34;26;60;14.346;10.9705;25.3165
+07;Università degli Studi del Sannio – Benevento;Tritanopia;239;237;34;28;62;14.346;11.8143;26.1603
+08;Università degli Studi dell’Aquila;Tricromia;135;135;6;6;12;4.4444;4.4444;8.8889
+08;Università degli Studi dell’Aquila;Protanopia;135;135;4;8;12;2.963;5.9259;8.8889
+08;Università degli Studi dell’Aquila;Deuteranopia;135;135;7;4;11;5.1852;2.963;8.1481
+08;Università degli Studi dell’Aquila;Tritanopia;135;135;6;6;12;4.4444;4.4444;8.8889
+09;Università degli Studi dell'Insubria – Varese e Como;Tricromia;170;170;2;1;3;1.1765;0.5882;1.7647
+09;Università degli Studi dell'Insubria – Varese e Como;Protanopia;170;170;1;1;2;0.5882;0.5882;1.1765
+09;Università degli Studi dell'Insubria – Varese e Como;Deuteranopia;170;170;2;1;3;1.1765;0.5882;1.7647
+09;Università degli Studi dell'Insubria – Varese e Como;Tritanopia;170;170;2;1;3;1.1765;0.5882;1.7647
+10;Università degli Studi della Basilicata – Potenza e Matera;Tricromia;226;226;8;10;18;3.5398;4.4248;7.9646
+10;Università degli Studi della Basilicata – Potenza e Matera;Protanopia;226;226;12;8;20;5.3097;3.5398;8.8496
+10;Università degli Studi della Basilicata – Potenza e Matera;Deuteranopia;226;226;9;8;17;3.9823;3.5398;7.5221
+10;Università degli Studi della Basilicata – Potenza e Matera;Tritanopia;226;226;12;9;21;5.3097;3.9823;9.292
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Tricromia;141;141;19;21;40;13.4752;14.8936;28.3688
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Protanopia;141;141;18;14;32;12.766;9.9291;22.695
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Deuteranopia;141;141;20;26;46;14.1844;18.4397;32.6241
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;Tritanopia;141;141;19;19;38;13.4752;13.4752;26.9504
+12;Università degli Studi della Tuscia – Viterbo;Tricromia;193;193;10;46;56;5.1813;23.8342;29.0155
+12;Università degli Studi della Tuscia – Viterbo;Protanopia;193;193;16;40;56;8.2902;20.7254;29.0155
+12;Università degli Studi della Tuscia – Viterbo;Deuteranopia;193;193;7;48;55;3.6269;24.8705;28.4974
+12;Università degli Studi della Tuscia – Viterbo;Tritanopia;193;193;11;46;57;5.6995;23.8342;29.5337
+13;Università degli Studi di Bari Aldo Moro;Tricromia;144;144;7;4;11;4.8611;2.7778;7.6389
+13;Università degli Studi di Bari Aldo Moro;Protanopia;144;144;5;5;10;3.4722;3.4722;6.9444
+13;Università degli Studi di Bari Aldo Moro;Deuteranopia;144;144;7;3;10;4.8611;2.0833;6.9444
+13;Università degli Studi di Bari Aldo Moro;Tritanopia;144;144;7;4;11;4.8611;2.7778;7.6389
+14;Università degli Studi di Bergamo;Tricromia;276;275;38;23;61;13.8182;8.3636;22.1818
+14;Università degli Studi di Bergamo;Protanopia;276;275;41;23;64;14.9091;8.3636;23.2727
+14;Università degli Studi di Bergamo;Deuteranopia;276;275;37;23;60;13.4545;8.3636;21.8182
+14;Università degli Studi di Bergamo;Tritanopia;276;275;41;23;64;14.9091;8.3636;23.2727
+15;Università degli Studi di Bologna;Tricromia;190;190;6;9;15;3.1579;4.7368;7.8947
+15;Università degli Studi di Bologna;Protanopia;190;190;5;8;13;2.6316;4.2105;6.8421
+15;Università degli Studi di Bologna;Deuteranopia;190;190;8;7;15;4.2105;3.6842;7.8947
+15;Università degli Studi di Bologna;Tritanopia;190;190;6;10;16;3.1579;5.2632;8.4211
+16;Università degli Studi di Brescia;Tricromia;219;218;3;4;7;1.3761;1.8349;3.211
+16;Università degli Studi di Brescia;Protanopia;219;218;3;4;7;1.3761;1.8349;3.211
+16;Università degli Studi di Brescia;Deuteranopia;219;218;3;2;5;1.3761;0.9174;2.2936
+16;Università degli Studi di Brescia;Tritanopia;219;218;3;4;7;1.3761;1.8349;3.211
+17;Università degli Studi di Cagliari;Tricromia;187;187;12;5;17;6.4171;2.6738;9.0909
+17;Università degli Studi di Cagliari;Protanopia;187;187;12;6;18;6.4171;3.2086;9.6257
+17;Università degli Studi di Cagliari;Deuteranopia;187;187;12;2;14;6.4171;1.0695;7.4866
+17;Università degli Studi di Cagliari;Tritanopia;187;187;12;7;19;6.4171;3.7433;10.1604
+18;Università degli Studi di Camerino – Camerino (MC);Tricromia;241;241;33;21;54;13.6929;8.7137;22.4066
+18;Università degli Studi di Camerino – Camerino (MC);Protanopia;241;241;33;12;45;13.6929;4.9793;18.6722
+18;Università degli Studi di Camerino – Camerino (MC);Deuteranopia;241;241;33;20;53;13.6929;8.2988;21.9917
+18;Università degli Studi di Camerino – Camerino (MC);Tritanopia;241;241;33;22;55;13.6929;9.1286;22.8216
+19;Università degli Studi di Cassino e del Lazio Meridionale;Tricromia;237;237;30;8;38;12.6582;3.3755;16.0338
+19;Università degli Studi di Cassino e del Lazio Meridionale;Protanopia;237;237;27;15;42;11.3924;6.3291;17.7215
+19;Università degli Studi di Cassino e del Lazio Meridionale;Deuteranopia;237;237;30;8;38;12.6582;3.3755;16.0338
+19;Università degli Studi di Cassino e del Lazio Meridionale;Tritanopia;237;237;27;14;41;11.3924;5.9072;17.2996
+20;Università degli Studi di Catania;Tricromia;195;195;3;9;12;1.5385;4.6154;6.1538
+20;Università degli Studi di Catania;Protanopia;195;195;3;23;26;1.5385;11.7949;13.3333
+20;Università degli Studi di Catania;Deuteranopia;195;195;4;7;11;2.0513;3.5897;5.641
+20;Università degli Studi di Catania;Tritanopia;195;195;3;24;27;1.5385;12.3077;13.8462
+21;Università degli Studi di Catanzaro Magna Graecia;Tricromia;197;197;26;11;37;13.198;5.5838;18.7817
+21;Università degli Studi di Catanzaro Magna Graecia;Protanopia;197;197;26;19;45;13.198;9.6447;22.8426
+21;Università degli Studi di Catanzaro Magna Graecia;Deuteranopia;197;197;25;10;35;12.6904;5.0761;17.7665
+21;Università degli Studi di Catanzaro Magna Graecia;Tritanopia;197;197;26;18;44;13.198;9.1371;22.335
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Tricromia;233;233;32;35;67;13.7339;15.0215;28.7554
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Protanopia;233;233;35;32;67;15.0215;13.7339;28.7554
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Deuteranopia;233;233;31;36;67;13.3047;15.4506;28.7554
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;Tritanopia;233;233;33;36;69;14.1631;15.4506;29.6137
+23;Università degli Studi di Ferrara;Tricromia;222;222;16;31;47;7.2072;13.964;21.1712
+23;Università degli Studi di Ferrara;Protanopia;222;222;15;60;75;6.7568;27.027;33.7838
+23;Università degli Studi di Ferrara;Deuteranopia;222;222;15;27;42;6.7568;12.1622;18.9189
+23;Università degli Studi di Ferrara;Tritanopia;222;222;16;59;75;7.2072;26.5766;33.7838
+24;Università degli Studi di Firenze;Tricromia;184;183;4;3;7;2.1858;1.6393;3.8251
+24;Università degli Studi di Firenze;Protanopia;184;183;4;3;7;2.1858;1.6393;3.8251
+24;Università degli Studi di Firenze;Deuteranopia;184;183;3;4;7;1.6393;2.1858;3.8251
+24;Università degli Studi di Firenze;Tritanopia;184;183;4;3;7;2.1858;1.6393;3.8251
+25;Università degli Studi di Foggia;Tricromia;188;188;25;5;30;13.2979;2.6596;15.9574
+25;Università degli Studi di Foggia;Protanopia;188;188;25;5;30;13.2979;2.6596;15.9574
+25;Università degli Studi di Foggia;Deuteranopia;188;188;26;4;30;13.8298;2.1277;15.9574
+25;Università degli Studi di Foggia;Tritanopia;188;188;25;5;30;13.2979;2.6596;15.9574
+26;Università degli Studi di Genova;Tricromia;267;267;29;41;70;10.8614;15.3558;26.2172
+26;Università degli Studi di Genova;Protanopia;267;267;75;5;80;28.0899;1.8727;29.9625
+26;Università degli Studi di Genova;Deuteranopia;267;267;26;43;69;9.7378;16.1049;25.8427
+26;Università degli Studi di Genova;Tritanopia;267;267;76;4;80;28.4644;1.4981;29.9625
+27;Università degli Studi di Macerata;Tricromia;232;232;14;31;45;6.0345;13.3621;19.3966
+27;Università degli Studi di Macerata;Protanopia;232;232;14;29;43;6.0345;12.5;18.5345
+27;Università degli Studi di Macerata;Deuteranopia;232;232;15;31;46;6.4655;13.3621;19.8276
+27;Università degli Studi di Macerata;Tritanopia;232;232;16;32;48;6.8966;13.7931;20.6897
+28;Università degli Studi di Messina;Tricromia;164;164;2;8;10;1.2195;4.878;6.0976
+28;Università degli Studi di Messina;Protanopia;164;164;3;13;16;1.8293;7.9268;9.7561
+28;Università degli Studi di Messina;Deuteranopia;164;164;2;9;11;1.2195;5.4878;6.7073
+28;Università degli Studi di Messina;Tritanopia;164;164;1;13;14;0.6098;7.9268;8.5366
+29;Università degli Studi di Milano Bicocca;Tricromia;146;146;7;7;14;4.7945;4.7945;9.589
+29;Università degli Studi di Milano Bicocca;Protanopia;146;146;7;7;14;4.7945;4.7945;9.589
+29;Università degli Studi di Milano Bicocca;Deuteranopia;146;146;7;8;15;4.7945;5.4795;10.274
+29;Università degli Studi di Milano Bicocca;Tritanopia;146;146;7;7;14;4.7945;4.7945;9.589
+30;Università degli Studi di Milano Statale;Tricromia;201;199;21;13;34;10.5528;6.5327;17.0854
+30;Università degli Studi di Milano Statale;Protanopia;201;199;21;13;34;10.5528;6.5327;17.0854
+30;Università degli Studi di Milano Statale;Deuteranopia;201;199;20;14;34;10.0503;7.0352;17.0854
+30;Università degli Studi di Milano Statale;Tritanopia;201;199;20;14;34;10.0503;7.0352;17.0854
+31;Università degli Studi di Modena e Reggio Emilia;Tricromia;213;213;3;1;4;1.4085;0.4695;1.8779
+31;Università degli Studi di Modena e Reggio Emilia;Protanopia;213;213;3;1;4;1.4085;0.4695;1.8779
+31;Università degli Studi di Modena e Reggio Emilia;Deuteranopia;213;213;1;11;12;0.4695;5.1643;5.6338
+31;Università degli Studi di Modena e Reggio Emilia;Tritanopia;213;213;3;1;4;1.4085;0.4695;1.8779
+32;Università degli Studi di Padova;Tricromia;283;283;7;12;19;2.4735;4.2403;6.7138
+32;Università degli Studi di Padova;Protanopia;283;283;6;14;20;2.1201;4.947;7.0671
+32;Università degli Studi di Padova;Deuteranopia;283;283;8;11;19;2.8269;3.8869;6.7138
+32;Università degli Studi di Padova;Tritanopia;283;283;7;15;22;2.4735;5.3004;7.7739
+33;Università degli Studi di Palermo;Tricromia;294;294;29;30;59;9.8639;10.2041;20.068
+33;Università degli Studi di Palermo;Protanopia;294;294;30;35;65;10.2041;11.9048;22.1088
+33;Università degli Studi di Palermo;Deuteranopia;294;294;28;24;52;9.5238;8.1633;17.6871
+33;Università degli Studi di Palermo;Tritanopia;294;294;30;33;63;10.2041;11.2245;21.4286
+34;Università degli Studi di Parma;Tricromia;159;159;3;4;7;1.8868;2.5157;4.4025
+34;Università degli Studi di Parma;Protanopia;159;159;3;5;8;1.8868;3.1447;5.0314
+34;Università degli Studi di Parma;Deuteranopia;159;159;3;4;7;1.8868;2.5157;4.4025
+34;Università degli Studi di Parma;Tritanopia;159;159;3;7;10;1.8868;4.4025;6.2893
+35;Università degli Studi di Pavia;Tricromia;212;212;9;28;37;4.2453;13.2075;17.4528
+35;Università degli Studi di Pavia;Protanopia;212;212;9;30;39;4.2453;14.1509;18.3962
+35;Università degli Studi di Pavia;Deuteranopia;212;212;9;35;44;4.2453;16.5094;20.7547
+35;Università degli Studi di Pavia;Tritanopia;212;212;9;35;44;4.2453;16.5094;20.7547
+36;Università degli Studi di Perugia;Tricromia;156;156;1;3;4;0.641;1.9231;2.5641
+36;Università degli Studi di Perugia;Protanopia;156;156;1;2;3;0.641;1.2821;1.9231
+36;Università degli Studi di Perugia;Deuteranopia;156;156;1;3;4;0.641;1.9231;2.5641
+36;Università degli Studi di Perugia;Tritanopia;156;156;1;3;4;0.641;1.9231;2.5641
+37;Università degli Studi di Pisa;Tricromia;165;165;2;1;3;1.2121;0.6061;1.8182
+37;Università degli Studi di Pisa;Protanopia;165;165;2;1;3;1.2121;0.6061;1.8182
+37;Università degli Studi di Pisa;Deuteranopia;165;165;2;1;3;1.2121;0.6061;1.8182
+37;Università degli Studi di Pisa;Tritanopia;165;165;2;1;3;1.2121;0.6061;1.8182
+38;Università degli Studi di Reggio Calabria Mediterranea;Tricromia;183;182;19;22;41;10.4396;12.0879;22.5275
+38;Università degli Studi di Reggio Calabria Mediterranea;Protanopia;183;182;21;9;30;11.5385;4.9451;16.4835
+38;Università degli Studi di Reggio Calabria Mediterranea;Deuteranopia;183;182;19;21;40;10.4396;11.5385;21.978
+38;Università degli Studi di Reggio Calabria Mediterranea;Tritanopia;183;182;17;19;36;9.3407;10.4396;19.7802
+39;Università degli Studi di Roma Foro Italico;Tricromia;257;257;21;23;44;8.1712;8.9494;17.1206
+39;Università degli Studi di Roma Foro Italico;Protanopia;257;257;19;16;35;7.393;6.2257;13.6187
+39;Università degli Studi di Roma Foro Italico;Deuteranopia;257;257;22;27;49;8.5603;10.5058;19.0661
+39;Università degli Studi di Roma Foro Italico;Tritanopia;257;257;20;24;44;7.7821;9.3385;17.1206
+40;Università degli Studi di Roma La Sapienza;Tricromia;280;279;8;10;18;2.8674;3.5842;6.4516
+40;Università degli Studi di Roma La Sapienza;Protanopia;280;279;8;10;18;2.8674;3.5842;6.4516
+40;Università degli Studi di Roma La Sapienza;Deuteranopia;280;279;8;11;19;2.8674;3.9427;6.81
+40;Università degli Studi di Roma La Sapienza;Tritanopia;280;279;9;9;18;3.2258;3.2258;6.4516
+41;Università degli Studi di Roma Tor Vergata;Tricromia;187;187;11;12;23;5.8824;6.4171;12.2995
+41;Università degli Studi di Roma Tor Vergata;Protanopia;187;187;12;32;44;6.4171;17.1123;23.5294
+41;Università degli Studi di Roma Tor Vergata;Deuteranopia;187;187;11;11;22;5.8824;5.8824;11.7647
+41;Università degli Studi di Roma Tor Vergata;Tritanopia;187;187;12;15;27;6.4171;8.0214;14.4385
+42;Università degli Studi di Roma Tre;Tricromia;260;260;3;4;7;1.1538;1.5385;2.6923
+42;Università degli Studi di Roma Tre;Protanopia;260;260;4;5;9;1.5385;1.9231;3.4615
+42;Università degli Studi di Roma Tre;Deuteranopia;260;260;2;7;9;0.7692;2.6923;3.4615
+42;Università degli Studi di Roma Tre;Tritanopia;260;260;4;5;9;1.5385;1.9231;3.4615
+43;Università degli Studi di Salerno;Tricromia;173;173;6;6;12;3.4682;3.4682;6.9364
+43;Università degli Studi di Salerno;Protanopia;173;173;6;4;10;3.4682;2.3121;5.7803
+43;Università degli Studi di Salerno;Deuteranopia;173;173;7;6;13;4.0462;3.4682;7.5145
+43;Università degli Studi di Salerno;Tritanopia;173;173;6;7;13;3.4682;4.0462;7.5145
+44;Università degli Studi di Sassari;Tricromia;282;282;10;58;68;3.5461;20.5674;24.1135
+44;Università degli Studi di Sassari;Protanopia;282;282;10;62;72;3.5461;21.9858;25.5319
+44;Università degli Studi di Sassari;Deuteranopia;282;282;10;39;49;3.5461;13.8298;17.3759
+44;Università degli Studi di Sassari;Tritanopia;282;282;10;42;52;3.5461;14.8936;18.4397
+45;Università degli Studi di Siena;Tricromia;181;181;8;9;17;4.4199;4.9724;9.3923
+45;Università degli Studi di Siena;Protanopia;181;181;8;7;15;4.4199;3.8674;8.2873
+45;Università degli Studi di Siena;Deuteranopia;181;181;8;9;17;4.4199;4.9724;9.3923
+45;Università degli Studi di Siena;Tritanopia;181;181;8;15;23;4.4199;8.2873;12.7072
+46;Università degli Studi di Teramo;Tricromia;166;166;8;5;13;4.8193;3.012;7.8313
+46;Università degli Studi di Teramo;Protanopia;166;166;6;5;11;3.6145;3.012;6.6265
+46;Università degli Studi di Teramo;Deuteranopia;166;166;10;9;19;6.0241;5.4217;11.4458
+46;Università degli Studi di Teramo;Tritanopia;166;166;11;7;18;6.6265;4.2169;10.8434
+47;Università degli Studi di Torino;Tricromia;227;227;11;21;32;4.8458;9.2511;14.0969
+47;Università degli Studi di Torino;Protanopia;227;227;9;5;14;3.9648;2.2026;6.1674
+47;Università degli Studi di Torino;Deuteranopia;227;227;14;89;103;6.1674;39.207;45.3744
+47;Università degli Studi di Torino;Tritanopia;227;227;11;92;103;4.8458;40.5286;45.3744
+48;Università degli Studi di Trento;Tricromia;152;152;3;1;4;1.9737;0.6579;2.6316
+48;Università degli Studi di Trento;Protanopia;152;152;3;1;4;1.9737;0.6579;2.6316
+48;Università degli Studi di Trento;Deuteranopia;152;152;3;2;5;1.9737;1.3158;3.2895
+48;Università degli Studi di Trento;Tritanopia;152;152;3;1;4;1.9737;0.6579;2.6316
+49;Università degli Studi di Trieste;Tricromia;195;195;37;4;41;18.9744;2.0513;21.0256
+49;Università degli Studi di Trieste;Protanopia;195;195;41;3;44;21.0256;1.5385;22.5641
+49;Università degli Studi di Trieste;Deuteranopia;195;195;37;4;41;18.9744;2.0513;21.0256
+49;Università degli Studi di Trieste;Tritanopia;195;195;38;4;42;19.4872;2.0513;21.5385
+50;Università degli Studi di Udine;Tricromia;272;272;4;6;10;1.4706;2.2059;3.6765
+50;Università degli Studi di Udine;Protanopia;272;272;5;7;12;1.8382;2.5735;4.4118
+50;Università degli Studi di Udine;Deuteranopia;272;272;4;7;11;1.4706;2.5735;4.0441
+50;Università degli Studi di Udine;Tritanopia;272;272;5;7;12;1.8382;2.5735;4.4118
+51;Università degli Studi di Urbino Carlo Bo;Tricromia;353;353;19;35;54;5.3824;9.915;15.2975
+51;Università degli Studi di Urbino Carlo Bo;Protanopia;353;353;20;24;44;5.6657;6.7989;12.4646
+51;Università degli Studi di Urbino Carlo Bo;Deuteranopia;353;353;29;27;56;8.2153;7.6487;15.864
+51;Università degli Studi di Urbino Carlo Bo;Tritanopia;353;353;20;34;54;5.6657;9.6317;15.2975
+52;Università degli Studi di Venezia Ca’ Foscari;Tricromia;209;209;13;16;29;6.2201;7.6555;13.8756
+52;Università degli Studi di Venezia Ca’ Foscari;Protanopia;209;209;13;16;29;6.2201;7.6555;13.8756
+52;Università degli Studi di Venezia Ca’ Foscari;Deuteranopia;209;209;12;17;29;5.7416;8.134;13.8756
+52;Università degli Studi di Venezia Ca’ Foscari;Tritanopia;209;209;13;16;29;6.2201;7.6555;13.8756
+53;Università degli Studi di Verona;Tricromia;292;292;15;8;23;5.137;2.7397;7.8767
+53;Università degli Studi di Verona;Protanopia;292;292;14;21;35;4.7945;7.1918;11.9863
+53;Università degli Studi di Verona;Deuteranopia;292;292;14;9;23;4.7945;3.0822;7.8767
+53;Università degli Studi di Verona;Tritanopia;292;292;15;21;36;5.137;7.1918;12.3288
+54;Università degli Studi Federico II – Napoli;Tricromia;184;180;0;9;9;0.0;5.0;5.0
+54;Università degli Studi Federico II – Napoli;Protanopia;184;180;0;4;4;0.0;2.2222;2.2222
+54;Università degli Studi Federico II – Napoli;Deuteranopia;184;180;0;19;19;0.0;10.5556;10.5556
+54;Università degli Studi Federico II – Napoli;Tritanopia;184;180;0;20;20;0.0;11.1111;11.1111
+55;Università degli Studi L'Orientale – Napoli;Tricromia;190;190;8;4;12;4.2105;2.1053;6.3158
+55;Università degli Studi L'Orientale – Napoli;Protanopia;190;190;28;5;33;14.7368;2.6316;17.3684
+55;Università degli Studi L'Orientale – Napoli;Deuteranopia;190;190;9;3;12;4.7368;1.5789;6.3158
+55;Università degli Studi L'Orientale – Napoli;Tritanopia;190;190;14;5;19;7.3684;2.6316;10.0
+56;Università degli Studi Parthenope – Napoli;Tricromia;178;178;11;18;29;6.1798;10.1124;16.2921
+56;Università degli Studi Parthenope – Napoli;Protanopia;178;178;11;18;29;6.1798;10.1124;16.2921
+56;Università degli Studi Parthenope – Napoli;Deuteranopia;178;178;10;16;26;5.618;8.9888;14.6067
+56;Università degli Studi Parthenope – Napoli;Tritanopia;178;178;11;20;31;6.1798;11.236;17.4157
+57;Università della Calabria – Arcavacata di Rende (CS);Tricromia;245;245;6;2;8;2.449;0.8163;3.2653
+57;Università della Calabria – Arcavacata di Rende (CS);Protanopia;245;245;6;2;8;2.449;0.8163;3.2653
+57;Università della Calabria – Arcavacata di Rende (CS);Deuteranopia;245;245;6;8;14;2.449;3.2653;5.7143
+57;Università della Calabria – Arcavacata di Rende (CS);Tritanopia;245;245;6;3;9;2.449;1.2245;3.6735
+58;Università IUAV - Venezia;Tricromia;221;221;18;18;36;8.1448;8.1448;16.2896
+58;Università IUAV - Venezia;Protanopia;221;221;18;26;44;8.1448;11.7647;19.9095
+58;Università IUAV - Venezia;Deuteranopia;221;221;16;20;36;7.2398;9.0498;16.2896
+58;Università IUAV - Venezia;Tritanopia;221;221;18;19;37;8.1448;8.5973;16.7421
+59;Università per Stranieri di Perugia;Tricromia;221;221;20;12;32;9.0498;5.4299;14.4796
+59;Università per Stranieri di Perugia;Protanopia;221;221;20;11;31;9.0498;4.9774;14.0271
+59;Università per Stranieri di Perugia;Deuteranopia;221;221;22;10;32;9.9548;4.5249;14.4796
+59;Università per Stranieri di Perugia;Tritanopia;221;221;20;13;33;9.0498;5.8824;14.9321
+60;Università per Stranieri di Siena;Tricromia;157;157;0;9;9;0.0;5.7325;5.7325
+60;Università per Stranieri di Siena;Protanopia;157;157;0;9;9;0.0;5.7325;5.7325
+60;Università per Stranieri di Siena;Deuteranopia;157;157;0;14;14;0.0;8.9172;8.9172
+60;Università per Stranieri di Siena;Tritanopia;157;157;0;9;9;0.0;5.7325;5.7325
+61;Università Politecnica delle Marche – Ancona;Tricromia;159;159;3;3;6;1.8868;1.8868;3.7736
+61;Università Politecnica delle Marche – Ancona;Protanopia;159;159;3;3;6;1.8868;1.8868;3.7736
+61;Università Politecnica delle Marche – Ancona;Deuteranopia;159;159;3;5;8;1.8868;3.1447;5.0314
+61;Università Politecnica delle Marche – Ancona;Tritanopia;159;159;3;4;7;1.8868;2.5157;4.4025

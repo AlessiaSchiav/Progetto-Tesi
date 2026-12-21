@@ -1,0 +1,62 @@
+﻿Numero;Ateneo;Incluso_Analisi;Motivo_Esclusione;N_Regioni_OCR;N_Misurabili_Tricromia;Rosso_DOM;Arancione_DOM;Rosso_SenzaDOM;Arancione_SenzaDOM
+01;Politecnico di Bari;SI;;197;197;2;8;25;27
+02;Politecnico di Milano;SI;;238;238;0;1;5;7
+03;Politecnico di Torino;SI;;241;239;0;0;13;8
+04;Università degli Studi del Molise - Campobasso;SI;;256;254;0;0;17;28
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;SI;;119;119;0;2;2;5
+06;Università degli Studi del Salento – Lecce;SI;;135;135;0;0;6;3
+07;Università degli Studi del Sannio – Benevento;SI;;239;237;0;9;34;19
+08;Università degli Studi dell’Aquila;SI;;135;135;0;1;6;5
+09;Università degli Studi dell'Insubria – Varese e Como;SI;;170;170;0;1;2;0
+10;Università degli Studi della Basilicata – Potenza e Matera;SI;;226;226;1;1;7;9
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;SI;;141;141;0;8;19;13
+12;Università degli Studi della Tuscia – Viterbo;SI;;193;193;5;38;5;8
+13;Università degli Studi di Bari Aldo Moro;SI;;144;144;0;0;7;4
+14;Università degli Studi di Bergamo;SI;;276;276;0;1;39;22
+15;Università degli Studi di Bologna;SI;;190;190;1;0;5;9
+16;Università degli Studi di Brescia;SI;;219;218;0;1;3;3
+17;Università degli Studi di Cagliari;SI;;187;187;0;4;12;1
+18;Università degli Studi di Camerino – Camerino (MC);SI;;241;241;0;1;33;20
+19;Università degli Studi di Cassino e del Lazio Meridionale;SI;;237;237;11;1;19;7
+20;Università degli Studi di Catania;SI;;195;195;0;3;3;6
+21;Università degli Studi di Catanzaro Magna Graecia;SI;;197;197;4;6;22;5
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;SI;;233;233;17;19;15;16
+23;Università degli Studi di Ferrara;SI;;222;222;1;31;15;0
+24;Università degli Studi di Firenze;SI;;184;184;0;0;4;4
+25;Università degli Studi di Foggia;SI;;188;188;14;0;11;5
+26;Università degli Studi di Genova;SI;;267;267;2;36;27;5
+27;Università degli Studi di Macerata;SI;;232;232;1;17;13;14
+28;Università degli Studi di Messina;SI;;164;164;0;0;2;8
+29;Università degli Studi di Milano Bicocca;SI;;146;146;0;0;7;7
+30;Università degli Studi di Milano Statale;SI;;201;199;0;6;21;7
+31;Università degli Studi di Modena e Reggio Emilia;SI;;213;213;0;0;3;1
+32;Università degli Studi di Padova;SI;;283;283;2;2;5;10
+33;Università degli Studi di Palermo;SI;;294;294;0;6;29;24
+34;Università degli Studi di Parma;SI;;159;159;0;0;3;4
+35;Università degli Studi di Pavia;SI;;212;212;3;23;6;5
+36;Università degli Studi di Perugia;SI;;156;156;0;0;1;3
+37;Università degli Studi di Pisa;SI;;165;165;2;0;0;1
+38;Università degli Studi di Reggio Calabria Mediterranea;SI;;183;182;9;10;10;12
+39;Università degli Studi di Roma Foro Italico;SI;;257;257;1;14;20;9
+40;Università degli Studi di Roma La Sapienza;SI;;280;279;0;1;8;9
+41;Università degli Studi di Roma Tor Vergata;SI;;187;187;6;1;5;11
+42;Università degli Studi di Roma Tre;SI;;260;260;0;0;3;4
+43;Università degli Studi di Salerno;SI;;173;173;0;0;6;6
+44;Università degli Studi di Sassari;SI;;282;282;0;46;10;12
+45;Università degli Studi di Siena;SI;;181;181;0;6;8;3
+46;Università degli Studi di Teramo;SI;;166;166;1;1;7;4
+47;Università degli Studi di Torino;SI;;227;227;1;9;10;12
+48;Università degli Studi di Trento;SI;;152;152;0;0;3;1
+49;Università degli Studi di Trieste;SI;;195;195;23;0;14;4
+50;Università degli Studi di Udine;SI;;272;272;0;0;4;6
+51;Università degli Studi di Urbino Carlo Bo;SI;;353;353;9;31;10;4
+52;Università degli Studi di Venezia Ca’ Foscari;SI;;209;209;1;5;12;11
+53;Università degli Studi di Verona;SI;;292;292;1;3;14;5
+54;Università degli Studi Federico II – Napoli;SI;;184;180;0;3;0;6
+55;Università degli Studi L'Orientale – Napoli;SI;;190;190;0;0;8;4
+56;Università degli Studi Parthenope – Napoli;SI;;178;178;2;10;9;8
+57;Università della Calabria – Arcavacata di Rende (CS);SI;;245;245;0;0;6;2
+58;Università IUAV - Venezia;SI;;221;221;6;12;12;6
+59;Università per Stranieri di Perugia;SI;;221;221;0;1;20;11
+60;Università per Stranieri di Siena;SI;;157;157;0;0;0;9
+61;Università Politecnica delle Marche – Ancona;SI;;159;159;0;0;3;3

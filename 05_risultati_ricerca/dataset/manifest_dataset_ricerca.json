@@ -1,0 +1,75 @@
+{
+  "generated_at_utc": "2026-12-21T13:15:43.685338+00:00",
+  "valid_atenei_blocco1": 61,
+  "valid_atenei_blocchi2_3": 61,
+  "atenei_esclusi_blocchi2_3": 0,
+  "expected_atenei": 0,
+  "files": {
+    "00_validazione_dataset.csv": {
+      "sha256": "2c21e29402518d57805c5cfd4cbaab70efa936190deca011cbfcbdf0d890df18",
+      "bytes": 17843
+    },
+    "00_validazione_dataset.json": {
+      "sha256": "6f39c03ff2955f99faab3af633f5dde76061ad9877ab6e8e086d5609289be122",
+      "bytes": 771
+    },
+    "B1_dom_non_dom_tricromia.csv": {
+      "sha256": "52c9e86817ea40ffc6dc8c3ab16ab9de86c0e951d8e954fe79dc2f878d196b3c",
+      "bytes": 4204
+    },
+    "B1_tabella_DOM.csv": {
+      "sha256": "4dccf8a3e1bb530b08c2fedf6ce9168b9975d8f86c02c19775de256c2c65c95c",
+      "bytes": 126
+    },
+    "B1_tabella_senza_DOM.csv": {
+      "sha256": "e02d2cbb8edd0507998c5a8f46bff939ae7a1c9b59d1a44f569475f8dd4d5895",
+      "bytes": 126
+    },
+    "B2_casi_studio.csv": {
+      "sha256": "78caea959e760774d90ca8c4416eaea3642ccb560a71f1d99e98a25e587ba08c",
+      "bytes": 2969
+    },
+    "B2_condizioni_visive.csv": {
+      "sha256": "e8576aee9bf16afe564a8cf368c0b5e7073b6b4c0c9a87229fcd269b9e95320e",
+      "bytes": 24668
+    },
+    "B2_differenze_heatmap.csv": {
+      "sha256": "b82ca4a3a4c83d632c051dd881ba469f7ebcf706c04ecd000fe04ca95f47a997",
+      "bytes": 46081
+    },
+    "B2_heatmap_arancione.csv": {
+      "sha256": "393dbb9d107dc9feac7e4f39284a29776e2c471358e5b148e205fc39c2d95e7d",
+      "bytes": 3452
+    },
+    "B2_heatmap_rosso.csv": {
+      "sha256": "4d5ffd7776a6a4a612412d72829dce08103fa7a3ffec4d87bb464e96b15f9356",
+      "bytes": 3452
+    },
+    "B2_heatmap_totale.csv": {
+      "sha256": "b2f2851a82d0f39fb86338d1d86eb37893dde24b44a1362826635259c872531a",
+      "bytes": 3523
+    },
+    "B3_confronto_atenei.csv": {
+      "sha256": "496ffc7167efd142239a435cf8951de8c2d944630fccaa1e055270740fa9342e",
+      "bytes": 20521
+    },
+    "B3_confronto_atenei_long.csv": {
+      "sha256": "2777aee9477efed188f64846f8fc7c23db813d061715f361994390274d90c675",
+      "bytes": 23146
+    },
+    "dizionario_dati_modulo5.md": {
+      "sha256": "a0f61245c22b983156be7f69e7620221c076f4378a3cec945f1d9330e602d82d",
+      "bytes": 3705
+    },
+    "legenda_atenei.csv": {
+      "sha256": "561cd3cb4de15af5add42584dd0203186bc42f416609779253fd84923441d933",
+      "bytes": 4761
+    }
+  },
+  "notes": [
+    "I CSV derivano dai JSON regionali del Modulo 4; il CSV riepilogativo è usato per riconciliazione.",
+    "Il Blocco 1 distingue criticità DOM affidabili e segnalazioni con bordo verde senza DOM affidabile.",
+    "I Blocchi 2 e 3 aggregano criticità DOM e segnalazioni con bordo verde nella misura complessiva denominata criticità.",
+    "I confronti tra condizioni usano le stesse regioni misurabili in tutti e quattro gli scenari."
+  ]
+}
