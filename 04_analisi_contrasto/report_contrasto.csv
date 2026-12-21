@@ -1,0 +1,62 @@
+﻿Numero;Ateneo;DOM_Metadata_Status;DOM_Associate;DOM_Ambigue;DOM_Non_Associate;DOM_Ancore_Allineamento;DOM_StyleProxy;DOM_Offset_Mediano_px;DOM_Offset_Max_Assoluto_px;Gravi_Tricromia;Base_Tricromia;Gravi_DOM_Tricromia;Gravi_SenzaDOM_Tricromia;Base_DOM_Tricromia;Base_SenzaDOM_Tricromia;BordoVerde_Tricromia;TipografiaNonRisolta_Tricromia;Gravi_Protanopia;Base_Protanopia;Gravi_DOM_Protanopia;Gravi_SenzaDOM_Protanopia;Base_DOM_Protanopia;Base_SenzaDOM_Protanopia;BordoVerde_Protanopia;TipografiaNonRisolta_Protanopia;Gravi_Deuteranopia;Base_Deuteranopia;Gravi_DOM_Deuteranopia;Gravi_SenzaDOM_Deuteranopia;Base_DOM_Deuteranopia;Base_SenzaDOM_Deuteranopia;BordoVerde_Deuteranopia;TipografiaNonRisolta_Deuteranopia;Gravi_Tritanopia;Base_Tritanopia;Gravi_DOM_Tritanopia;Gravi_SenzaDOM_Tritanopia;Base_DOM_Tritanopia;Base_SenzaDOM_Tritanopia;BordoVerde_Tritanopia;TipografiaNonRisolta_Tritanopia
+01;Politecnico di Bari;VALID;119;0;78;64;2;0.31;1.48;27;35;2;25;8;27;52;27;33;51;2;31;24;27;58;27;22;31;1;21;6;25;46;25;31;54;1;30;26;28;58;28
+02;Politecnico di Milano;VALID;194;2;42;123;9;0.42;1.55;5;8;0;5;1;7;12;7;4;12;0;4;3;9;13;9;4;9;0;4;1;8;12;8;5;10;0;5;2;8;13;8
+03;Politecnico di Torino;VALID;182;0;59;92;2;-0.41;1.91;13;8;0;13;0;8;21;8;4;62;0;4;44;18;22;18;13;7;0;13;0;7;20;7;13;53;0;13;44;9;22;9
+04;Università degli Studi del Molise - Campobasso;VALID;148;1;107;107;3;-0.59;22.73;17;28;0;17;0;28;45;28;18;29;0;18;0;29;47;29;17;27;0;17;0;27;44;27;17;30;0;17;0;30;47;30
+05;Università degli Studi del Piemonte Orientale Amedeo Avogadro – Alessandria, Novara e Vercelli;VALID;102;1;16;54;1;0.0;1.73;2;7;0;2;2;5;7;5;2;4;0;2;2;2;4;2;5;9;0;5;4;5;10;5;2;11;0;2;4;7;9;7
+06;Università degli Studi del Salento – Lecce;VALID;106;0;29;47;5;0.31;2.39;6;3;0;6;0;3;9;3;6;3;0;6;0;3;9;3;6;2;0;6;0;2;8;2;6;3;0;6;0;3;9;3
+07;Università degli Studi del Sannio – Benevento;VALID;151;0;88;75;4;-0.69;1.81;34;28;0;34;9;19;53;19;37;27;1;36;9;18;54;18;34;26;0;34;7;19;53;19;35;28;0;35;9;19;54;19
+08;Università degli Studi dell’Aquila;VALID;98;0;37;70;3;0.09;116.06;6;6;0;6;1;5;11;5;4;8;0;4;1;7;11;7;7;4;0;7;0;4;11;4;6;6;0;6;1;5;11;5
+09;Università degli Studi dell'Insubria – Varese e Como;VALID;132;0;38;77;1;0.5;3.31;2;1;0;2;1;0;2;0;1;1;0;1;0;1;2;1;2;1;0;2;1;0;2;0;2;1;0;2;1;0;2;0
+10;Università degli Studi della Basilicata – Potenza e Matera;VALID;161;0;65;83;1;-0.91;1.5;8;10;1;7;1;9;16;9;12;8;1;11;2;6;17;6;9;8;1;8;1;7;15;7;12;9;1;11;2;7;18;7
+11;Università degli Studi della Campania Luigi Vanvitelli – Caserta;VALID;73;0;68;48;3;-0.36;1.5;19;21;0;19;8;13;32;13;18;14;0;18;0;14;32;14;20;26;0;20;16;10;30;10;19;19;0;19;5;14;33;14
+12;Università degli Studi della Tuscia – Viterbo;VALID;153;1;39;78;2;0.47;2.42;10;46;5;5;38;8;13;8;16;40;12;4;31;9;13;9;7;48;2;5;41;7;12;7;11;46;6;5;37;9;14;9
+13;Università degli Studi di Bari Aldo Moro;VALID;105;0;39;66;1;1.34;2.25;7;4;0;7;0;4;11;4;5;5;0;5;0;5;10;5;7;3;0;7;0;3;10;3;7;4;0;7;0;4;11;4
+14;Università degli Studi di Bergamo;VALID;141;0;135;78;3;-0.91;1.8;39;23;0;39;1;22;61;22;41;23;0;41;2;21;62;21;38;23;0;38;0;23;61;23;42;23;0;42;2;21;63;21
+15;Università degli Studi di Bologna;VALID;158;0;32;59;1;-0.52;1.45;6;9;1;5;0;9;14;9;5;8;1;4;1;7;11;7;8;7;1;7;0;7;14;7;6;10;1;5;1;9;14;9
+16;Università degli Studi di Brescia;VALID;188;0;31;90;12;-0.14;2.41;3;4;0;3;1;3;6;3;4;4;0;4;1;3;7;3;3;2;0;3;0;2;5;2;3;4;0;3;0;4;7;4
+17;Università degli Studi di Cagliari;VALID;152;0;35;67;3;0.38;1.84;12;5;0;12;4;1;13;1;12;6;0;12;5;1;13;1;12;2;0;12;0;2;14;2;12;7;0;12;5;2;14;2
+18;Università degli Studi di Camerino – Camerino (MC);VALID;157;5;79;83;4;0.27;1.59;33;21;0;33;1;20;53;20;33;12;0;33;1;11;44;11;33;20;0;33;1;19;52;19;33;22;0;33;2;20;53;20
+19;Università degli Studi di Cassino e del Lazio Meridionale;VALID;191;1;45;63;27;0.0;1.91;30;8;11;19;1;7;26;7;27;15;11;16;6;9;25;9;30;8;11;19;1;7;26;7;27;14;11;16;3;11;27;11
+20;Università degli Studi di Catania;VALID;169;0;26;85;5;0.19;1.58;3;9;0;3;3;6;9;6;3;23;0;3;13;10;13;10;4;7;0;4;2;5;9;5;3;24;0;3;14;10;13;10
+21;Università degli Studi di Catanzaro Magna Graecia;VALID;130;1;66;83;2;-0.12;3.38;26;11;4;22;6;5;27;5;26;19;4;22;12;7;29;7;25;10;4;21;4;6;27;6;26;18;4;22;11;7;29;7
+22;Università degli Studi di Chieti-Pescara Gabriele D'Annunzio;VALID;169;0;64;120;7;0.44;6.23;32;35;17;15;19;16;31;16;35;32;19;16;20;12;28;12;31;36;16;15;19;17;32;17;33;36;18;15;19;17;32;17
+23;Università degli Studi di Ferrara;VALID;185;0;37;109;5;0.0;2.03;16;31;1;15;31;0;15;0;15;60;1;14;53;7;21;7;15;27;1;14;26;1;15;1;16;59;1;15;53;6;21;6
+24;Università degli Studi di Firenze;VALID;152;0;32;57;7;-0.67;2.2;4;4;0;4;0;4;8;4;4;3;0;4;0;3;7;3;3;5;0;3;0;5;8;5;4;4;0;4;0;4;8;4
+25;Università degli Studi di Foggia;VALID;152;0;36;56;8;-0.73;3.33;25;5;14;11;0;5;16;5;25;5;14;11;0;5;16;5;26;4;14;12;0;4;16;4;25;5;14;11;0;5;16;5
+26;Università degli Studi di Genova;VALID;214;2;51;108;11;-0.67;1.98;29;41;2;27;36;5;32;5;75;5;46;29;2;3;32;3;26;43;1;25;36;7;32;7;76;4;46;30;2;2;32;2
+27;Università degli Studi di Macerata;VALID;117;1;114;76;9;0.61;1.61;14;31;1;13;17;14;27;14;14;29;1;13;17;12;25;12;15;31;1;14;16;15;29;15;16;32;1;15;18;14;29;14
+28;Università degli Studi di Messina;VALID;132;0;32;93;2;-0.73;1.91;2;8;0;2;0;8;10;8;3;13;2;1;4;9;10;9;2;9;1;1;0;9;10;9;1;13;0;1;4;9;10;9
+29;Università degli Studi di Milano Bicocca;VALID;92;0;54;46;2;-0.28;1.28;7;7;0;7;0;7;14;7;7;7;0;7;0;7;14;7;7;8;0;7;1;7;14;7;7;7;0;7;0;7;14;7
+30;Università degli Studi di Milano Statale;VALID;135;0;66;93;2;-0.8;1.39;21;13;0;21;6;7;28;7;21;13;0;21;6;7;28;7;20;14;0;20;6;8;28;8;20;14;0;20;6;8;28;8
+31;Università degli Studi di Modena e Reggio Emilia;VALID;196;0;17;79;8;-0.69;2.78;3;1;0;3;0;1;4;1;3;1;0;3;0;1;4;1;1;11;0;1;8;3;4;3;3;1;0;3;0;1;4;1
+32;Università degli Studi di Padova;VALID;213;0;70;111;14;-0.34;2.36;7;12;2;5;2;10;15;10;6;14;1;5;3;11;16;11;8;11;3;5;2;9;14;9;7;15;1;6;3;12;18;12
+33;Università degli Studi di Palermo;VALID;138;0;156;71;4;-0.31;3.5;29;30;0;29;6;24;53;24;30;35;0;30;13;22;52;22;28;24;0;28;2;22;50;22;30;33;0;30;8;25;55;25
+34;Università degli Studi di Parma;VALID;124;4;31;80;0;-1.45;2.5;3;4;0;3;0;4;7;4;3;5;0;3;1;4;7;4;3;4;0;3;0;4;7;4;3;7;0;3;2;5;8;5
+35;Università degli Studi di Pavia;VALID;190;0;22;92;6;-0.84;2.0;9;28;3;6;23;5;11;5;9;30;3;6;26;4;10;4;9;35;3;6;29;6;12;6;9;35;3;6;30;5;11;5
+36;Università degli Studi di Perugia;VALID;123;0;33;86;0;-0.75;1.77;1;3;0;1;0;3;4;3;1;2;0;1;0;2;3;2;1;3;0;1;0;3;4;3;1;3;0;1;0;3;4;3
+37;Università degli Studi di Pisa;VALID;152;0;13;44;1;-0.66;3.45;2;1;2;0;0;1;1;1;2;1;2;0;0;1;1;1;2;1;2;0;0;1;1;1;2;1;2;0;0;1;1;1
+38;Università degli Studi di Reggio Calabria Mediterranea;VALID;146;0;37;67;9;-0.36;1.77;19;22;9;10;10;12;22;12;21;9;9;12;4;5;17;5;19;21;9;10;9;12;22;12;17;19;7;10;11;8;18;8
+39;Università degli Studi di Roma Foro Italico;VALID;182;0;75;109;1;-0.97;2.97;21;23;1;20;14;9;29;9;19;16;1;18;4;12;30;12;22;27;1;21;19;8;29;8;20;24;1;19;14;10;29;10
+40;Università degli Studi di Roma La Sapienza;VALID;224;0;56;109;15;-0.5;2.34;8;10;0;8;1;9;17;9;8;10;0;8;1;9;17;9;8;11;0;8;2;9;17;9;9;9;0;9;1;8;17;8
+41;Università degli Studi di Roma Tor Vergata;VALID;160;0;27;76;2;-0.39;2.89;11;12;6;5;1;11;16;11;12;32;6;6;20;12;18;12;11;11;6;5;2;9;14;9;12;15;6;6;5;10;16;10
+42;Università degli Studi di Roma Tre;VALID_HEIGHT_MISMATCH;191;0;69;50;23;111.83;238.47;3;4;0;3;0;4;7;4;4;5;0;4;1;4;8;4;2;7;0;2;1;6;8;6;4;5;0;4;1;4;8;4
+43;Università degli Studi di Salerno;VALID;131;0;42;93;2;0.5;1.22;6;6;0;6;0;6;12;6;6;4;0;6;0;4;10;4;7;6;0;7;0;6;13;6;6;7;0;6;0;7;13;7
+44;Università degli Studi di Sassari;VALID;144;2;136;81;2;0.5;5.41;10;58;0;10;46;12;22;12;10;62;0;10;46;16;26;16;10;39;0;10;28;11;21;11;10;42;0;10;28;14;24;14
+45;Università degli Studi di Siena;VALID;136;0;45;88;4;-0.86;1.36;8;9;0;8;6;3;11;3;8;7;0;8;6;1;9;1;8;9;0;8;0;9;17;9;8;15;0;8;6;9;17;9
+46;Università degli Studi di Teramo;VALID;123;0;43;83;0;-0.03;1.34;8;5;1;7;1;4;11;4;6;5;1;5;1;4;9;4;10;9;1;9;5;4;13;4;11;7;1;10;4;3;13;3
+47;Università degli Studi di Torino;VALID;182;1;44;100;7;0.09;5.52;11;21;1;10;9;12;22;12;9;5;1;8;1;4;12;4;14;89;1;13;70;19;32;19;11;92;1;10;70;22;32;22
+48;Università degli Studi di Trento;VALID;123;0;29;79;2;0.12;1.94;3;1;0;3;0;1;4;1;3;1;0;3;0;1;4;1;3;2;0;3;1;1;4;1;3;1;0;3;0;1;4;1
+49;Università degli Studi di Trieste;VALID;156;0;39;71;7;0.08;2.11;37;4;23;14;0;4;18;4;41;3;26;15;0;3;18;3;37;4;23;14;0;4;18;4;38;4;24;14;0;4;18;4
+50;Università degli Studi di Udine;VALID;223;0;49;103;0;-0.08;1.67;4;6;0;4;0;6;10;6;5;7;0;5;0;7;12;7;4;7;0;4;0;7;11;7;5;7;0;5;0;7;12;7
+51;Università degli Studi di Urbino Carlo Bo;VALID;317;0;36;137;25;-1.28;2.5;19;35;9;10;31;4;14;4;20;24;10;10;21;3;13;3;29;27;18;11;25;2;13;2;20;34;10;10;30;4;14;4
+52;Università degli Studi di Venezia Ca’ Foscari;VALID;178;0;31;118;6;0.38;6.28;13;16;1;12;5;11;23;11;13;16;1;12;5;11;23;11;12;17;1;11;5;12;23;12;13;16;1;12;5;11;23;11
+53;Università degli Studi di Verona;VALID;224;4;64;114;27;-0.16;2.48;15;8;1;14;3;5;19;5;14;21;1;13;16;5;18;5;14;9;1;13;3;6;19;6;15;21;1;14;15;6;20;6
+54;Università degli Studi Federico II – Napoli;VALID;162;0;22;103;7;0.34;4.5;0;9;0;0;3;6;6;6;0;4;0;0;0;4;4;4;0;19;0;0;11;8;8;8;0;20;0;0;11;9;9;9
+55;Università degli Studi L'Orientale – Napoli;VALID;151;0;39;96;0;0.2;2.95;8;4;0;8;0;4;12;4;28;5;20;8;0;5;13;5;9;3;0;9;0;3;12;3;14;5;6;8;0;5;13;5
+56;Università degli Studi Parthenope – Napoli;VALID;130;0;48;38;46;-0.27;2.75;11;18;2;9;10;8;17;8;11;18;2;9;9;9;18;9;10;16;2;8;9;7;15;7;11;20;2;9;10;10;19;10
+57;Università della Calabria – Arcavacata di Rende (CS);VALID;181;1;63;119;9;0.16;3.0;6;2;0;6;0;2;8;2;6;2;0;6;0;2;8;2;6;8;0;6;0;8;14;8;6;3;0;6;0;3;9;3
+58;Università IUAV - Venezia;VALID;177;0;44;110;15;-0.7;3.36;18;18;6;12;12;6;18;6;18;26;6;12;19;7;19;7;16;20;6;10;12;8;18;8;18;19;6;12;14;5;17;5
+59;Università per Stranieri di Perugia;VALID;150;0;71;78;13;0.42;2.45;20;12;0;20;1;11;31;11;20;11;0;20;1;10;30;10;22;10;0;22;1;9;31;9;20;13;0;20;1;12;32;12
+60;Università per Stranieri di Siena;VALID;131;0;26;80;2;0.11;2.62;0;9;0;0;0;9;9;9;0;9;0;0;0;9;9;9;0;14;0;0;3;11;11;11;0;9;0;0;0;9;9;9
+61;Università Politecnica delle Marche – Ancona;VALID;123;2;34;86;2;0.58;1.7;3;3;0;3;0;3;6;3;3;3;0;3;0;3;6;3;3;5;0;3;0;5;8;5;3;4;0;3;0;4;7;4
