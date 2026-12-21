@@ -1,0 +1,11 @@
+requests
+beautifulsoup4
+playwright
+pandas
+Pillow
+numpy
+daltonlens
+opencv-python-headless
+paddleocr
+paddlepaddle>=3.2.0,<3.3.0
+matplotlib
