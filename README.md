@@ -15,7 +15,6 @@ L'unità di analisi è la **regione OCR**: una regione candidata testuale indivi
 
 Il repository è organizzato in cinque moduli, realizzati tramite sei script Python. I Moduli 1–4 costruiscono il campione, acquisiscono e trasformano le immagini e producono le misure di contrasto; il Modulo 5 prepara i dataset di ricerca e genera le figure dei tre blocchi di analisi.
 
-Repository: <https://github.com/AlessiaSchiav/Progetto-Tesi>
 
 ## Struttura del repository
 
