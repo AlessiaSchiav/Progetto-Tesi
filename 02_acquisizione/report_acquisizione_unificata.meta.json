@@ -1,0 +1,134 @@
+{
+  "modulo": "acquisizione_screenshot_metadati.py",
+  "schema_version": "2.0",
+  "session_id": "batch_20261220T232623Z_0bb1060c",
+  "condizione_visiva_base": "tricromia",
+  "descrizione": "Acquisizione di screenshot e metadati DOM/CSS nella stessa navigazione, nella stessa pagina Playwright e nello stesso stato preparato. Lo snapshot DOM viene eseguito immediatamente dopo il completamento dello screenshot.",
+  "input": {
+    "elenco_universita_csv": "01_estrazione\\elenco_universita_statali.csv",
+    "sha256_elenco_universita_csv": "26e90093bcaa784ea2ee10c05c8a16fd0a7bc3ed62f79fd0c761e458b98413c6"
+  },
+  "output": {
+    "cartella_screenshot": "02_acquisizione\\screenshot_universita",
+    "cartella_metadati_dom_css": "02_acquisizione\\metadati_testo_dom_css",
+    "report_acquisizione_unificata_csv": "02_acquisizione\\report_acquisizione_unificata.csv",
+    "manifest_sessione_json": "02_acquisizione\\report_acquisizione_unificata.meta.json",
+    "file_per_ateneo": {
+      "screenshot": "<Numero>_<slug>.png",
+      "metadati_dom_css": "<Numero>_<slug>.json"
+    }
+  },
+  "parametri_esecuzione": {
+    "input_csv": "01_estrazione\\elenco_universita_statali.csv",
+    "screenshot_dir": "02_acquisizione\\screenshot_universita",
+    "metadata_dir": "02_acquisizione\\metadati_testo_dom_css",
+    "report_csv": "02_acquisizione\\report_acquisizione_unificata.csv",
+    "limit": null,
+    "filter_ateneo": null,
+    "condition": "tricromia",
+    "merge_existing_report": false,
+    "master_report_rows_after_merge": 61,
+    "records_processed_in_current_session": 61
+  },
+  "parametri_screenshot": {
+    "viewport_css_px": {
+      "width": 1920,
+      "height": 1080
+    },
+    "device_pixel_ratio": 1,
+    "cookie_wait_ms": 1500,
+    "scroll_step_px": 600,
+    "scroll_pause_ms": 300,
+    "final_pause_ms": 4000,
+    "max_attempts": 3,
+    "max_width_px": 1920,
+    "tile_height_px": 8000,
+    "max_stitch_height_px": 50000,
+    "max_viewport_height_px": 16000,
+    "screenshot_methods": [
+      "FULL_PAGE",
+      "TILED",
+      "CAPPED_VIEWPORT",
+      "SCROLLED_VIEWPORT_FALLBACK"
+    ],
+    "scrolled_fallback_trigger": "image_height < document_height - 16px and image_height < 50000px",
+    "animations": "disabled",
+    "dynamic_hydration": {
+      "enabled": true,
+      "trigger": "internal_empty_vertical_bands_only",
+      "empty_band_rule": "gap interno tra intervalli di testo/media visibili, delimitato da contenuto prima e dopo",
+      "empty_band_min_height_px": 700,
+      "scroll_step_px": 500,
+      "scroll_pause_ms": 850,
+      "special_dwell_ms": 2000,
+      "scroll_driver": "PLAYWRIGHT_MOUSE_WHEEL",
+      "target_deduplication_px": 320,
+      "max_steps": 300,
+      "max_special_stops": 40
+    }
+  },
+  "parametri_metadati": {
+    "max_text_runs": 200000,
+    "max_shadow_depth": 20,
+    "max_iframe_depth": 8,
+    "shadow_dom": "ricorsivo; solo ShadowRoot aperti",
+    "iframe": "ricorsivo; documenti same-origin accessibili",
+    "coordinate": "coordinate CSS del documento principale; frame trasformati rispetto al rettangolo iframe",
+    "fase_snapshot_dom": "immediatamente dopo il completamento dello screenshot"
+  },
+  "ambiente": {
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "architettura": "AMD64",
+    "python": "3.13.5",
+    "pandas": "2.3.1",
+    "pillow": "11.3.0",
+    "playwright": "1.65.2",
+    "browser": "Chromium tramite Playwright",
+    "browser_version": "159.0.8154.6"
+  },
+  "codice": {
+    "file_sorgente": "acquisizione_screenshot_metadati.py",
+    "sha256_file_sorgente": "0f6105a6a4b33e5837b5a28bfa43c3f86419c80b37d6c37dfb95b710464ef350",
+    "versione_modulo": "2.3-universal-dynamic-hydration"
+  },
+  "timestamp": {
+    "inizio_sessione_utc": "2026-12-20T23:26:23.580862+00:00",
+    "fine_sessione_utc": "2026-12-20T23:44:01.537663+00:00"
+  },
+  "riepilogo": {
+    "atenei_elaborati": 61,
+    "screenshot_success": 61,
+    "screenshot_failed": 0,
+    "metadata_success": 61,
+    "metadata_non_success_su_screenshot_validi": 0,
+    "metodi_screenshot": {
+      "FULL_PAGE": 61,
+      "TILED": 0,
+      "CAPPED_VIEWPORT": 0,
+      "SCROLLED_VIEWPORT_FALLBACK": 0
+    },
+    "screenshot_troncati": 0,
+    "fallback_schema": 0,
+    "layout_sbloccati": 1,
+    "pagine_con_scroll_reveal": 1,
+    "sfide_anti_bot_rilevate": 0,
+    "larghezza_diversa_da_1920_px": 0,
+    "nodi_testuali_dom_totali": 11347,
+    "atenei_con_metadati_dom_troncati": 0,
+    "nodi_testuali_shadow_dom_totali": 129,
+    "shadow_root_aperti_totali": 261,
+    "pseudo_elementi_css_totali": 2501,
+    "iframe_totali": 48,
+    "byte_screenshot_totali": 247756778,
+    "attese_automatiche_immagini_lente": 0,
+    "screenshot_con_fallback_viewport_scrollate": 0,
+    "pagine_con_idratazione_dinamica": 1,
+    "fasce_vuote_rilevate_totali": 1
+  },
+  "integrita": {
+    "sha256_report_acquisizione_unificata_csv": "8e7c4a160e707ed18410c4d1b59370dd72c0ef8ab50fff389ef1157a7004b37d",
+    "sha256_input_csv": "26e90093bcaa784ea2ee10c05c8a16fd0a7bc3ed62f79fd0c761e458b98413c6",
+    "sha256_script": "0f6105a6a4b33e5837b5a28bfa43c3f86419c80b37d6c37dfb95b710464ef350"
+  },
+  "nota_metodologica": "L'acquisizione unificata elimina la seconda navigazione separata e riduce le discrepanze tra screenshot e DOM. Non implica identità temporale assoluta: contenuti dinamici, animazioni non controllabili, font tardivi, canvas, immagini e Shadow DOM chiusi possono ancora introdurre limiti. I timestamp individuali e gli avvisi per ateneo sono registrati nei rispettivi JSON e nel CSV master."
+}
